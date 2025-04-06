@@ -46,7 +46,10 @@ void Communicator::startHandleRequests()
 			std::cerr << "Error accepting client connection: " << WSAGetLastError() << std::endl;
 			continue;
 		}
-		handleNewClient(clientSocket);
+		IRequestHandler* requestHandler = new LoginRequestHandler();
+		m_clients[clientSocket] = requestHandler;
+		std::thread t_clientHandler(&Communicator::handleNewClient, this, clientSocket);
+		t_clientHandler.detach();
 	}
 }
 
@@ -73,28 +76,22 @@ void Communicator::bindAndListen()
 
 void Communicator::handleNewClient(const SOCKET client)
 {
-	// Create a new request handler for the client
-	IRequestHandler* requestHandler = new LoginRequestHandler();
-	m_clients[client] = requestHandler;
-	// Start a new thread to handle the client's requests
-	std::thread t([this, client]() {
-		string msg = "Hello!";
-		send(client, msg.c_str(), msg.length(), 0);
-		std::cout << "Sent message: " + msg << std::endl;
-		while (true)
+	string msg = "Hello!";
+	send(client, msg.c_str(), msg.length(), 0);
+	std::cout << "Sent message: " + msg << std::endl;
+	while (true)
+	{
+		char buffer[1024];
+		int bytesReceived = recv(client, buffer, sizeof(buffer), 0);
+		if (bytesReceived <= 0)
 		{
-			char buffer[1024];
-			int bytesReceived = recv(client, buffer, sizeof(buffer), 0);
-			if (bytesReceived <= 0)
-			{
-				break; // Client disconnected
-			}
-			std::string message(buffer, bytesReceived);
-			std::cout << "Received message: " << message << std::endl;
+			break; // Client disconnected
 		}
-		closesocket(client);
-		delete m_clients[client];
-		m_clients.erase(client);
-		});
-	t.detach();
+
+		std::string message(buffer, bytesReceived);
+		std::cout << "Received message: " << message << std::endl;
+	}
+	closesocket(client);
+	delete m_clients[client];
+	m_clients.erase(client);
 }
