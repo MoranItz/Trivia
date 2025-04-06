@@ -1,0 +1,26 @@
+#pragma once
+
+#include <iostream>
+#include <WinSock2.h>
+#include <map>
+
+#include "IRequestHandler.h"
+#include "LoginRequestHandler.h"
+
+class Communicator
+{
+public:
+	Communicator();
+	~Communicator();
+
+	
+	void startHandleRequests();
+
+private:
+	SOCKET m_serverSocket;
+	std::map<SOCKET, IRequestHandler*> m_clients;
+
+	void bindAndListen();
+	void handleNewClient(const SOCKET client);
+};
+
