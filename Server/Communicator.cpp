@@ -13,9 +13,9 @@ Communicator::Communicator()
 		throw std::exception("WSAStartup Failed");
 
 	m_serverSocket = ::socket(AF_INET, SOCK_STREAM, IPPROTO_TCP);
-	std::cerr << WSAGetLastError() << std::endl;
 	if (m_serverSocket == INVALID_SOCKET)
 	{
+		std::cerr << WSAGetLastError() << std::endl;
 		throw std::exception(__FUNCTION__ " - socket");
 	}
 	else
