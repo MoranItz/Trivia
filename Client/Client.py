@@ -32,6 +32,8 @@ def main():
         message = build_message(1, data)
         sock.sendall(message)
 
+        msg = sock.recv(1024).decode()
+
         print(msg)
 
 

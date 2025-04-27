@@ -1,9 +1,7 @@
 #pragma once
 #include "IRequestHandler.h"
-//#include "JsonRequestPacketSerializer.h"
-
-#define LOGIN_REQ 1
-#define SIGNUP_REQ 2
+#include "JsonResponsePacketSerializer.h"
+#include "JsonRequestPacketDeserializer.h"
 
 class LoginRequestHandler : public IRequestHandler
 {

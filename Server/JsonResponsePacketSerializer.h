@@ -27,9 +27,9 @@ class JsonResponsePacketSerializer
 
 public:
 
-	unsigned char* longToBytes(unsigned long n);
+	static unsigned char* longToBytes(unsigned long n);
 
-	std::vector<unsigned char> serializeLoginResponse(LoginResponse loginResponse);
-	std::vector<unsigned char> serializeSignUpResponse(SignupResponse signupResponse);
-	std::vector<unsigned char> serializeErrorResponse(ErrorResponse errorResponse);
+	static std::vector<unsigned char> serializeLoginResponse(LoginResponse loginResponse);
+	static std::vector<unsigned char> serializeSignUpResponse(SignupResponse signupResponse);
+	static std::vector<unsigned char> serializeErrorResponse(ErrorResponse errorResponse);
 };

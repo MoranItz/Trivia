@@ -29,7 +29,7 @@ class JsonRequestPacketDeserializer
 public:
 
 	// Deserializing JSON strings to their appropriete structs
-	static LoginRequest deserializeLoginRequest(std::vector<char> buffer);
-	static SignupRequest deserializeSignupRequest(std::vector<char> buffer);
+	static LoginRequest deserializeLoginRequest(std::vector<unsigned char> buffer);
+	static SignupRequest deserializeSignupRequest(std::vector<unsigned char> buffer);
 };
 

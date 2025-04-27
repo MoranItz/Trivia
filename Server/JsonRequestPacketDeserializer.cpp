@@ -1,6 +1,6 @@
 #include "JsonRequestPacketDeserializer.h"
 
-LoginRequest JsonRequestPacketDeserializer::deserializeLoginRequest(std::vector<char> buffer)
+LoginRequest JsonRequestPacketDeserializer::deserializeLoginRequest(std::vector<unsigned char> buffer)
 {
 	LoginRequest loginRequest;
 	json j = json::parse(buffer.begin(), buffer.end());
@@ -11,7 +11,7 @@ LoginRequest JsonRequestPacketDeserializer::deserializeLoginRequest(std::vector<
 	return loginRequest;
 }
 
-SignupRequest JsonRequestPacketDeserializer::deserializeSignupRequest(std::vector<char> buffer)
+SignupRequest JsonRequestPacketDeserializer::deserializeSignupRequest(std::vector<unsigned char> buffer)
 {
 	SignupRequest signupRequest;
 	json j = json::parse(buffer.begin() + 5, buffer.end());

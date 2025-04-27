@@ -7,6 +7,7 @@
 #include "IRequestHandler.h"
 #include "LoginRequestHandler.h"
 #include "JsonRequestPacketDeserializer.h"
+#include "JsonResponsePacketSerializer.h"
 
 class Communicator
 {

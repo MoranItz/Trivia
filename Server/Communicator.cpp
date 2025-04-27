@@ -102,18 +102,38 @@ void Communicator::handleNewClient(const SOCKET client)
 		msgLen |= len[2] << 16;
 		msgLen |= len[3] << 24;
 
-		std::vector<char> buffer(msgLen);
+		std::vector<char> temp(msgLen);
 
-		bytesReceived = recv(client, buffer.data(), buffer.size(), 0);
+		bytesReceived = recv(client, temp.data(), temp.size(), 0);
 
-		std::string message(buffer.begin(), buffer.end());
-		std::cout << "Code: " << (int)(unsigned char)code[0] << ", Message Length: " << msgLen << ", Message: " << std::endl;
+		std::vector<unsigned char> buffer(msgLen);
 
-		LoginRequest login = JsonRequestPacketDeserializer::deserializeLoginRequest(buffer);
-		std::cout << "Username: " << login.username << "\nPassword: " << login.password << std::endl;
+		for (int j = 0; j < msgLen; j++)
+		{
+			buffer[j] = (unsigned char)temp[j];
+		}
 
-		if (message == "exit")
-			break;
+
+		RequestInfo info = RequestInfo();
+		info.id = (int)(unsigned char)code[0];
+		info.receivalTime = time(0);
+		info.buffer = buffer;
+
+		if (m_clients[client]->isRequestRelevant(info))
+		{
+			RequestResult result = m_clients[client]->handleRequest(info);
+			auto response = result.response;
+			string msg(response.begin(), response.end());
+			send(client, msg.c_str(), msg.length(), 0);
+		}
+		else
+		{
+			ErrorResponse error;
+			error.message = "Request is not relevant.";
+			auto errMsg = JsonResponsePacketSerializer::serializeErrorResponse(error);
+			string msg(errMsg.begin(), errMsg.end());
+			send(client, msg.c_str(), msg.length(), 0);
+		}
 
 		i++;
 	}
