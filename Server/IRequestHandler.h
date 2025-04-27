@@ -2,7 +2,11 @@
 
 #include <string>
 #include <vector>
+#include <nlohmann/json.hpp>
 
+using json = nlohmann::json;
+
+class IRequestHandler;
 
 typedef struct RequestInfo
 {
@@ -14,7 +18,7 @@ typedef struct RequestInfo
 
 typedef struct RequestResult
 {
-	char* response;
+	std::vector<unsigned char> response;
 	IRequestHandler* newHandler;
 
 } RequestResult;
@@ -22,7 +26,8 @@ typedef struct RequestResult
 
 class IRequestHandler
 {
-	bool isRequestRelevant(RequestInfo info);
-	RequestResult handleRequest(RequestInfo info);
+public:
+	virtual bool isRequestRelevant(RequestInfo info) = 0;
+	virtual RequestResult handleRequest(RequestInfo info) = 0;
 };
 

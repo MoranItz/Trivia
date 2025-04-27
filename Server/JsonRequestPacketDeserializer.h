@@ -4,6 +4,8 @@
 #include "LoginRequestHandler.h"
 #include <nlohmann/json.hpp>
 
+using json = nlohmann::json;
+
 // Login request
 typedef struct LoginRequest
 {
@@ -27,7 +29,7 @@ class JsonRequestPacketDeserializer
 public:
 
 	// Deserializing JSON strings to their appropriete structs
-	static LoginRequest deserializeLoginRequest(const std::string& json);
-	static SignupRequest deserializeSignupRequest(const std::string& json);	
+	static LoginRequest deserializeLoginRequest(std::vector<char> buffer);
+	static SignupRequest deserializeSignupRequest(std::vector<char> buffer);
 };
 
