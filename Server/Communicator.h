@@ -6,6 +6,7 @@
 
 #include "IRequestHandler.h"
 #include "LoginRequestHandler.h"
+#include "JsonRequestPacketDeserializer.h"
 
 class Communicator
 {
@@ -13,7 +14,7 @@ public:
 	Communicator();
 	~Communicator();
 
-	
+
 	void startHandleRequests();
 
 private:
