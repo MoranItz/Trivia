@@ -76,20 +76,66 @@ void Communicator::bindAndListen()
 
 void Communicator::handleNewClient(const SOCKET client)
 {
+	int i = 0;
 	string msg = "Hello!";
 	send(client, msg.c_str(), msg.length(), 0);
 	std::cout << "Sent message: " + msg << std::endl;
-	while (true)
+	while (i < 10)
 	{
-		char buffer[1024];
-		int bytesReceived = recv(client, buffer, sizeof(buffer), 0);
+		char code[1];
+		char len[4];
+
+		int msgLen = 0;
+
+		int bytesReceived = recv(client, code, sizeof(code), 0);
+
 		if (bytesReceived <= 0)
 		{
-			break; // Client disconnected
+			std::cout << "User disconnected." << std::endl;
+			break;
 		}
 
-		std::string message(buffer, bytesReceived);
-		std::cout << "Received message: " << message << std::endl;
+		bytesReceived = recv(client, len, sizeof(len), 0);
+
+		msgLen |= len[0];
+		msgLen |= len[1] << 8;
+		msgLen |= len[2] << 16;
+		msgLen |= len[3] << 24;
+
+		std::vector<char> temp(msgLen);
+
+		bytesReceived = recv(client, temp.data(), temp.size(), 0);
+
+		std::vector<unsigned char> buffer(msgLen);
+
+		for (int j = 0; j < msgLen; j++)
+		{
+			buffer[j] = (unsigned char)temp[j];
+		}
+
+
+		RequestInfo info = RequestInfo();
+		info.id = (int)(unsigned char)code[0];
+		info.receivalTime = time(0);
+		info.buffer = buffer;
+
+		if (m_clients[client]->isRequestRelevant(info))
+		{
+			RequestResult result = m_clients[client]->handleRequest(info);
+			auto response = result.response;
+			string msg(response.begin(), response.end());
+			send(client, msg.c_str(), msg.length(), 0);
+		}
+		else
+		{
+			ErrorResponse error;
+			error.message = "Request is not relevant.";
+			auto errMsg = JsonResponsePacketSerializer::serializeErrorResponse(error);
+			string msg(errMsg.begin(), errMsg.end());
+			send(client, msg.c_str(), msg.length(), 0);
+		}
+
+		i++;
 	}
 	closesocket(client);
 	delete m_clients[client];
