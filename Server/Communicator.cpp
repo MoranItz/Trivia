@@ -92,6 +92,8 @@ void Communicator::handleNewClient(const SOCKET client)
 		if (bytesReceived <= 0)
 		{
 			std::cout << "User disconnected." << std::endl;
+			string msg = "Goodbye!";
+			send(client, msg.c_str(), msg.length(), 0);
 			break;
 		}
 

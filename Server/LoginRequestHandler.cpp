@@ -15,9 +15,6 @@ RequestResult LoginRequestHandler::handleRequest(RequestInfo info)
 
 	auto buffer = info.buffer;
 
-	//LoginRequest login;
-	//SignupRequest signup;
-
 	switch (info.id)
 	{
 		case 1:
@@ -28,10 +25,10 @@ RequestResult LoginRequestHandler::handleRequest(RequestInfo info)
 			std::cout << "Username: " << login.username << "\nPassword: " << login.password << std::endl;
 
 			LoginResponse loginResponse = LoginResponse();
-			loginResponse.status == 104;
+			loginResponse.status = 104;
 
 			result.response = JsonResponsePacketSerializer::serializeLoginResponse(loginResponse);
-			result.newHandler = nullptr;
+			result.newHandler = new LoginRequestHandler();
 
 			return result;
 		}
@@ -43,10 +40,10 @@ RequestResult LoginRequestHandler::handleRequest(RequestInfo info)
 			std::cout << "Username: " << signup.username << "\nPassword: " << signup.password << "\nEmail: " << signup.email << std::endl;
 
 			SignupResponse signupResponse = SignupResponse();
-			signupResponse.status == 104;
+			signupResponse.status = 104;
 
 			result.response = JsonResponsePacketSerializer::serializeSignUpResponse(signupResponse);
-			result.newHandler = nullptr;
+			result.newHandler = new LoginRequestHandler();
 
 			return result;
 		}
@@ -55,7 +52,7 @@ RequestResult LoginRequestHandler::handleRequest(RequestInfo info)
 			errorResponse.message = "An error has occured!";
 
 			result.response = JsonResponsePacketSerializer::serializeErrorResponse(errorResponse);
-			result.newHandler = nullptr;
+			result.newHandler = new LoginRequestHandler();
 			return result;
 	}
 }

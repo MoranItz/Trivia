@@ -14,7 +14,7 @@ LoginRequest JsonRequestPacketDeserializer::deserializeLoginRequest(std::vector<
 SignupRequest JsonRequestPacketDeserializer::deserializeSignupRequest(std::vector<unsigned char> buffer)
 {
 	SignupRequest signupRequest;
-	json j = json::parse(buffer.begin() + 5, buffer.end());
+	json j = json::parse(buffer.begin(), buffer.end());
 
 	signupRequest.username = j["username"];
 	signupRequest.password = j["password"];

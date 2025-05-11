@@ -19,22 +19,60 @@ def build_message(code, payload_dict):
     return bytes([code]) + length_bytes + payload_bytes
 
 
+def create_signup():
+    user = input("Enter username: ")
+    password = input("Enter password: ")
+
+    data = {
+        "username": f"{user}",
+        "password": f"{password}"
+    }
+
+    return data
+
+
+def create_login():
+    user = input("Enter username: ")
+    password = input("Enter password: ")
+    email = input("Enter email: ")
+
+    data = {
+        "username": f"{user}",
+        "password": f"{password}",
+        "email": f"{email}"
+    }
+
+    return data
+
+
 def main():
     with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as sock:
         sock.connect((IP, PORT))
-        msg = sock.recv(1024).decode()
-
-        data = {
-            "username": "Alice",
-            "password": "12345"
-        }
-
-        message = build_message(1, data)
-        sock.sendall(message)
 
         msg = sock.recv(1024).decode()
-
         print(msg)
+
+        message = ""
+        code = 0
+
+        while code != "3":
+            code = int(input("Choose option: \n1 - Log in \n2 - Sign up \n3 - Exit\n - "))
+
+            if code == 1:
+                data = create_signup()
+            elif code == 2:
+                data = create_login()
+
+            if code != 3:
+                message = build_message(code, data)
+            else:
+                message = "".encode()
+
+            sock.sendall(message)
+
+            msg = sock.recv(1024).decode()
+
+            print(msg + "\n")
 
 
 if __name__ == "__main__":
