@@ -15,15 +15,47 @@ RequestResult LoginRequestHandler::handleRequest(RequestInfo info)
 
 	auto buffer = info.buffer;
 
-	LoginRequest login = JsonRequestPacketDeserializer::deserializeLoginRequest(buffer);
+	//LoginRequest login;
+	//SignupRequest signup;
 
-	std::cout << "Username: " << login.username << "\nPassword: " << login.password << std::endl;
+	switch (info.id)
+	{
+		case 1:
+		{
+			LoginRequest login;
+			login = JsonRequestPacketDeserializer::deserializeLoginRequest(buffer);
 
-	LoginResponse loginResponse = LoginResponse();
-	loginResponse.status == 104;
+			std::cout << "Username: " << login.username << "\nPassword: " << login.password << std::endl;
 
-	result.response = JsonResponsePacketSerializer::serializeLoginResponse(loginResponse);
-	result.newHandler = nullptr;
+			LoginResponse loginResponse = LoginResponse();
+			loginResponse.status == 104;
 
-	return result;
+			result.response = JsonResponsePacketSerializer::serializeLoginResponse(loginResponse);
+			result.newHandler = nullptr;
+
+			return result;
+		}
+		case 2:
+		{
+			SignupRequest signup;
+			signup = JsonRequestPacketDeserializer::deserializeSignupRequest(buffer);
+
+			std::cout << "Username: " << signup.username << "\nPassword: " << signup.password << "\nEmail: " << signup.email << std::endl;
+
+			SignupResponse signupResponse = SignupResponse();
+			signupResponse.status == 104;
+
+			result.response = JsonResponsePacketSerializer::serializeSignUpResponse(signupResponse);
+			result.newHandler = nullptr;
+
+			return result;
+		}
+		case 69:
+			ErrorResponse errorResponse = ErrorResponse();
+			errorResponse.message = "An error has occured!";
+
+			result.response = JsonResponsePacketSerializer::serializeErrorResponse(errorResponse);
+			result.newHandler = nullptr;
+			return result;
+	}
 }
