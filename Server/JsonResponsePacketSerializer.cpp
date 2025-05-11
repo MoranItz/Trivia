@@ -3,7 +3,7 @@
 
 unsigned char* JsonResponsePacketSerializer::longToBytes(unsigned long n)
 {
-    static unsigned char bytes[4]; 
+    static unsigned char bytes[4];
 
     bytes[0] = (n >> 24) & 0xFF;
     bytes[1] = (n >> 16) & 0xFF;
@@ -13,15 +13,11 @@ unsigned char* JsonResponsePacketSerializer::longToBytes(unsigned long n)
     return bytes;
 }
 
-void to_json(json& j, const LoginResponse& r) {
-    j = json{ {"status", r.status} };
-}
-
 std::vector<unsigned char> JsonResponsePacketSerializer::serializeLoginResponse(LoginResponse loginResponse)
 {
     std::vector<unsigned char> vector;
 
-    json messageJson = loginResponse;
+    json messageJson = json{ {"status:", loginResponse.status} };
     std::string message = messageJson.dump();
     unsigned long messageLen = message.length();
 
@@ -39,15 +35,11 @@ std::vector<unsigned char> JsonResponsePacketSerializer::serializeLoginResponse(
     return vector;
 }
 
-void to_json(json& j, const SignupResponse& r) {
-    j = json{ {"status", r.status} };
-}
-
 std::vector<unsigned char> JsonResponsePacketSerializer::serializeSignUpResponse(SignupResponse signupResponse)
 {
     std::vector<unsigned char> vector;
 
-    json messageJson = signupResponse;
+    json messageJson = json{ {"status:", signupResponse.status} };
     std::string message = messageJson.dump();
     unsigned long messageLen = message.length();
 
@@ -65,15 +57,11 @@ std::vector<unsigned char> JsonResponsePacketSerializer::serializeSignUpResponse
     return vector;
 }
 
-void to_json(json& j, const ErrorResponse& r) {
-    j = json{ {"message", r.message} };
-}
-
 std::vector<unsigned char> JsonResponsePacketSerializer::serializeErrorResponse(ErrorResponse errorResponse)
 {
     std::vector<unsigned char> vector;
 
-    json messageJson = errorResponse;
+    json messageJson = json{ {"status:", errorResponse.message} };
     std::string message = messageJson.dump();
     unsigned long messageLen = message.length();
 

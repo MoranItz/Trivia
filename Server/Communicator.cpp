@@ -123,6 +123,7 @@ void Communicator::handleNewClient(const SOCKET client)
 		{
 			RequestResult result = m_clients[client]->handleRequest(info);
 			auto response = result.response;
+			m_clients[client] = result.newHandler;
 			string msg(response.begin(), response.end());
 			send(client, msg.c_str(), msg.length(), 0);
 		}
