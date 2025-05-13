@@ -1,1 +1,58 @@
 #include "LoginRequestHandler.h"
+
+bool LoginRequestHandler::isRequestRelevant(RequestInfo info)
+{
+	if (info.id == LOGIN_CODE || info.id == SIGNUP_CODE)
+	{
+		return true;
+	}
+	return false;
+}
+
+RequestResult LoginRequestHandler::handleRequest(RequestInfo info)
+{
+	RequestResult result;
+
+	auto buffer = info.buffer;
+
+	switch (info.id)
+	{
+		case 1:
+		{
+			LoginRequest login;
+			login = JsonRequestPacketDeserializer::deserializeLoginRequest(buffer);
+
+			std::cout << "Username: " << login.username << "\nPassword: " << login.password << std::endl;
+
+			LoginResponse loginResponse = LoginResponse();
+			loginResponse.status = 104;
+
+			result.response = JsonResponsePacketSerializer::serializeLoginResponse(loginResponse);
+			result.newHandler = new LoginRequestHandler();
+
+			return result;
+		}
+		case 2:
+		{
+			SignupRequest signup;
+			signup = JsonRequestPacketDeserializer::deserializeSignupRequest(buffer);
+
+			std::cout << "Username: " << signup.username << "\nPassword: " << signup.password << "\nEmail: " << signup.email << std::endl;
+
+			SignupResponse signupResponse = SignupResponse();
+			signupResponse.status = 104;
+
+			result.response = JsonResponsePacketSerializer::serializeSignUpResponse(signupResponse);
+			result.newHandler = new LoginRequestHandler();
+
+			return result;
+		}
+		case 69:
+			ErrorResponse errorResponse = ErrorResponse();
+			errorResponse.message = "An error has occured!";
+
+			result.response = JsonResponsePacketSerializer::serializeErrorResponse(errorResponse);
+			result.newHandler = new LoginRequestHandler();
+			return result;
+	}
+}

@@ -3,14 +3,14 @@
 #include <iostream>
 
 // In a lot of places in the code we pass to function constant reference (const Bla&)
-// to an object and not the object itself, 
+// to an object and not the object itself,
 
 int main()
 {
 	try
 	{
 
-		// NOTICE at the end of this block the WSA will be closed 
+		// NOTICE at the end of this block the WSA will be closed
 
 		TriviaServer md_server;
 		md_server.run();
