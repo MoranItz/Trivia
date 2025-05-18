@@ -1,5 +1,6 @@
 #pragma once
 #include <iostream>
+#include "sqlite3.h"
 
 class IDataBase
 {
