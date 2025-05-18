@@ -4,6 +4,9 @@
 class IDataBase
 {
 public:
+	IDataBase() = default;
+	virtual ~IDataBase() = default;
+
 	virtual bool open() = 0;
 	virtual bool close() = 0;
 
