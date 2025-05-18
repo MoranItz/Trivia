@@ -25,7 +25,7 @@ RequestResult LoginRequestHandler::handleRequest(RequestInfo info)
 			std::cout << "Username: " << login.username << "\nPassword: " << login.password << std::endl;
 
 			LoginResponse loginResponse = LoginResponse();
-			loginResponse.status = 104;
+			loginResponse.status = SUCCESS_CODE;
 
 			result.response = JsonResponsePacketSerializer::serializeLoginResponse(loginResponse);
 			result.newHandler = new LoginRequestHandler();
@@ -40,7 +40,7 @@ RequestResult LoginRequestHandler::handleRequest(RequestInfo info)
 			std::cout << "Username: " << signup.username << "\nPassword: " << signup.password << "\nEmail: " << signup.email << std::endl;
 
 			SignupResponse signupResponse = SignupResponse();
-			signupResponse.status = 104;
+			signupResponse.status = SUCCESS_CODE;
 
 			result.response = JsonResponsePacketSerializer::serializeSignUpResponse(signupResponse);
 			result.newHandler = new LoginRequestHandler();
