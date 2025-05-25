@@ -24,7 +24,7 @@ public:
 
 	void addUser(LoggedUser user);
 	void removeUser(LoggedUser user);
-	std::vector < std::string> getAllUsers() const;
+	std::vector<std::string> getAllUsers() const;
 
 };
 
