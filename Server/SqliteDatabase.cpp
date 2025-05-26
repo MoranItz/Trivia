@@ -8,7 +8,7 @@ bool SqliteDatabase::open()
 	int res = sqlite3_open(DB_NAME, &m_db);
 	if (res != SQLITE_OK) {
 		m_db = nullptr;
-		std::cout << "Failed to open DB" << std::endl;
+		throw std::exception("Failed to open DB");
 		return false;
 	}
 }
@@ -18,10 +18,11 @@ bool SqliteDatabase::close()
 	if (m_db) {
 		sqlite3_close(m_db);
 		m_db = nullptr;
+		return true;
 	}
 	else
 	{
-		std::cout << "DB is not open!" << std::endl;
+		throw std::exception("DB is not open");
 	}
 }
 
@@ -84,7 +85,9 @@ int SqliteDatabase::addNewUser(std::string user, std::string password, std::stri
 	int res = sqlite3_exec(m_db, sql.c_str(), nullptr, nullptr, &errMsg);
 	if (res != SQLITE_OK)
 	{
-		std::cout << errMsg << std::endl;
+		char* msg = errMsg;
 		sqlite3_free(errMsg);
+		throw std::exception(msg);
 	}
+	return res;
 }

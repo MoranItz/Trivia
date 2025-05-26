@@ -9,5 +9,6 @@ private:
 public:
 	LoggedUser(std::string user);
 	std::string getUsername() const;
+	bool operator==(const LoggedUser& other) const;
 };
 

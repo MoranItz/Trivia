@@ -1,4 +1,5 @@
 #include "LoginRequestHandler.h"
+#include "RequestHandlerFactory.h"
 
 bool LoginRequestHandler::isRequestRelevant(RequestInfo info)
 {
@@ -28,7 +29,7 @@ RequestResult LoginRequestHandler::handleRequest(RequestInfo info)
 			loginResponse.status = SUCCESS_CODE;
 
 			result.response = JsonResponsePacketSerializer::serializeLoginResponse(loginResponse);
-			result.newHandler = new LoginRequestHandler();
+			result.newHandler = this;
 
 			return result;
 		}
@@ -43,7 +44,7 @@ RequestResult LoginRequestHandler::handleRequest(RequestInfo info)
 			signupResponse.status = SUCCESS_CODE;
 
 			result.response = JsonResponsePacketSerializer::serializeSignUpResponse(signupResponse);
-			result.newHandler = new LoginRequestHandler();
+			result.newHandler = this;
 
 			return result;
 		}
@@ -52,7 +53,17 @@ RequestResult LoginRequestHandler::handleRequest(RequestInfo info)
 			errorResponse.message = "An error has occured!";
 
 			result.response = JsonResponsePacketSerializer::serializeErrorResponse(errorResponse);
-			result.newHandler = new LoginRequestHandler();
+			result.newHandler = this;
 			return result;
 	}
+}
+
+RequestResult LoginRequestHandler::login(RequestInfo reqInfo)
+{
+	return RequestResult();
+}
+
+RequestResult LoginRequestHandler::signup(RequestInfo reqInfo)
+{
+	return RequestResult();
 }
