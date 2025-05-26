@@ -21,6 +21,9 @@ private:
 	std::vector<LoggedUser> m_users;
 
 public:
+	Room(RoomData data);
+
+	RoomData getData() const;
 
 	void addUser(LoggedUser user);
 	void removeUser(LoggedUser user);

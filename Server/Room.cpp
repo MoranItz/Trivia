@@ -1,5 +1,15 @@
 #include "Room.h"
 
+Room::Room(RoomData data)
+{
+	m_metaData = data;
+}
+
+RoomData Room::getData() const
+{
+	return m_metaData;
+}
+
 void Room::addUser(LoggedUser user)
 {
 	auto it = std::find(m_users.begin(), m_users.end(), user);
