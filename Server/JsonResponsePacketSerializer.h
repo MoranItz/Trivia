@@ -2,6 +2,13 @@
 
 #define LOGIN_CODE 1
 #define SIGNUP_CODE 2
+#define LOGOUT_CODE 3
+#define GETROOMS_CODE 4
+#define PLAYERSINROOM_CODE 5
+#define HIGHSCORE_CODE 6
+#define PERSONALSTATS_CODE 7
+#define JOIN_ROOM 8
+#define CREATE_ROOM 9
 #define ERROR_CODE 69
 
 #define SUCCESS_CODE 104
@@ -35,17 +42,17 @@ struct GetRoomsResponse {
 };
 
 struct GetPlayersInRoomResponse {
-	std::vector<string> players;
+	std::vector<std::string> players;
 };
 
 struct getHighScoreResponse {
 	unsigned int status;
-	std::vector<string> statistics;
+	std::vector<std::string> statistics;
 };
 
 struct getPersonalStatsResponse {
 	unsigned int status;
-	std::vector<string> statistics;
+	std::vector<std::string> statistics;
 };
 
 struct JoinRoomResponse {
@@ -64,6 +71,7 @@ public:
 	static std::vector<unsigned char> serializeLoginResponse(LoginResponse loginResponse);
 	static std::vector<unsigned char> serializeSignUpResponse(SignupResponse signupResponse);
 	static std::vector<unsigned char> serializeErrorResponse(ErrorResponse errorResponse);
+
 	static std::vector<unsigned char> serializeLogoutResponse(LogoutResponse logoutResponse);
 	static std::vector<unsigned char> serializeGetRoomsResponse(GetRoomsResponse getRoomsResponse);
 	static std::vector<unsigned char> serializeGetPlayersInRoomResponse(GetPlayersInRoomResponse getPlayersInRoomResponse);
