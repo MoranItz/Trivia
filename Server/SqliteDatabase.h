@@ -15,10 +15,10 @@ public:
 	virtual bool open() override;
 	virtual bool close() override;
 
-	virtual int doesUserExist(std::string user) override;
-	virtual int doesPasswordMatch(std::string user, std::string pass) override;
+	virtual int doesUserExist(const std::string& user) override;
+	virtual int doesPasswordMatch(const std::string& user, const std::string& pass) override;
 
-	virtual int addNewUser(std::string user, std::string password, std::string email) override;
+	virtual int addNewUser(const std::string& user, const std::string& password, const std::string& email) override;
 
 private:
 	sqlite3* m_db;

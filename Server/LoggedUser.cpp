@@ -1,6 +1,6 @@
 #include "LoggedUser.h"
 
-LoggedUser::LoggedUser(std::string user)
+LoggedUser::LoggedUser(const std::string& user)
 {
     m_username = user;
 }

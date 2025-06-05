@@ -44,7 +44,7 @@ int callbackUsers(void* data, int argc, char** argv, char** azColName)
 	return 0;
 }
 
-int SqliteDatabase::doesUserExist(std::string user)
+int SqliteDatabase::doesUserExist(const std::string& user)
 {
 	std::string sql = "SELECT * FROM USERS WHERE Username='" + user + "';";
 	char* errMsg = nullptr;
@@ -60,7 +60,7 @@ int SqliteDatabase::doesUserExist(std::string user)
 	return !users.empty();
 }
 
-int SqliteDatabase::doesPasswordMatch(std::string user, std::string pass)
+int SqliteDatabase::doesPasswordMatch(const std::string& user, const std::string& pass)
 {
 	std::string sql = "SELECT * FROM USERS WHERE Username='" + user + "' AND Password='" + pass + "';";
 	char* errMsg = nullptr;
@@ -76,7 +76,7 @@ int SqliteDatabase::doesPasswordMatch(std::string user, std::string pass)
 	return !users.empty();
 }
 
-int SqliteDatabase::addNewUser(std::string user, std::string password, std::string email)
+int SqliteDatabase::addNewUser(const std::string& user, const std::string& password, const std::string& email)
 {
 	std::string sql = "INSERT INTO USERS(Username, Password, Email) VALUES("
 		+ user + " ," + password + " ," + email + ");";

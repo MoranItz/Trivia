@@ -4,6 +4,21 @@
 
 #include <vector>
 
+enum class SignupStatus {
+	OK,
+	FAIL
+};
+
+enum class LoginStatus {
+	OK,
+	FAIL
+};
+
+enum class LogoutStatus {
+	OK,
+	FAIL
+};
+
 class LoginManager
 {
 private:
@@ -11,8 +26,8 @@ private:
 	std::vector<LoggedUser> m_loggedUsers;
 
 public:
-	void signup(std::string user, std::string pass, std::string mail);
-	void login(std::string user, std::string pass);
-	void logout(std::string user);
+	SignupStatus signup(const std::string& user, const std::string& pass, const std::string& mail);
+	LoginStatus login(const std::string& user, const std::string& pass);
+	LogoutStatus logout(const std::string& user);
 };
 
