@@ -1,6 +1,7 @@
 #pragma once
 
 #include "LoginRequestHandler.h"
+#include "MenuRequestHandler.h"
 #include "LoginManager.h"
 #include "IDataBase.h"
 

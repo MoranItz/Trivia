@@ -1,5 +1,4 @@
 #include "LoginRequestHandler.h"
-#include "RequestHandlerFactory.h"
 
 bool LoginRequestHandler::isRequestRelevant(RequestInfo info)
 {
@@ -18,52 +17,83 @@ RequestResult LoginRequestHandler::handleRequest(RequestInfo info)
 
 	switch (info.id)
 	{
-		case 1:
+		case LOGIN_CODE:
 		{
-			LoginRequest login;
-			login = JsonRequestPacketDeserializer::deserializeLoginRequest(buffer);
-
-			std::cout << "Username: " << login.username << "\nPassword: " << login.password << std::endl;
-
-			LoginResponse loginResponse = LoginResponse();
-			loginResponse.status = SUCCESS_CODE;
-
-			result.response = JsonResponsePacketSerializer::serializeLoginResponse(loginResponse);
-			result.newHandler = this;
-
-			return result;
+			result = login(info);
 		}
-		case 2:
+		case SIGNUP_CODE:
 		{
-			SignupRequest signup;
-			signup = JsonRequestPacketDeserializer::deserializeSignupRequest(buffer);
-
-			std::cout << "Username: " << signup.username << "\nPassword: " << signup.password << "\nEmail: " << signup.email << std::endl;
-
-			SignupResponse signupResponse = SignupResponse();
-			signupResponse.status = SUCCESS_CODE;
-
-			result.response = JsonResponsePacketSerializer::serializeSignUpResponse(signupResponse);
-			result.newHandler = this;
-
-			return result;
+			result = signup(info);
 		}
-		case 69:
+		case ERROR_CODE:
+		{
 			ErrorResponse errorResponse = ErrorResponse();
 			errorResponse.message = "An error has occured!";
 
 			result.response = JsonResponsePacketSerializer::serializeErrorResponse(errorResponse);
-			result.newHandler = this;
-			return result;
+			result.newHandler = nullptr;
+		}
 	}
+
+	return result;
 }
 
 RequestResult LoginRequestHandler::login(RequestInfo reqInfo)
 {
-	return RequestResult();
+	RequestResult result;
+	auto buffer = reqInfo.buffer;
+
+	LoginRequest login;
+	login = JsonRequestPacketDeserializer::deserializeLoginRequest(buffer);
+
+	std::cout << "Username: " << login.username << "\nPassword: " << login.password << std::endl;
+
+	LoginResponse loginResponse = LoginResponse();
+
+	switch (m_handlerFactory.getLoginManager().login(login.username, login.password))
+	{
+	case LoginStatus::OK:
+		loginResponse.status = SUCCESS_CODE;
+		result.newHandler = new MenuRequestHandler();
+		break;
+
+	case LoginStatus::FAIL:
+		loginResponse.status = FAIL_CODE;
+		result.newHandler = this;
+		break;
+	}
+
+	result.response = JsonResponsePacketSerializer::serializeLoginResponse(loginResponse);
+
+	return result;
 }
 
 RequestResult LoginRequestHandler::signup(RequestInfo reqInfo)
 {
-	return RequestResult();
+	RequestResult result;
+	auto buffer = reqInfo.buffer;
+
+	SignupRequest signup;
+	signup = JsonRequestPacketDeserializer::deserializeSignupRequest(buffer);
+
+	std::cout << "Username: " << signup.username << "\nPassword: " << signup.password << "\nEmail: " << signup.email << std::endl;
+
+	SignupResponse signupResponse = SignupResponse();
+
+	switch (m_handlerFactory.getLoginManager().signup(signup.username, signup.password, signup.email))
+	{
+	case SignupStatus::OK:
+		signupResponse.status = SUCCESS_CODE;
+		result.newHandler = new MenuRequestHandler();
+		break;
+
+	case SignupStatus::FAIL:
+		signupResponse.status = FAIL_CODE;
+		result.newHandler = this;
+		break;
+	}
+
+	result.response = JsonResponsePacketSerializer::serializeSignUpResponse(signupResponse);
+
+	return result;
 }
