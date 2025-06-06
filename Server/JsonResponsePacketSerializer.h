@@ -68,15 +68,19 @@ class JsonResponsePacketSerializer
 
 public:
 
+	// User
 	static std::vector<unsigned char> serializeLoginResponse(LoginResponse loginResponse);
 	static std::vector<unsigned char> serializeSignUpResponse(SignupResponse signupResponse);
 	static std::vector<unsigned char> serializeErrorResponse(ErrorResponse errorResponse);
-
 	static std::vector<unsigned char> serializeLogoutResponse(LogoutResponse logoutResponse);
+
+	// Room
 	static std::vector<unsigned char> serializeGetRoomsResponse(GetRoomsResponse getRoomsResponse);
 	static std::vector<unsigned char> serializeGetPlayersInRoomResponse(GetPlayersInRoomResponse getPlayersInRoomResponse);
 	static std::vector<unsigned char> serializeJoinRoomResponse(JoinRoomResponse joinRoomResponse);
 	static std::vector<unsigned char> serializeCreateRoomResponse(CreateRoomResponse createRoomResponse);
+
+	// Statistics
 	static std::vector<unsigned char> serializegetHighScoreResponse(getHighScoreResponse getHighScoreResponse);
 	static std::vector<unsigned char> serializegetPersonalStatsResponse(getPersonalStatsResponse getPersonalStatsResponse);
 };
