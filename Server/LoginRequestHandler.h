@@ -10,6 +10,7 @@ class LoginRequestHandler : public IRequestHandler
 {
 public:
 
+	LoginRequestHandler(RequestHandlerFactory& factory);
 	bool isRequestRelevant(RequestInfo info) override;
 	RequestResult handleRequest(RequestInfo info) override;
 

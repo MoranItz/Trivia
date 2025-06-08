@@ -2,7 +2,7 @@
 
 LoginRequestHandler* RequestHandlerFactory::createLoginRequestHandler()
 {
-	LoginRequestHandler* LoginReqHandler = new LoginRequestHandler;
+	LoginRequestHandler* LoginReqHandler = new LoginRequestHandler(*this);
 	return LoginReqHandler;
 }
 

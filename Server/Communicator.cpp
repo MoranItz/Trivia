@@ -6,7 +6,7 @@ using std::string;
 
 static const unsigned short PORT = 8826;
 
-Communicator::Communicator()
+Communicator::Communicator(RequestHandlerFactory& factory) : m_handlerFactory(factory)
 {
 	WSADATA wsa_data = { };
 	if (WSAStartup(MAKEWORD(2, 2), &wsa_data) != 0)
@@ -46,7 +46,7 @@ void Communicator::startHandleRequests()
 			std::cerr << "Error accepting client connection: " << WSAGetLastError() << std::endl;
 			continue;
 		}
-		IRequestHandler* requestHandler = new LoginRequestHandler();
+		IRequestHandler* requestHandler = new LoginRequestHandler(m_handlerFactory);
 		m_clients[clientSocket] = requestHandler;
 		std::thread t_clientHandler(&Communicator::handleNewClient, this, clientSocket);
 		t_clientHandler.detach();
