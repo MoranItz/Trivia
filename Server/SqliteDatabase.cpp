@@ -8,7 +8,7 @@ bool SqliteDatabase::open()
 	int res = sqlite3_open(DB_NAME, &m_db);
 	if (res != SQLITE_OK) {
 		m_db = nullptr;
-		std::cout << "Failed to open DB" << std::endl;
+		throw std::exception("Failed to open DB");
 		return false;
 	}
 }
@@ -18,17 +18,18 @@ bool SqliteDatabase::close()
 	if (m_db) {
 		sqlite3_close(m_db);
 		m_db = nullptr;
+		return true;
 	}
 	else
 	{
-		std::cout << "DB is not open!" << std::endl;
+		throw std::exception("DB is not open");
 	}
 }
 
 int callbackUsers(void* data, int argc, char** argv, char** azColName)
 {
 	std::string name;
-	std::list<std::string> * users = (std::list<std::string>*)data;
+	std::list<std::string>* users = (std::list<std::string>*)data;
 
 	for (int i = 0; i < argc; i++) {
 		if (std::string(azColName[i]) == "NAME") {
@@ -43,7 +44,7 @@ int callbackUsers(void* data, int argc, char** argv, char** azColName)
 	return 0;
 }
 
-int SqliteDatabase::doesUserExist(std::string user)
+int SqliteDatabase::doesUserExist(const std::string& user)
 {
 	std::string sql = "SELECT * FROM USERS WHERE Username='" + user + "';";
 	char* errMsg = nullptr;
@@ -59,7 +60,7 @@ int SqliteDatabase::doesUserExist(std::string user)
 	return !users.empty();
 }
 
-int SqliteDatabase::doesPasswordMatch(std::string user, std::string pass)
+int SqliteDatabase::doesPasswordMatch(const std::string& user, const std::string& pass)
 {
 	std::string sql = "SELECT * FROM USERS WHERE Username='" + user + "' AND Password='" + pass + "';";
 	char* errMsg = nullptr;
@@ -75,16 +76,177 @@ int SqliteDatabase::doesPasswordMatch(std::string user, std::string pass)
 	return !users.empty();
 }
 
-int SqliteDatabase::addNewUser(std::string user, std::string password, std::string email)
+int SqliteDatabase::addNewUser(const std::string& user, const std::string& password, const std::string& email)
 {
-	std::string sql = "INSERT INTO USERS(Username, Password, Email) VALUES('"
-		+ user + "' ,'" + password + "' ,'" + email + "');";
+	std::string sql = "INSERT INTO USERS(Username, Password, Email) VALUES("
+		+ user + " ," + password + " ," + email + ");";
 	char* errMsg = nullptr;
 
 	int res = sqlite3_exec(m_db, sql.c_str(), nullptr, nullptr, &errMsg);
 	if (res != SQLITE_OK)
 	{
+		char* msg = errMsg;
+		sqlite3_free(errMsg);
+		throw std::exception(msg);
+	}
+	return res;
+}
+
+int callbackQuestions(void* data, int argc, char** argv, char** azColName)
+{
+	std::string question;
+	std::vector<std::string> answers(4);
+	unsigned int corAnsId;
+	std::vector<Question>* questions = (std::vector<Question>*)data;
+
+	for (int i = 0; i < argc; i++) {
+		if (std::string(azColName[i]) == "QUESTION") {
+			question = argv[i];
+		}
+
+		if (std::string(azColName[i]) == "OPT1") {
+			answers[0] = argv[i];
+		}
+
+		if (std::string(azColName[i]) == "OPT2") {
+			answers[1] = argv[i];
+		}
+
+		if (std::string(azColName[i]) == "OPT3") {
+			answers[2] = argv[i];
+		}
+
+		if (std::string(azColName[i]) == "OPT4") {
+			answers[3] = argv[i];
+		}
+
+		if (std::string(azColName[i]) == "ANS_ID") {
+			corAnsId = std::stoi(argv[i]);
+		}
+	}
+
+	if (!question.empty())
+	{
+		questions->emplace_back(question, answers[0], answers[1], answers[2], answers[3], corAnsId);
+	}
+	return 0;
+}
+
+int callbackStats(void* data, int argc, char** argv, char** azColName)
+{
+	auto* stats = (UserStats*)(data);
+
+	for (int i = 0; i < argc; ++i)
+	{
+		std::string col = azColName[i];
+		std::string val = argv[i] ? argv[i] : "";
+
+		if (col == "AVG_ANS_TIME") stats->avgTime = std::stof(val);
+		else if (col == "NUM_COR_ANS") stats->correct = std::stoi(val);
+		else if (col == "NUM_ANS") stats->total = std::stoi(val);
+		else if (col == "GAMES") stats->games = std::stoi(val);
+		else if (col == "SCORE") stats->score = std::stoi(val);
+	}
+
+	return 0;
+}
+
+int callbackHighScores(void* data, int argc, char** argv, char** azColName)
+{
+	auto* stats = (std::vector<std::string>*)(data);
+	std::string user = "";
+	int score = -1;
+
+	for (int i = 0; i < argc; ++i)
+	{
+		std::string col = azColName[i];
+		std::string val = argv[i] ? argv[i] : "";
+
+		if (col == "USER") user = val;
+		else if (col == "SCORE") score = std::stoi(val);
+	}
+
+	if (score != -1 && user != "")
+	{
+		stats->push_back(user + ": " + std::to_string(score));
+	}
+
+	return 0;
+}
+
+
+std::vector<Question> SqliteDatabase::getQuestions(unsigned int count) const
+{
+	std::string sql = "SELECT * FROM QUESTIONS ORDER BY RANDOM() LIMIT " + std::to_string(count) + ";";
+	char* errMsg = nullptr;
+
+	std::vector<Question> questions;
+	int res = sqlite3_exec(m_db, sql.c_str(), callbackQuestions, &questions, &errMsg);
+	if (res != SQLITE_OK)
+	{
 		std::cout << errMsg << std::endl;
 		sqlite3_free(errMsg);
 	}
+
+	return questions;
+}
+
+float SqliteDatabase::getPlayerAverageAnswerTime(const std::string& username) const
+{
+	UserStats stats;
+	std::string sql = "SELECT * FROM STATISTICS WHERE USERNAME = '" + username + "';";
+	char* errMsg = nullptr;
+
+	sqlite3_exec(m_db, sql.c_str(), callbackStats, &stats, &errMsg);
+	return stats.avgTime;
+}
+
+unsigned int SqliteDatabase::getNumOfCorrectAnswers(const std::string& username) const
+{
+	UserStats stats;
+	std::string sql = "SELECT * FROM STATISTICS WHERE USERNAME = '" + username + "';";
+	char* errMsg = nullptr;
+
+	sqlite3_exec(m_db, sql.c_str(), callbackStats, &stats, &errMsg);
+	return stats.correct;
+}
+
+unsigned int SqliteDatabase::getNumOfTotalAnswers(const std::string& username) const
+{
+	UserStats stats;
+	std::string sql = "SELECT * FROM STATISTICS WHERE USERNAME = '" + username + "';";
+	char* errMsg = nullptr;
+
+	sqlite3_exec(m_db, sql.c_str(), callbackStats, &stats, &errMsg);
+	return stats.total;
+}
+
+unsigned int SqliteDatabase::getNumOfPlayerGames(const std::string& username) const
+{
+	UserStats stats;
+	std::string sql = "SELECT * FROM STATISTICS WHERE USERNAME = '" + username + "';";
+	char* errMsg = nullptr;
+
+	sqlite3_exec(m_db, sql.c_str(), callbackStats, &stats, &errMsg);
+	return stats.games;
+}
+
+unsigned int SqliteDatabase::getPlayerScore(const std::string& username) const
+{
+	UserStats stats;
+	std::string sql = "SELECT * FROM STATISTICS WHERE USERNAME = '" + username + "';";
+	char* errMsg = nullptr;
+
+	sqlite3_exec(m_db, sql.c_str(), callbackStats, &stats, &errMsg);
+	return stats.score;
+}
+
+std::vector<std::string> SqliteDatabase::getHighScores() const
+{
+	std::vector<std::string> highScores;
+	std::string sql = "SELECT * FROM STATISTICS ORDER BY SCORE LIMIT 5;";
+	char* errMsg = nullptr;
+
+	sqlite3_exec(m_db, sql.c_str(), callbackHighScores, &highScores, &errMsg);
+	return highScores;
 }

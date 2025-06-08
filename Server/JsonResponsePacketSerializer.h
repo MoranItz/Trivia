@@ -12,6 +12,7 @@
 #define ERROR_CODE 69
 
 #define SUCCESS_CODE 104
+#define FAIL_CODE 105
 
 #include "json.hpp"
 #include "Room.h"

@@ -7,7 +7,8 @@ private:
 	std::string m_username;
 
 public:
-	LoggedUser(std::string user);
+	LoggedUser(const std::string& user);
 	std::string getUsername() const;
+	bool operator==(const LoggedUser& other) const;
 };
 

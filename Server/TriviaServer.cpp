@@ -18,7 +18,7 @@ void TriviaServer::run()
 	{
 		std::string command;
 		std::getline(std::cin, command);
-		
+
 		if (command == "EXIT")
 		{
 			break;
