@@ -1,4 +1,5 @@
 #include "JsonResponsePacketSerializer.h"
+#include "Room.h"
 #include <bitset>
 
 std::vector<unsigned char> JsonResponsePacketSerializer::serializeLoginResponse(LoginResponse loginResponse)
@@ -94,7 +95,7 @@ std::vector<unsigned char> JsonResponsePacketSerializer::serializeGetRoomsRespon
     std::vector<unsigned char> vector;
     std::string rooms = "";
 
-    for (auto room : getRoomsResponse.rooms)
+    for (auto& room : getRoomsResponse.rooms)
     {
         rooms += room.name + ", ";
     }
@@ -124,7 +125,7 @@ std::vector<unsigned char> JsonResponsePacketSerializer::serializeGetPlayersInRo
     std::vector<unsigned char> vector;
     std::string players = "";
 
-    for (auto player : getPlayersInRoomResponse.players)
+    for (auto& player : getPlayersInRoomResponse.players)
     {
         players += player + ", ";
     }
@@ -198,7 +199,7 @@ std::vector<unsigned char> JsonResponsePacketSerializer::serializegetHighScoreRe
     std::vector<unsigned char> vector;
     std::string statistics = "";
 
-    for (auto stat : getHighScoreResponse.statistics)
+    for (auto& stat : getHighScoreResponse.statistics)
     {
         statistics += stat + ", ";
     }
@@ -228,7 +229,7 @@ std::vector<unsigned char> JsonResponsePacketSerializer::serializegetPersonalSta
     std::vector<unsigned char> vector;
     std::string statistics = "";
 
-    for (auto stat : getPersonalStatsResponse.statistics)
+    for (auto& stat : getPersonalStatsResponse.statistics)
     {
         statistics += stat + ", ";
     }

@@ -1,6 +1,7 @@
 #include "Communicator.h"
 #include <string>
 #include <thread>
+#include "LoginRequestHandler.h"
 
 using std::string;
 

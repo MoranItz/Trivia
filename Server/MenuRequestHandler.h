@@ -1,6 +1,6 @@
 #pragma once
 #include "IRequestHandler.h"
-#include "RequestHandlerFactory.h"
+//#include "RequestHandlerFactory.h"
 #include "LoggedUser.h"
 
 class RequestHandlerFactory;

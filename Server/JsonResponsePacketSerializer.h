@@ -19,7 +19,9 @@
 #define FAIL_CODE 105
 
 #include "json.hpp"
-#include "Room.h"
+//#include "Room.h"
+
+struct RoomData;
 
 #include <string>
 #include <vector>

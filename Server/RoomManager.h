@@ -15,6 +15,6 @@ public:
 	Status deleteRoom(unsigned int ID);
 	unsigned int getRoomState(unsigned int ID) const;
 	std::vector<RoomData> getRooms() const;
-	std::optional<Room&> getRoom(unsigned int ID);
+	Room& getRoom(unsigned int ID);
 };
 

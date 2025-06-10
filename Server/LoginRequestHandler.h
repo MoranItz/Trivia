@@ -1,6 +1,7 @@
 #pragma once
+#include "LoginManager.h"
 #include "IRequestHandler.h"
-#include "RequestHandlerFactory.h"
+//#include "RequestHandlerFactory.h"
 #include "JsonResponsePacketSerializer.h"
 #include "JsonRequestPacketDeserializer.h"
 

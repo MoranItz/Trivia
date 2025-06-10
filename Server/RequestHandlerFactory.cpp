@@ -1,4 +1,6 @@
 #include "RequestHandlerFactory.h"
+#include "LoginRequestHandler.h"
+#include "MenuRequestHandler.h"
 
 LoginRequestHandler* RequestHandlerFactory::createLoginRequestHandler()
 {

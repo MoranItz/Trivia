@@ -52,7 +52,7 @@ std::vector<RoomData> RoomManager::getRooms() const
 	return rooms;
 }
 
-std::optional<Room&> RoomManager::getRoom(unsigned int ID)
+Room& RoomManager::getRoom(unsigned int ID)
 {
 	auto it = m_rooms.find(ID);
 

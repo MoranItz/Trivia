@@ -1,4 +1,7 @@
 #include "MenuRequestHandler.h"
+#include "LoginRequestHandler.h"
+#include "RequestHandlerFactory.h"
+#include <random>
 
 MenuRequestHandler::MenuRequestHandler(RequestHandlerFactory& factory, LoggedUser user) : m_handlerFactory(factory), m_user(user) {}
 
@@ -111,7 +114,7 @@ RequestResult MenuRequestHandler::getPlayersInRoom(RequestInfo info)
 	GetPlayersInRoomResponse getPlayersResponse = GetPlayersInRoomResponse();
 
 	auto room = m_handlerFactory.getRoomManager().getRoom(getPlayers.roomId);
-	auto users = room.value().getAllUsers();
+	auto users = room.getAllUsers();
 
 	getPlayersResponse.players = users;
 
@@ -162,7 +165,7 @@ RequestResult MenuRequestHandler::joinRoom(RequestInfo info)
 
 	JoinRoomResponse joinRoomResponse = JoinRoomResponse();
 
-	switch (m_handlerFactory.getRoomManager().getRoom(joinRoom.roomId).value().addUser(LoggedUser("tempUser")))
+	switch (m_handlerFactory.getRoomManager().getRoom(joinRoom.roomId).addUser(LoggedUser("tempUser")))
 	{
 	case Status::OK:
 		joinRoomResponse.status = SUCCESS_CODE;
@@ -182,6 +185,12 @@ RequestResult MenuRequestHandler::joinRoom(RequestInfo info)
 
 RequestResult MenuRequestHandler::createRoom(RequestInfo info)
 {
+	// Generating a random room ID
+	std::random_device rd;
+	std::mt19937 gen(rd());
+	std::uniform_int_distribution<int> distr(10000, 99999);
+	int randId = distr(gen);
+
 	RequestResult result;
 	auto buffer = info.buffer;
 
@@ -195,7 +204,7 @@ RequestResult MenuRequestHandler::createRoom(RequestInfo info)
 	roomData.maxPlayers = createRoom.maxUsers;
 	roomData.numOfQuestionsInGame = createRoom.questionCount;
 	roomData.timePerQuestion = createRoom.answerTimeout;
-	roomData.id = 12345;
+	roomData.id = randId;
 
 	switch (m_handlerFactory.getRoomManager().createRoom(LoggedUser("tempUser"), roomData))
 	{
