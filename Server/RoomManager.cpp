@@ -1,33 +1,31 @@
 #include "RoomManager.h"
 
-void RoomManager::createRoom(LoggedUser user, RoomData room)
+Status RoomManager::createRoom(LoggedUser user, RoomData room)
 {
 	auto it = m_rooms.find(room.id);
 
-	if(it == m_rooms.end())
+	if (it == m_rooms.end())
 	{
 		Room newRoom = Room(room);
 		newRoom.addUser(user);
 		m_rooms.insert(std::pair(room.id, newRoom));
+		return Status::OK;
 	}
-	else
-	{
-		throw std::exception("Room already exists!");
-	}
+
+	return Status::FAIL;
 }
 
-void RoomManager::deleteRoom(unsigned int ID)
+Status RoomManager::deleteRoom(unsigned int ID)
 {
 	auto it = m_rooms.find(ID);
 
 	if (it != m_rooms.end())
 	{
 		m_rooms.erase(ID);
+		return Status::OK;
 	}
-	else
-	{
-		throw std::exception("Room not found!");
-	}
+
+	return Status::FAIL;
 }
 
 unsigned int RoomManager::getRoomState(unsigned int ID) const
@@ -38,10 +36,8 @@ unsigned int RoomManager::getRoomState(unsigned int ID) const
 	{
 		return (*it).second.getData().RoomStatus;
 	}
-	else
-	{
-		throw std::exception("Room not found!");
-	}
+
+	return (unsigned int)Status::FAIL;
 }
 
 std::vector<RoomData> RoomManager::getRooms() const

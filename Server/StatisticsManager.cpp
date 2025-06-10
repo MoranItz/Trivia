@@ -12,4 +12,7 @@ std::vector<std::string> StatisticsManager::getUserStatistics(std::string userna
     stats.push_back(std::to_string(m_database->getPlayerAverageAnswerTime(username)));
     stats.push_back(std::to_string(m_database->getNumOfCorrectAnswers(username)));
     stats.push_back(std::to_string(m_database->getNumOfTotalAnswers(username)));
+    stats.push_back(std::to_string(m_database->getPlayerScore(username)));
+
+    return stats;
 }

@@ -7,45 +7,45 @@
 using json = nlohmann::json;
 
 // Login request
-typedef struct LoginRequest
+struct LoginRequest
 {
 	std::string username;
 	std::string password;
 
-} LoginRequest;
+};
 
 // Signup request
-typedef struct SignupRequest
+struct SignupRequest
 {
 	std::string username;
 	std::string password;
 	std::string email;
 
-} SignupRequest;
+};
 
 // GetPlayersInRoom request
-typedef struct GetPlayersInRoomRequest
+struct GetPlayersInRoomRequest
 {
 	unsigned int roomId;
 
-} GetPlayersInRoomRequest;
+};
 
 // JoinRoom request
-typedef struct JoinRoomRequest
+struct JoinRoomRequest
 {
 	unsigned int roomId;
 
-} JoinRoomRequest;
+};
 
 // CreateRoom request
-typedef struct CreateRoomRequest
+struct CreateRoomRequest
 {
 	std::string roomName;
 	unsigned int maxUsers;
 	unsigned int questionCount;
 	unsigned int answerTimeout;
 
-} CreateRoomRequest;
+};
 
 
 class JsonRequestPacketDeserializer

@@ -12,7 +12,7 @@
 class Communicator
 {
 public:
-	Communicator();
+	Communicator(RequestHandlerFactory& factory);
 	~Communicator();
 
 

@@ -1,7 +1,9 @@
 #pragma once
 #include <iostream>
 #include <vector>
+
 #include "LoggedUser.h"
+#include "JsonResponsePacketSerializer.h"
 
 struct RoomData
 {
@@ -25,8 +27,8 @@ public:
 
 	RoomData getData() const;
 
-	void addUser(LoggedUser user);
-	void removeUser(LoggedUser user);
+	Status addUser(LoggedUser user);
+	Status removeUser(LoggedUser user);
 	std::vector<std::string> getAllUsers() const;
 
 };

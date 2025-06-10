@@ -10,32 +10,30 @@ RoomData Room::getData() const
 	return m_metaData;
 }
 
-void Room::addUser(LoggedUser user)
+Status Room::addUser(LoggedUser user)
 {
 	auto it = std::find(m_users.begin(), m_users.end(), user);
 
 	if (it == m_users.end())
 	{
 		m_users.push_back(user);
+		return Status::OK;
 	}
-	else
-	{
-		std::cout << "User already in room" << std::endl;
-	}
+
+	return Status::FAIL;
 }
 
-void Room::removeUser(LoggedUser user)
+Status Room::removeUser(LoggedUser user)
 {
 	auto it = std::find(m_users.begin(), m_users.end(), user);
 
 	if (it != m_users.end())
 	{
 		m_users.erase(it);
+		return Status::OK;
 	}
-	else
-	{
-		std::cout << "User does was not found in room" << std::endl;
-	}
+
+	return Status::FAIL;
 }
 
 std::vector<std::string> Room::getAllUsers() const

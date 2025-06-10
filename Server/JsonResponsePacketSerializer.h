@@ -3,12 +3,16 @@
 #define LOGIN_CODE 1
 #define SIGNUP_CODE 2
 #define LOGOUT_CODE 3
+
 #define GETROOMS_CODE 4
 #define PLAYERSINROOM_CODE 5
+
 #define HIGHSCORE_CODE 6
 #define PERSONALSTATS_CODE 7
+
 #define JOIN_ROOM 8
 #define CREATE_ROOM 9
+
 #define ERROR_CODE 69
 
 #define SUCCESS_CODE 104
@@ -16,6 +20,7 @@
 
 #include "json.hpp"
 #include "Room.h"
+
 #include <string>
 #include <vector>
 
@@ -62,6 +67,11 @@ struct JoinRoomResponse {
 
 struct CreateRoomResponse {
 	unsigned int status;
+};
+
+enum class Status {
+	OK,
+	FAIL
 };
 
 class JsonResponsePacketSerializer

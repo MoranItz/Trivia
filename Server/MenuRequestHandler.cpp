@@ -1,1 +1,216 @@
 #include "MenuRequestHandler.h"
+
+MenuRequestHandler::MenuRequestHandler(RequestHandlerFactory& factory, LoggedUser user) : m_handlerFactory(factory), m_user(user) {}
+
+bool MenuRequestHandler::isRequestRelevant(RequestInfo info)
+{
+	if (info.id == CREATE_ROOM || info.id == GETROOMS_CODE || info.id == PLAYERSINROOM_CODE || info.id == JOIN_ROOM
+		|| info.id == HIGHSCORE_CODE || info.id == PERSONALSTATS_CODE || info.id == LOGOUT_CODE)
+	{
+		return true;
+	}
+	return false;
+}
+
+RequestResult MenuRequestHandler::handleRequest(RequestInfo info)
+{
+	RequestResult result;
+
+	auto buffer = info.buffer;
+
+	switch (info.id)
+	{
+	case LOGOUT_CODE:
+	{
+		result = logout(info);
+		break;
+	}
+	case GETROOMS_CODE:
+	{
+		result = getRooms(info);
+		break;
+	}
+	case PLAYERSINROOM_CODE:
+	{
+		result = getPlayersInRoom(info);
+		break;
+	}
+	case HIGHSCORE_CODE:
+	{
+		result = getHighScores(info);
+		break;
+	}
+	case PERSONALSTATS_CODE:
+	{
+		result = getPersonalStats(info);
+		break;
+	}
+	case JOIN_ROOM:
+	{
+		result = joinRoom(info);
+		break;
+	}
+	case CREATE_ROOM:
+	{
+		result = createRoom(info);
+		break;
+	}
+	}
+
+	return result;
+}
+
+RequestResult MenuRequestHandler::logout(RequestInfo info)
+{
+	RequestResult result;
+	auto buffer = info.buffer;
+
+	LogoutResponse logoutResponse = LogoutResponse();
+
+	switch (m_handlerFactory.getLoginManager().logout("tempUser"))
+	{
+	case Status::OK:
+		logoutResponse.status = SUCCESS_CODE;
+		result.newHandler = m_handlerFactory.createLoginRequestHandler();
+		break;
+
+	case Status::FAIL:
+		logoutResponse.status = FAIL_CODE;
+		result.newHandler = this;
+		break;
+	}
+
+	result.response = JsonResponsePacketSerializer::serializeLogoutResponse(logoutResponse);
+
+	return result;
+}
+
+RequestResult MenuRequestHandler::getRooms(RequestInfo info)
+{
+	RequestResult result;
+	auto buffer = info.buffer;
+
+	GetRoomsResponse getRoomsResponse = GetRoomsResponse();
+
+	getRoomsResponse.rooms = m_handlerFactory.getRoomManager().getRooms();
+	getRoomsResponse.status = (unsigned int)Status::OK;
+
+	result.response = JsonResponsePacketSerializer::serializeGetRoomsResponse(getRoomsResponse);
+
+	return result;
+}
+
+RequestResult MenuRequestHandler::getPlayersInRoom(RequestInfo info)
+{
+	RequestResult result;
+	auto buffer = info.buffer;
+
+	GetPlayersInRoomRequest getPlayers;
+	getPlayers = JsonRequestPacketDeserializer::deserializeGetPlayersInRoomRequest(buffer);
+
+	GetPlayersInRoomResponse getPlayersResponse = GetPlayersInRoomResponse();
+
+	auto room = m_handlerFactory.getRoomManager().getRoom(getPlayers.roomId);
+	auto users = room.value().getAllUsers();
+
+	getPlayersResponse.players = users;
+
+	result.response = JsonResponsePacketSerializer::serializeGetPlayersInRoomResponse(getPlayersResponse);
+
+	return result;
+}
+
+RequestResult MenuRequestHandler::getHighScores(RequestInfo info)
+{
+	RequestResult result;
+	auto buffer = info.buffer;
+
+	getHighScoreResponse highScoreResponse = getHighScoreResponse();
+
+	auto scores = m_handlerFactory.getStatisticsManager().getHighScore();
+	highScoreResponse.statistics = scores;
+	highScoreResponse.status = (unsigned int)Status::OK;
+
+	result.response = JsonResponsePacketSerializer::serializegetHighScoreResponse(highScoreResponse);
+
+	return result;
+}
+
+RequestResult MenuRequestHandler::getPersonalStats(RequestInfo info)
+{
+	RequestResult result;
+	auto buffer = info.buffer;
+
+	getPersonalStatsResponse personalStatsResponse = getPersonalStatsResponse();
+
+	auto stats = m_handlerFactory.getStatisticsManager().getUserStatistics("tempUser");
+	personalStatsResponse.statistics = stats;
+	personalStatsResponse.status = (unsigned int)Status::OK;
+
+	result.response = JsonResponsePacketSerializer::serializegetPersonalStatsResponse(personalStatsResponse);
+
+	return result;
+}
+
+RequestResult MenuRequestHandler::joinRoom(RequestInfo info)
+{
+	RequestResult result;
+	auto buffer = info.buffer;
+
+	JoinRoomRequest joinRoom;
+	joinRoom = JsonRequestPacketDeserializer::deserializeJoinRoomRequest(buffer);
+
+	JoinRoomResponse joinRoomResponse = JoinRoomResponse();
+
+	switch (m_handlerFactory.getRoomManager().getRoom(joinRoom.roomId).value().addUser(LoggedUser("tempUser")))
+	{
+	case Status::OK:
+		joinRoomResponse.status = SUCCESS_CODE;
+		result.newHandler = this;
+		break;
+
+	case Status::FAIL:
+		joinRoomResponse.status = FAIL_CODE;
+		result.newHandler = this;
+		break;
+	}
+
+	result.response = JsonResponsePacketSerializer::serializeJoinRoomResponse(joinRoomResponse);
+
+	return result;
+}
+
+RequestResult MenuRequestHandler::createRoom(RequestInfo info)
+{
+	RequestResult result;
+	auto buffer = info.buffer;
+
+	CreateRoomRequest createRoom;
+	createRoom = JsonRequestPacketDeserializer::deserializeCreateRoomRequest(buffer);
+
+	CreateRoomResponse createRoomResponse = CreateRoomResponse();
+
+	RoomData roomData = RoomData();
+	roomData.name = createRoom.roomName;
+	roomData.maxPlayers = createRoom.maxUsers;
+	roomData.numOfQuestionsInGame = createRoom.questionCount;
+	roomData.timePerQuestion = createRoom.answerTimeout;
+	roomData.id = 12345;
+
+	switch (m_handlerFactory.getRoomManager().createRoom(LoggedUser("tempUser"), roomData))
+	{
+	case Status::OK:
+		createRoomResponse.status = SUCCESS_CODE;
+		result.newHandler = this;
+		break;
+
+	case Status::FAIL:
+		createRoomResponse.status = FAIL_CODE;
+		result.newHandler = this;
+		break;
+	}
+
+	result.response = JsonResponsePacketSerializer::serializeCreateRoomResponse(createRoomResponse);
+
+	return result;
+}

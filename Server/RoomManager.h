@@ -2,6 +2,7 @@
 #include <map>
 #include <optional>
 #include "Room.h"
+#include "JsonRequestPacketDeserializer.h"
 
 class RoomManager
 {
@@ -10,8 +11,8 @@ private:
 
 public:
 
-	void createRoom(LoggedUser user, RoomData room);
-	void deleteRoom(unsigned int ID);
+	Status createRoom(LoggedUser user, RoomData room);
+	Status deleteRoom(unsigned int ID);
 	unsigned int getRoomState(unsigned int ID) const;
 	std::vector<RoomData> getRooms() const;
 	std::optional<Room&> getRoom(unsigned int ID);

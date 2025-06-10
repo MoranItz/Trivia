@@ -105,7 +105,7 @@ std::vector<unsigned char> JsonResponsePacketSerializer::serializeGetRoomsRespon
     std::string message = messageJson.dump();
     unsigned long messageLen = message.length();
 
-    vector.push_back(std::bitset<1>(SIGNUP_CODE).to_string().c_str()[0]);
+    vector.push_back(std::bitset<1>(GETROOMS_CODE).to_string().c_str()[0]);
 
     std::string lengthBytes = std::bitset<4>(messageLen).to_string().c_str();
     for (int i = 0; i < 4; i++) {
@@ -135,7 +135,7 @@ std::vector<unsigned char> JsonResponsePacketSerializer::serializeGetPlayersInRo
     std::string message = messageJson.dump();
     unsigned long messageLen = message.length();
 
-    vector.push_back(std::bitset<1>(SIGNUP_CODE).to_string().c_str()[0]);
+    vector.push_back(std::bitset<1>(PLAYERSINROOM_CODE).to_string().c_str()[0]);
 
     std::string lengthBytes = std::bitset<4>(messageLen).to_string().c_str();
     for (int i = 0; i < 4; i++) {
@@ -157,7 +157,7 @@ std::vector<unsigned char> JsonResponsePacketSerializer::serializeJoinRoomRespon
     std::string message = messageJson.dump();
     unsigned long messageLen = message.length();
 
-    vector.push_back(std::bitset<1>(SIGNUP_CODE).to_string().c_str()[0]);
+    vector.push_back(std::bitset<1>(JOIN_ROOM).to_string().c_str()[0]);
 
     std::string lengthBytes = std::bitset<4>(messageLen).to_string().c_str();
     for (int i = 0; i < 4; i++) {
@@ -179,7 +179,7 @@ std::vector<unsigned char> JsonResponsePacketSerializer::serializeCreateRoomResp
     std::string message = messageJson.dump();
     unsigned long messageLen = message.length();
 
-    vector.push_back(std::bitset<1>(SIGNUP_CODE).to_string().c_str()[0]);
+    vector.push_back(std::bitset<1>(CREATE_ROOM).to_string().c_str()[0]);
 
     std::string lengthBytes = std::bitset<4>(messageLen).to_string().c_str();
     for (int i = 0; i < 4; i++) {
@@ -209,7 +209,7 @@ std::vector<unsigned char> JsonResponsePacketSerializer::serializegetHighScoreRe
     std::string message = messageJson.dump();
     unsigned long messageLen = message.length();
 
-    vector.push_back(std::bitset<1>(SIGNUP_CODE).to_string().c_str()[0]);
+    vector.push_back(std::bitset<1>(HIGHSCORE_CODE).to_string().c_str()[0]);
 
     std::string lengthBytes = std::bitset<4>(messageLen).to_string().c_str();
     for (int i = 0; i < 4; i++) {
@@ -239,7 +239,7 @@ std::vector<unsigned char> JsonResponsePacketSerializer::serializegetPersonalSta
     std::string message = messageJson.dump();
     unsigned long messageLen = message.length();
 
-    vector.push_back(std::bitset<1>(SIGNUP_CODE).to_string().c_str()[0]);
+    vector.push_back(std::bitset<1>(PERSONALSTATS_CODE).to_string().c_str()[0]);
 
     std::string lengthBytes = std::bitset<4>(messageLen).to_string().c_str();
     for (int i = 0; i < 4; i++) {

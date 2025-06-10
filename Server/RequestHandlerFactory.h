@@ -8,6 +8,7 @@
 #include "IDataBase.h"
 
 class LoginRequestHandler;
+class MenuRequestHandler;
 
 class RequestHandlerFactory {
 
@@ -21,4 +22,9 @@ public:
 
 	LoginRequestHandler* createLoginRequestHandler();
 	LoginManager& getLoginManager();
+
+	MenuRequestHandler* createMenuRequestHandler(LoggedUser user);
+
+	StatisticsManager& getStatisticsManager();
+	RoomManager& getRoomManager();
 };
