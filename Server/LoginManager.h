@@ -5,6 +5,21 @@
 
 #include <vector>
 
+enum class SignupStatus {
+	OK,
+	FAIL
+};
+
+enum class LoginStatus {
+	OK,
+	FAIL
+};
+
+enum class LogoutStatus {
+	OK,
+	FAIL
+};
+
 class LoginManager
 {
 private:

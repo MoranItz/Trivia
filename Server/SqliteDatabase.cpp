@@ -186,6 +186,7 @@ std::vector<Question> SqliteDatabase::getQuestions(unsigned int count) const
 	{
 		std::cout << errMsg << std::endl;
 		sqlite3_free(errMsg);
+		throw std::exception(msg);
 	}
 
 	return questions;
