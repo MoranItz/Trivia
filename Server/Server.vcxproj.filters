@@ -9,6 +9,10 @@
       <UniqueIdentifier>{D45F4B2C-57F0-4DFA-9F99-4E547C4BB111}</UniqueIdentifier>
       <Extensions>h;hh;hpp;hxx;hm;inl;inc;xsd</Extensions>
     </Filter>
+    <Filter Include="Resources">
+      <UniqueIdentifier>{C5D0D2F4-6D5B-4B58-A65F-3F0D2F6B1A8C}</UniqueIdentifier>
+      <Extensions>config</Extensions>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <!-- Source Files -->
