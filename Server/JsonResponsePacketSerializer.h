@@ -4,6 +4,9 @@
 #define SIGNUP_CODE 2
 #define ERROR_CODE 69
 
+#define SUCCESS_CODE 104
+#define FAIL_CODE 105
+
 #include "json.hpp"
 #include <string>
 #include <vector>
@@ -26,8 +29,6 @@ class JsonResponsePacketSerializer
 {
 
 public:
-
-	static unsigned char* longToBytes(unsigned long n);
 
 	static std::vector<unsigned char> serializeLoginResponse(LoginResponse loginResponse);
 	static std::vector<unsigned char> serializeSignUpResponse(SignupResponse signupResponse);

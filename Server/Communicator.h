@@ -12,7 +12,7 @@
 class Communicator
 {
 public:
-	Communicator();
+	Communicator(RequestHandlerFactory& factory);
 	~Communicator();
 
 
@@ -21,6 +21,7 @@ public:
 private:
 	SOCKET m_serverSocket;
 	std::map<SOCKET, IRequestHandler*> m_clients;
+	RequestHandlerFactory& m_handlerFactory;
 
 	void bindAndListen();
 	void handleNewClient(const SOCKET client);

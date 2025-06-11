@@ -2,7 +2,7 @@
 #include <thread>
 #include <string>
 
-TriviaServer::TriviaServer() : m_communicator() {}
+TriviaServer::TriviaServer() : m_communicator(m_handlerFactory), m_database(), m_handlerFactory() {}
 
 TriviaServer::~TriviaServer() {}
 
