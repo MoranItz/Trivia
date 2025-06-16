@@ -4,9 +4,6 @@
 
 LoginRequestHandler::LoginRequestHandler(RequestHandlerFactory& factory, LoginManager& manager) : m_handlerFactory(factory), m_loginManager(manager) {}
 
-LoginRequestHandler::LoginRequestHandler(RequestHandlerFactory& factory) : m_handlerFactory(factory) {
-}
-
 bool LoginRequestHandler::isRequestRelevant(RequestInfo info)
 {
 	if (info.id == LOGIN_CODE || info.id == SIGNUP_CODE)
