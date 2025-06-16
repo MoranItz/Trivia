@@ -7,7 +7,7 @@
 class TriviaServer
 {
 public:
-	TriviaServer();
+	TriviaServer(IDataBase* db);
 	~TriviaServer();
 
 	void run();

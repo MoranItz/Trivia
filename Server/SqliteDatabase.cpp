@@ -5,12 +5,44 @@
 bool SqliteDatabase::open()
 {
 	int file_exist = _access(DB_NAME, 0);
+	std::string createTables =
+		"CREATE TABLE IF NOT EXISTS \"QUESTIONS\" ("
+		"\"QUESTION\" TEXT UNIQUE,"
+		"\"OPT1\" TEXT,"
+		"\"OPT2\" TEXT,"
+		"\"OPT3\" TEXT,"
+		"\"OPT4\" TEXT,"
+		"\"ANS_ID\" INTEGER);"
+
+		"CREATE TABLE IF NOT EXISTS \"STATISTICS\" ("
+		"\"USER\" TEXT,"
+		"\"AVG_ANS_TIME\" NUMERIC(10, 2),"
+		"\"NUM_COR_ANS\" INTEGER,"
+		"\"NUM_ANS\" INTEGER,"
+		"\"GAMES\" INTEGER,"
+		"\"SCORE\" INT AS(NUM_COR_ANS * ((NUM_COR_ANS * 1.0 / NUM_ANS) + (10.0 / AVG_ANS_TIME))));"
+
+		"CREATE TABLE IF NOT EXISTS \"USERS\" ("
+		"\"Username\" TEXT,"
+		"\"Password\" TEXT,"
+		"\"Email\" TEXT);";
+
 	int res = sqlite3_open(DB_NAME, &m_db);
 	if (res != SQLITE_OK) {
 		m_db = nullptr;
 		throw std::exception("Failed to open DB");
 		return false;
 	}
+
+	if (file_exist == -1) {
+		res = sqlite3_exec(m_db, createTables.c_str(), NULL, NULL, NULL);
+		if (res != SQLITE_OK) {
+			m_db = nullptr;
+			throw std::exception("Failed to create tables");
+			return false;
+		}
+	}
+	return true;
 }
 
 bool SqliteDatabase::close()

@@ -2,7 +2,11 @@
 #include <thread>
 #include <string>
 
-TriviaServer::TriviaServer() : m_communicator(m_handlerFactory), m_database(), m_handlerFactory() {}
+TriviaServer::TriviaServer(IDataBase* db) :
+	m_communicator(m_handlerFactory), m_database(db), m_handlerFactory()
+{
+	db->open();
+}
 
 TriviaServer::~TriviaServer() {}
 
