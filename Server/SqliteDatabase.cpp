@@ -110,8 +110,8 @@ int SqliteDatabase::doesPasswordMatch(const std::string& user, const std::string
 
 int SqliteDatabase::addNewUser(const std::string& user, const std::string& password, const std::string& email)
 {
-	std::string sql = "INSERT INTO USERS(Username, Password, Email) VALUES("
-		+ user + " ," + password + " ," + email + ");";
+	std::string sql = "INSERT INTO USERS(Username, Password, Email) VALUES('"
+		+ user + "' ,'" + password + "' ,'" + email + "');";
 	char* errMsg = nullptr;
 
 	int res = sqlite3_exec(m_db, sql.c_str(), nullptr, nullptr, &errMsg);
