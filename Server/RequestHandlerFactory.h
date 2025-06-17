@@ -19,6 +19,7 @@ private:
 	StatisticsManager m_statisticsManager;
 
 public:
+	RequestHandlerFactory(IDataBase* m_db);
 
 	LoginRequestHandler* createLoginRequestHandler();
 	LoginManager& getLoginManager();

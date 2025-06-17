@@ -10,6 +10,7 @@ private:
 	std::map<unsigned int, Room> m_rooms;
 
 public:
+	RoomManager() = default;
 
 	Status createRoom(LoggedUser user, RoomData room);
 	Status deleteRoom(unsigned int ID);

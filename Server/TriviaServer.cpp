@@ -3,7 +3,7 @@
 #include <string>
 
 TriviaServer::TriviaServer(IDataBase* db) :
-	m_communicator(m_handlerFactory), m_database(db), m_handlerFactory()
+	m_communicator(m_handlerFactory), m_database(db), m_handlerFactory(db)
 {
 	db->open();
 }

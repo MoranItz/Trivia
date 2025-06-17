@@ -1,5 +1,9 @@
 #include "LoginManager.h"
 
+LoginManager::LoginManager(IDataBase* m_db) : m_database(m_db)
+{
+}
+
 Status LoginManager::signup(const std::string& user, const std::string& pass, const std::string& mail)
 {
 	if (!m_database->doesUserExist(user))
