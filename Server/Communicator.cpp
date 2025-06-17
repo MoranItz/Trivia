@@ -78,9 +78,6 @@ void Communicator::bindAndListen()
 void Communicator::handleNewClient(const SOCKET client)
 {
 	int i = 0;
-	string msg = "Hello!";
-	send(client, msg.c_str(), msg.length(), 0);
-	std::cout << "Sent message: " + msg << std::endl;
 	while (i < 10)
 	{
 		char code[1];
