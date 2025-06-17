@@ -1,6 +1,7 @@
 #include "Communicator.h"
 #include <string>
 #include <thread>
+#include "LoginRequestHandler.h"
 
 using std::string;
 
@@ -46,7 +47,7 @@ void Communicator::startHandleRequests()
 			std::cerr << "Error accepting client connection: " << WSAGetLastError() << std::endl;
 			continue;
 		}
-		IRequestHandler* requestHandler = new LoginRequestHandler(m_handlerFactory);
+		IRequestHandler* requestHandler = new LoginRequestHandler(m_handlerFactory, m_handlerFactory.getLoginManager());
 		m_clients[clientSocket] = requestHandler;
 		std::thread t_clientHandler(&Communicator::handleNewClient, this, clientSocket);
 		t_clientHandler.detach();

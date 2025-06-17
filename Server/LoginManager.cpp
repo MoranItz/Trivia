@@ -1,28 +1,28 @@
 #include "LoginManager.h"
 
-SignupStatus LoginManager::signup(const std::string& user, const std::string& pass, const std::string& mail)
+Status LoginManager::signup(const std::string& user, const std::string& pass, const std::string& mail)
 {
 	if (!m_database->doesUserExist(user))
 	{
 		m_database->addNewUser(user, pass, mail);
-		return SignupStatus::OK;
+		return Status::OK;
 	}
 
-	return SignupStatus::FAIL;
+	return Status::FAIL;
 }
 
-LoginStatus LoginManager::login(const std::string& user, const std::string& pass)
+Status LoginManager::login(const std::string& user, const std::string& pass)
 {
 	if (m_database->doesUserExist(user) and m_database->doesPasswordMatch(user, pass))
 	{
 		m_loggedUsers.push_back(LoggedUser(user));
-		return LoginStatus::OK;
+		return Status::OK;
 	}
 
-	return LoginStatus::FAIL;
+	return Status::FAIL;
 }
 
-LogoutStatus LoginManager::logout(const std::string& user)
+Status LoginManager::logout(const std::string& user)
 {
 	auto it = std::find_if(m_loggedUsers.begin(), m_loggedUsers.end(),
 		[&](const LoggedUser& u) { return u.getUsername() == user; });
@@ -30,7 +30,7 @@ LogoutStatus LoginManager::logout(const std::string& user)
 	if (it != m_loggedUsers.end())
 	{
 		m_loggedUsers.erase(it);
-		return LogoutStatus::OK;
+		return Status::OK;
 	}
-	return LogoutStatus::FAIL;
+	return Status::FAIL;
 }

@@ -5,7 +5,8 @@
 #include <map>
 
 #include "IRequestHandler.h"
-#include "LoginRequestHandler.h"
+//#include "LoginRequestHandler.h"
+#include "RequestHandlerFactory.h"
 #include "JsonRequestPacketDeserializer.h"
 #include "JsonResponsePacketSerializer.h"
 

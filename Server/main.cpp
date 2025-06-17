@@ -1,5 +1,6 @@
 #pragma comment (lib, "ws2_32.lib")
 #include "TriviaServer.h"
+#include "SqliteDatabase.h"
 #include <iostream>
 
 // In a lot of places in the code we pass to function constant reference (const Bla&)
@@ -11,8 +12,8 @@ int main()
 	{
 
 		// NOTICE at the end of this block the WSA will be closed
-
-		TriviaServer md_server;
+		IDataBase* db = new SqliteDatabase();
+		TriviaServer md_server(db);
 		md_server.run();
 	}
 	catch (const std::exception& e)

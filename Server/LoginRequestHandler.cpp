@@ -1,7 +1,8 @@
 #include "LoginRequestHandler.h"
+#include "RequestHandlerFactory.h"
+#include "MenuRequestHandler.h"
 
-LoginRequestHandler::LoginRequestHandler(RequestHandlerFactory& factory) : m_handlerFactory(factory) {
-}
+LoginRequestHandler::LoginRequestHandler(RequestHandlerFactory& factory, LoginManager& manager) : m_handlerFactory(factory), m_loginManager(manager) {}
 
 bool LoginRequestHandler::isRequestRelevant(RequestInfo info)
 {
@@ -20,22 +21,25 @@ RequestResult LoginRequestHandler::handleRequest(RequestInfo info)
 
 	switch (info.id)
 	{
-		case LOGIN_CODE:
-		{
-			result = login(info);
-		}
-		case SIGNUP_CODE:
-		{
-			result = signup(info);
-		}
-		case ERROR_CODE:
-		{
-			ErrorResponse errorResponse = ErrorResponse();
-			errorResponse.message = "An error has occured!";
+	case LOGIN_CODE:
+	{
+		result = login(info);
+		break;
+	}
+	case SIGNUP_CODE:
+	{
+		result = signup(info);
+		break;
+	}
+	case ERROR_CODE:
+	{
+		ErrorResponse errorResponse = ErrorResponse();
+		errorResponse.message = "An error has occured!";
 
-			result.response = JsonResponsePacketSerializer::serializeErrorResponse(errorResponse);
-			result.newHandler = nullptr;
-		}
+		result.response = JsonResponsePacketSerializer::serializeErrorResponse(errorResponse);
+		result.newHandler = nullptr;
+		break;
+	}
 	}
 
 	return result;
@@ -55,12 +59,12 @@ RequestResult LoginRequestHandler::login(RequestInfo reqInfo)
 
 	switch (m_handlerFactory.getLoginManager().login(login.username, login.password))
 	{
-	case LoginStatus::OK:
+	case Status::OK:
 		loginResponse.status = SUCCESS_CODE;
-		result.newHandler = new MenuRequestHandler();
+		result.newHandler = m_handlerFactory.createMenuRequestHandler(LoggedUser(login.username));
 		break;
 
-	case LoginStatus::FAIL:
+	case Status::FAIL:
 		loginResponse.status = FAIL_CODE;
 		result.newHandler = this;
 		break;
@@ -85,12 +89,12 @@ RequestResult LoginRequestHandler::signup(RequestInfo reqInfo)
 
 	switch (m_handlerFactory.getLoginManager().signup(signup.username, signup.password, signup.email))
 	{
-	case SignupStatus::OK:
+	case Status::OK:
 		signupResponse.status = SUCCESS_CODE;
-		result.newHandler = new MenuRequestHandler();
+		result.newHandler = m_handlerFactory.createMenuRequestHandler(LoggedUser(signup.username));
 		break;
 
-	case SignupStatus::FAIL:
+	case Status::FAIL:
 		signupResponse.status = FAIL_CODE;
 		result.newHandler = this;
 		break;

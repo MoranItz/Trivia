@@ -1,6 +1,7 @@
 #pragma once
 #include "IDataBase.h"
 #include "LoggedUser.h"
+#include "JsonResponsePacketSerializer.h"
 
 #include <vector>
 
@@ -26,8 +27,8 @@ private:
 	std::vector<LoggedUser> m_loggedUsers;
 
 public:
-	SignupStatus signup(const std::string& user, const std::string& pass, const std::string& mail);
-	LoginStatus login(const std::string& user, const std::string& pass);
-	LogoutStatus logout(const std::string& user);
+	Status signup(const std::string& user, const std::string& pass, const std::string& mail);
+	Status login(const std::string& user, const std::string& pass);
+	Status logout(const std::string& user);
 };
 

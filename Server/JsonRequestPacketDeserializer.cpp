@@ -22,3 +22,36 @@ SignupRequest JsonRequestPacketDeserializer::deserializeSignupRequest(std::vecto
 
 	return signupRequest;
 }
+
+GetPlayersInRoomRequest JsonRequestPacketDeserializer::deserializeGetPlayersInRoomRequest(std::vector<unsigned char> buffer)
+{
+	GetPlayersInRoomRequest getPlayersInRoomRequest;
+	json j = json::parse(buffer.begin(), buffer.end());
+
+	getPlayersInRoomRequest.roomId = j["roomId"];
+
+	return getPlayersInRoomRequest;
+}
+
+JoinRoomRequest JsonRequestPacketDeserializer::deserializeJoinRoomRequest(std::vector<unsigned char> buffer)
+{
+	JoinRoomRequest joinRoomRequest;
+	json j = json::parse(buffer.begin(), buffer.end());
+
+	joinRoomRequest.roomId = j["roomId"];
+
+	return joinRoomRequest;
+}
+
+CreateRoomRequest JsonRequestPacketDeserializer::deserializeCreateRoomRequest(std::vector<unsigned char> buffer)
+{
+	CreateRoomRequest createRoomRequest;
+	json j = json::parse(buffer.begin(), buffer.end());
+
+	createRoomRequest.roomName = j["roomName"];
+	createRoomRequest.maxUsers = j["maxUsers"];
+	createRoomRequest.questionCount = j["questionCount"];
+	createRoomRequest.answerTimeout = j["answerTimeout"];
+
+	return createRoomRequest;
+}

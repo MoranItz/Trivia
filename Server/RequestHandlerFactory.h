@@ -1,20 +1,30 @@
 #pragma once
 
-#include "LoginRequestHandler.h"
-#include "MenuRequestHandler.h"
+//#include "LoginRequestHandler.h"
+//#include "MenuRequestHandler.h"
 #include "LoginManager.h"
+#include "RoomManager.h"
+#include "StatisticsManager.h"
 #include "IDataBase.h"
 
 class LoginRequestHandler;
+class MenuRequestHandler;
 
 class RequestHandlerFactory {
 
 private:
-	LoginManager m_loginManager;
 	IDataBase* m_database;
+	LoginManager m_loginManager;
+	RoomManager m_roomManager;
+	StatisticsManager m_statisticsManager;
 
 public:
 
 	LoginRequestHandler* createLoginRequestHandler();
 	LoginManager& getLoginManager();
+
+	MenuRequestHandler* createMenuRequestHandler(LoggedUser user);
+
+	StatisticsManager& getStatisticsManager();
+	RoomManager& getRoomManager();
 };

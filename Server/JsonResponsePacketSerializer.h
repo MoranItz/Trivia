@@ -2,12 +2,27 @@
 
 #define LOGIN_CODE 1
 #define SIGNUP_CODE 2
+#define LOGOUT_CODE 3
+
+#define GETROOMS_CODE 4
+#define PLAYERSINROOM_CODE 5
+
+#define HIGHSCORE_CODE 6
+#define PERSONALSTATS_CODE 7
+
+#define JOIN_ROOM 8
+#define CREATE_ROOM 9
+
 #define ERROR_CODE 69
 
 #define SUCCESS_CODE 104
 #define FAIL_CODE 105
 
 #include "json.hpp"
+//#include "Room.h"
+
+struct RoomData;
+
 #include <string>
 #include <vector>
 
@@ -25,12 +40,60 @@ struct ErrorResponse {
 	std::string message;
 };
 
+struct LogoutResponse {
+	unsigned int status;
+};
+
+struct GetRoomsResponse {
+	unsigned int status;
+	std::vector<RoomData> rooms;
+};
+
+struct GetPlayersInRoomResponse {
+	std::vector<std::string> players;
+};
+
+struct getHighScoreResponse {
+	unsigned int status;
+	std::vector<std::string> statistics;
+};
+
+struct getPersonalStatsResponse {
+	unsigned int status;
+	std::vector<std::string> statistics;
+};
+
+struct JoinRoomResponse {
+	unsigned int status;
+};
+
+struct CreateRoomResponse {
+	unsigned int status;
+};
+
+enum class Status {
+	OK,
+	FAIL
+};
+
 class JsonResponsePacketSerializer
 {
 
 public:
 
+	// User
 	static std::vector<unsigned char> serializeLoginResponse(LoginResponse loginResponse);
 	static std::vector<unsigned char> serializeSignUpResponse(SignupResponse signupResponse);
 	static std::vector<unsigned char> serializeErrorResponse(ErrorResponse errorResponse);
+	static std::vector<unsigned char> serializeLogoutResponse(LogoutResponse logoutResponse);
+
+	// Room
+	static std::vector<unsigned char> serializeGetRoomsResponse(GetRoomsResponse getRoomsResponse);
+	static std::vector<unsigned char> serializeGetPlayersInRoomResponse(GetPlayersInRoomResponse getPlayersInRoomResponse);
+	static std::vector<unsigned char> serializeJoinRoomResponse(JoinRoomResponse joinRoomResponse);
+	static std::vector<unsigned char> serializeCreateRoomResponse(CreateRoomResponse createRoomResponse);
+
+	// Statistics
+	static std::vector<unsigned char> serializegetHighScoreResponse(getHighScoreResponse getHighScoreResponse);
+	static std::vector<unsigned char> serializegetPersonalStatsResponse(getPersonalStatsResponse getPersonalStatsResponse);
 };
