@@ -22,6 +22,9 @@ namespace Client.Pages
         public Statistics()
         {
             InitializeComponent();
+
+            StatsGrid.Visibility = Visibility.Visible;
+            HighScoresGrid.Visibility = Visibility.Hidden;
         }
 
         private void BtnClickMainWindow(object sender, RoutedEventArgs e)
@@ -30,6 +33,19 @@ namespace Client.Pages
             room.WindowStartupLocation = WindowStartupLocation.CenterScreen;
             this.Close();
             room.Show();
+        }
+
+        private void BtnHighScores(object sender, RoutedEventArgs e)
+        {
+            StatsGrid.Visibility = Visibility.Hidden;
+            HighScoresGrid.Visibility = Visibility.Visible;
+        }
+
+
+        private void BtnPersonalStats(object sender, RoutedEventArgs e)
+        {
+            HighScoresGrid.Visibility = Visibility.Hidden;
+            StatsGrid.Visibility = Visibility.Visible;
         }
     }
 }
