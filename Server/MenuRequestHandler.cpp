@@ -146,7 +146,7 @@ RequestResult MenuRequestHandler::getPersonalStats(RequestInfo info)
 
 	getPersonalStatsResponse personalStatsResponse = getPersonalStatsResponse();
 
-	auto stats = m_handlerFactory.getStatisticsManager().getUserStatistics("tempUser");
+	auto stats = m_handlerFactory.getStatisticsManager().getUserStatistics(m_user);
 	personalStatsResponse.statistics = stats;
 	personalStatsResponse.status = (unsigned int)Status::OK;
 
@@ -165,7 +165,7 @@ RequestResult MenuRequestHandler::joinRoom(RequestInfo info)
 
 	JoinRoomResponse joinRoomResponse = JoinRoomResponse();
 
-	switch (m_handlerFactory.getRoomManager().getRoom(joinRoom.roomId).addUser(LoggedUser("tempUser")))
+	switch (m_handlerFactory.getRoomManager().getRoom(joinRoom.roomId).addUser(LoggedUser(m_user)))
 	{
 	case Status::OK:
 		joinRoomResponse.status = SUCCESS_CODE;
@@ -206,7 +206,7 @@ RequestResult MenuRequestHandler::createRoom(RequestInfo info)
 	roomData.timePerQuestion = createRoom.answerTimeout;
 	roomData.id = randId;
 
-	switch (m_handlerFactory.getRoomManager().createRoom(LoggedUser("tempUser"), roomData))
+	switch (m_handlerFactory.getRoomManager().createRoom(LoggedUser(m_user), roomData))
 	{
 	case Status::OK:
 		createRoomResponse.status = SUCCESS_CODE;

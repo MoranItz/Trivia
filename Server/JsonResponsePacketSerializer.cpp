@@ -218,16 +218,8 @@ std::vector<unsigned char> JsonResponsePacketSerializer::serializegetHighScoreRe
 std::vector<unsigned char> JsonResponsePacketSerializer::serializegetPersonalStatsResponse(getPersonalStatsResponse getPersonalStatsResponse)
 {
     std::vector<unsigned char> vector;
-    std::string statistics = "";
 
-    for (auto& stat : getPersonalStatsResponse.statistics)
-    {
-        statistics += stat + ", ";
-    }
-
-    statistics.erase(statistics.end() - 2); // Removing last ", "
-
-    json messageJson = json{ {"status", getPersonalStatsResponse.status}, {"highScore", statistics} };
+    json messageJson = json{ {"status", getPersonalStatsResponse.status}, {"userStats", getPersonalStatsResponse.statistics} };
     std::string message = messageJson.dump();
     unsigned long messageLen = message.length();
 
