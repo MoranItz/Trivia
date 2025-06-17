@@ -16,17 +16,38 @@
         </Grid.ColumnDefinitions>
 
         <Grid.RowDefinitions>
-            <RowDefinition Height="1.5*" />
-            <RowDefinition Height="0.7*" />
-            <RowDefinition Height="0.7*" />
-            <RowDefinition Height="0.7*" />
-            <RowDefinition Height="0.4*" />
+            <RowDefinition Height="0.8*" />
+            <RowDefinition Height="0.3*" />
+            <RowDefinition Height="0.6*" />
+            <RowDefinition Height="0.3*" />
+            <RowDefinition Height="0.6*" />
+            <RowDefinition Height="0.3*" />
+            <RowDefinition Height="0.6*" />
+            <RowDefinition Height="0.3*" />
+            <RowDefinition Height="0.6*" />
+            <RowDefinition Height="0.6*" />
             <RowDefinition Height="0.4*" />
         </Grid.RowDefinitions>
 
         <TextBlock Grid.Column="1" Grid.Row="0" Text="Create Room" FontSize="40" VerticalAlignment="Center" HorizontalAlignment="Center"/>
 
-        <Button Width="125" Height="50" Grid.Column="0" Grid.Row="4" Click="BtnClickMainWindow" >
+        <TextBlock Grid.Column="1" Grid.Row="1" Text="Room Name"  FontSize="20" HorizontalAlignment="Left" VerticalAlignment="Bottom" />
+        <TextBox Grid.Column="1" Grid.Row="2" Height="40" FontSize="25" HorizontalAlignment="Stretch" VerticalAlignment="Top"/>
+
+        <TextBlock Grid.Column="1" Grid.Row="3" Text="Max Users"  FontSize="20" HorizontalAlignment="Left" VerticalAlignment="Bottom" />
+        <TextBox Grid.Column="1" Grid.Row="4" Height="40" FontSize="25" HorizontalAlignment="Stretch" VerticalAlignment="Top"/>
+
+        <TextBlock Grid.Column="1" Grid.Row="5" Text="Question Count"  FontSize="20" HorizontalAlignment="Left" VerticalAlignment="Bottom" />
+        <TextBox Grid.Column="1" Grid.Row="6" Height="40" FontSize="25" HorizontalAlignment="Stretch" VerticalAlignment="Top"/>
+
+        <TextBlock Grid.Column="1" Grid.Row="7" Text="Answer Timeout"  FontSize="20" HorizontalAlignment="Left" VerticalAlignment="Bottom" />
+        <TextBox Grid.Column="1" Grid.Row="8" Height="40" FontSize="25" HorizontalAlignment="Stretch" VerticalAlignment="Top"/>
+
+        <Button Grid.Column="1" Grid.Row="9" Width="225" Height="50">
+            <TextBlock Text="Create Room" FontSize="25"></TextBlock>
+        </Button>
+
+        <Button Width="125" Height="50" Grid.Column="0" Grid.Row="9" Click="BtnClickMainWindow" >
             <TextBlock Text="back" FontSize="20"></TextBlock>
         </Button>
         
