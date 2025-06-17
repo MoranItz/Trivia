@@ -10,16 +10,15 @@ std::vector<unsigned char> JsonResponsePacketSerializer::serializeLoginResponse(
     std::string message = messageJson.dump();
     unsigned long messageLen = message.length();
 
-    vector.push_back(std::bitset<1>(LOGIN_CODE).to_string().c_str()[0]);
+    vector.push_back(static_cast<unsigned char>(LOGIN_CODE));
 
-    std::string lengthBytes = std::bitset<4>(messageLen).to_string().c_str();
-    for (int i = 0; i < 4; i++) {
-        vector.push_back(lengthBytes[i]);
+    unsigned char* lenBytes = reinterpret_cast<unsigned char*>(&messageLen);
+    for (int i = 0; i < 4; ++i)
+    {
+        vector.push_back(lenBytes[i]);
     }
 
-    for (char c : message) {
-        vector.push_back(c);
-    }
+    vector.insert(vector.end(), message.begin(), message.end());
 
     return vector;
 }
@@ -32,16 +31,15 @@ std::vector<unsigned char> JsonResponsePacketSerializer::serializeSignUpResponse
     std::string message = messageJson.dump();
     unsigned long messageLen = message.length();
 
-    vector.push_back(std::bitset<1>(SIGNUP_CODE).to_string().c_str()[0]);
+    vector.push_back(static_cast<unsigned char>(SIGNUP_CODE));
 
-    std::string lengthBytes = std::bitset<4>(messageLen).to_string().c_str();
-    for (int i = 0; i < 4; i++) {
-        vector.push_back(lengthBytes[i]);
+    unsigned char* lenBytes = reinterpret_cast<unsigned char*>(&messageLen);
+    for (int i = 0; i < 4; ++i)
+    {
+        vector.push_back(lenBytes[i]);
     }
 
-    for (char c : message) {
-        vector.push_back(c);
-    }
+    vector.insert(vector.end(), message.begin(), message.end());
 
     return vector;
 }
@@ -54,16 +52,15 @@ std::vector<unsigned char> JsonResponsePacketSerializer::serializeErrorResponse(
     std::string message = messageJson.dump();
     unsigned long messageLen = message.length();
 
-    vector.push_back(std::bitset<1>(ERROR_CODE).to_string().c_str()[0]);
+    vector.push_back(static_cast<unsigned char>(ERROR_CODE));
 
-    std::string lengthBytes = std::bitset<4>(messageLen).to_string().c_str();
-    for (int i = 0; i < 4; i++) {
-        vector.push_back(lengthBytes[i]);
+    unsigned char* lenBytes = reinterpret_cast<unsigned char*>(&messageLen);
+    for (int i = 0; i < 4; ++i)
+    {
+        vector.push_back(lenBytes[i]);
     }
 
-    for (char c : message) {
-        vector.push_back(c);
-    }
+    vector.insert(vector.end(), message.begin(), message.end());
 
     return vector;
 }
@@ -76,16 +73,15 @@ std::vector<unsigned char> JsonResponsePacketSerializer::serializeLogoutResponse
     std::string message = messageJson.dump();
     unsigned long messageLen = message.length();
 
-    vector.push_back(std::bitset<1>(SIGNUP_CODE).to_string().c_str()[0]);
+    vector.push_back(static_cast<unsigned char>(LOGOUT_CODE));
 
-    std::string lengthBytes = std::bitset<4>(messageLen).to_string().c_str();
-    for (int i = 0; i < 4; i++) {
-        vector.push_back(lengthBytes[i]);
+    unsigned char* lenBytes = reinterpret_cast<unsigned char*>(&messageLen);
+    for (int i = 0; i < 4; ++i)
+    {
+        vector.push_back(lenBytes[i]);
     }
 
-    for (char c : message) {
-        vector.push_back(c);
-    }
+    vector.insert(vector.end(), message.begin(), message.end());
 
     return vector;
 }
@@ -106,16 +102,15 @@ std::vector<unsigned char> JsonResponsePacketSerializer::serializeGetRoomsRespon
     std::string message = messageJson.dump();
     unsigned long messageLen = message.length();
 
-    vector.push_back(std::bitset<1>(GETROOMS_CODE).to_string().c_str()[0]);
+    vector.push_back(static_cast<unsigned char>(GETROOMS_CODE));
 
-    std::string lengthBytes = std::bitset<4>(messageLen).to_string().c_str();
-    for (int i = 0; i < 4; i++) {
-        vector.push_back(lengthBytes[i]);
+    unsigned char* lenBytes = reinterpret_cast<unsigned char*>(&messageLen);
+    for (int i = 0; i < 4; ++i)
+    {
+        vector.push_back(lenBytes[i]);
     }
 
-    for (char c : message) {
-        vector.push_back(c);
-    }
+    vector.insert(vector.end(), message.begin(), message.end());
 
     return vector;
 }
@@ -136,16 +131,15 @@ std::vector<unsigned char> JsonResponsePacketSerializer::serializeGetPlayersInRo
     std::string message = messageJson.dump();
     unsigned long messageLen = message.length();
 
-    vector.push_back(std::bitset<1>(PLAYERSINROOM_CODE).to_string().c_str()[0]);
+    vector.push_back(static_cast<unsigned char>(PLAYERSINROOM_CODE));
 
-    std::string lengthBytes = std::bitset<4>(messageLen).to_string().c_str();
-    for (int i = 0; i < 4; i++) {
-        vector.push_back(lengthBytes[i]);
+    unsigned char* lenBytes = reinterpret_cast<unsigned char*>(&messageLen);
+    for (int i = 0; i < 4; ++i)
+    {
+        vector.push_back(lenBytes[i]);
     }
 
-    for (char c : message) {
-        vector.push_back(c);
-    }
+    vector.insert(vector.end(), message.begin(), message.end());
 
     return vector;
 }
@@ -158,16 +152,15 @@ std::vector<unsigned char> JsonResponsePacketSerializer::serializeJoinRoomRespon
     std::string message = messageJson.dump();
     unsigned long messageLen = message.length();
 
-    vector.push_back(std::bitset<1>(JOIN_ROOM).to_string().c_str()[0]);
+    vector.push_back(static_cast<unsigned char>(JOIN_ROOM));
 
-    std::string lengthBytes = std::bitset<4>(messageLen).to_string().c_str();
-    for (int i = 0; i < 4; i++) {
-        vector.push_back(lengthBytes[i]);
+    unsigned char* lenBytes = reinterpret_cast<unsigned char*>(&messageLen);
+    for (int i = 0; i < 4; ++i)
+    {
+        vector.push_back(lenBytes[i]);
     }
 
-    for (char c : message) {
-        vector.push_back(c);
-    }
+    vector.insert(vector.end(), message.begin(), message.end());
 
     return vector;
 }
@@ -180,16 +173,15 @@ std::vector<unsigned char> JsonResponsePacketSerializer::serializeCreateRoomResp
     std::string message = messageJson.dump();
     unsigned long messageLen = message.length();
 
-    vector.push_back(std::bitset<1>(CREATE_ROOM).to_string().c_str()[0]);
+    vector.push_back(static_cast<unsigned char>(CREATE_ROOM));
 
-    std::string lengthBytes = std::bitset<4>(messageLen).to_string().c_str();
-    for (int i = 0; i < 4; i++) {
-        vector.push_back(lengthBytes[i]);
+    unsigned char* lenBytes = reinterpret_cast<unsigned char*>(&messageLen);
+    for (int i = 0; i < 4; ++i)
+    {
+        vector.push_back(lenBytes[i]);
     }
 
-    for (char c : message) {
-        vector.push_back(c);
-    }
+    vector.insert(vector.end(), message.begin(), message.end());
 
     return vector;
 }
@@ -210,16 +202,15 @@ std::vector<unsigned char> JsonResponsePacketSerializer::serializegetHighScoreRe
     std::string message = messageJson.dump();
     unsigned long messageLen = message.length();
 
-    vector.push_back(std::bitset<1>(HIGHSCORE_CODE).to_string().c_str()[0]);
+    vector.push_back(static_cast<unsigned char>(HIGHSCORE_CODE));
 
-    std::string lengthBytes = std::bitset<4>(messageLen).to_string().c_str();
-    for (int i = 0; i < 4; i++) {
-        vector.push_back(lengthBytes[i]);
+    unsigned char* lenBytes = reinterpret_cast<unsigned char*>(&messageLen);
+    for (int i = 0; i < 4; ++i)
+    {
+        vector.push_back(lenBytes[i]);
     }
 
-    for (char c : message) {
-        vector.push_back(c);
-    }
+    vector.insert(vector.end(), message.begin(), message.end());
 
     return vector;
 }
@@ -240,16 +231,15 @@ std::vector<unsigned char> JsonResponsePacketSerializer::serializegetPersonalSta
     std::string message = messageJson.dump();
     unsigned long messageLen = message.length();
 
-    vector.push_back(std::bitset<1>(PERSONALSTATS_CODE).to_string().c_str()[0]);
+    vector.push_back(static_cast<unsigned char>(PERSONALSTATS_CODE));
 
-    std::string lengthBytes = std::bitset<4>(messageLen).to_string().c_str();
-    for (int i = 0; i < 4; i++) {
-        vector.push_back(lengthBytes[i]);
+    unsigned char* lenBytes = reinterpret_cast<unsigned char*>(&messageLen);
+    for (int i = 0; i < 4; ++i)
+    {
+        vector.push_back(lenBytes[i]);
     }
 
-    for (char c : message) {
-        vector.push_back(c);
-    }
+    vector.insert(vector.end(), message.begin(), message.end());
 
     return vector;
 }
