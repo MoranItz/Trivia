@@ -21,9 +21,32 @@ namespace Client
     /// </summary>
     public partial class MainWindow : Window
     {
+        private Communicator communicator;
+
         public MainWindow()
         {
             InitializeComponent();
+            communicator = Communicator.Instance;
+            Connect();
+        }
+
+        public MainWindow(Communicator communicator)
+        {
+            InitializeComponent();
+            this.communicator = communicator;
+        }
+
+        private async void Connect()
+        {
+            try
+            {
+                await communicator.ConnectAsync("127.0.0.1", 8826);
+                MessageBox.Show("Connected to server!");
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Connection failed: " + ex.Message);
+            }
         }
 
         private void BtnClickCreateRoom(object sender, RoutedEventArgs e)
@@ -44,7 +67,7 @@ namespace Client
 
         private void BtnClickStatistics(object sender, RoutedEventArgs e)
         {
-            Statistics room = new Statistics();
+            Statistics room = new Statistics(communicator);
             room.WindowStartupLocation = WindowStartupLocation.CenterScreen;
             this.Close();
             room.Show();

@@ -4,15 +4,31 @@ using System.Linq;
 using System.Net.Sockets;
 using System.Text;
 using System.Threading.Tasks;
+using System.Windows;
 
 namespace Client
 {
     public class Communicator : IDisposable
     {
+        private static Communicator _instance;
+
+        public static Communicator Instance
+        {
+            get
+            {
+                if (_instance == null)
+                {
+                    _instance = new Communicator();
+                }
+                return _instance;
+            }
+        }
+
+
         private TcpClient client;
         private NetworkStream stream;
 
-        public async Task ConnectAsync(string ip, int port)
+        public async Task ConnectAsync(string ip = "127.0.0.1", int port = 8826)
         {
             client = new TcpClient();
             await client.ConnectAsync(ip, port);
