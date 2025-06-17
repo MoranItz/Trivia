@@ -19,9 +19,12 @@ namespace Client.Pages
     /// </summary>
     public partial class JoinRoom : Window
     {
-        public JoinRoom()
+        private Communicator communicator;
+
+        public JoinRoom(Communicator communicator)
         {
             InitializeComponent();
+            this.communicator = communicator;
         }
 
         private void BtnClickMainWindow(object sender, RoutedEventArgs e)

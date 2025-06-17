@@ -19,9 +19,12 @@ namespace Client
     /// </summary>
     public partial class CreateRoom : Window
     {
-        public CreateRoom()
+        private Communicator communicator;
+
+        public CreateRoom(Communicator communicator)
         {
             InitializeComponent();
+            this.communicator = communicator;
         }
 
         private void BtnClickMainWindow(object sender, RoutedEventArgs e)

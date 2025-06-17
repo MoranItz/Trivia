@@ -51,7 +51,7 @@ namespace Client
 
         private void BtnClickCreateRoom(object sender, RoutedEventArgs e)
         {
-            CreateRoom room = new CreateRoom();
+            CreateRoom room = new CreateRoom(communicator);
             room.WindowStartupLocation = WindowStartupLocation.CenterScreen;
             this.Close();
             room.Show();
@@ -59,7 +59,7 @@ namespace Client
 
         private void BtnClickJoinRoom(object sender, RoutedEventArgs e)
         {
-            JoinRoom room = new JoinRoom();
+            JoinRoom room = new JoinRoom(communicator);
             room.WindowStartupLocation = WindowStartupLocation.CenterScreen;
             this.Close();
             room.Show();
@@ -80,7 +80,7 @@ namespace Client
 
         private void BtnClickLogin(object sender, RoutedEventArgs e)
         {
-            Login room = new Login();
+            Login room = new Login(communicator);
             room.WindowStartupLocation = WindowStartupLocation.CenterScreen;
             this.Close();
             room.Show();
@@ -88,7 +88,7 @@ namespace Client
 
         private void BtnClickSignup(object sender, RoutedEventArgs e)
         {
-            Signup room = new Signup();
+            Signup room = new Signup(communicator);
             room.WindowStartupLocation = WindowStartupLocation.CenterScreen;
             this.Close();
             room.Show();

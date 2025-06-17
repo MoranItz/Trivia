@@ -24,7 +24,6 @@ namespace Client
             }
         }
 
-
         private TcpClient client;
         private NetworkStream stream;
 

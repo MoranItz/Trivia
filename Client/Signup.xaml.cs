@@ -19,9 +19,12 @@ namespace Client
     /// </summary>
     public partial class Signup : Window
     {
-        public Signup()
+        private Communicator communicator;
+
+        public Signup(Communicator communicator)
         {
             InitializeComponent();
+            this.communicator = communicator;
         }
 
         private void BtnClickMainWindow(object sender, RoutedEventArgs e)
