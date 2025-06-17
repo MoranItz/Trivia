@@ -70,7 +70,7 @@ RequestResult MenuRequestHandler::logout(RequestInfo info)
 
 	LogoutResponse logoutResponse = LogoutResponse();
 
-	switch (m_handlerFactory.getLoginManager().logout("tempUser"))
+	switch (m_handlerFactory.getLoginManager().logout(m_user.getUsername()))
 	{
 	case Status::OK:
 		logoutResponse.status = SUCCESS_CODE;
@@ -165,7 +165,7 @@ RequestResult MenuRequestHandler::joinRoom(RequestInfo info)
 
 	JoinRoomResponse joinRoomResponse = JoinRoomResponse();
 
-	switch (m_handlerFactory.getRoomManager().getRoom(joinRoom.roomId).addUser(LoggedUser(m_user)))
+	switch (m_handlerFactory.getRoomManager().getRoom(joinRoom.roomId).addUser(m_user))
 	{
 	case Status::OK:
 		joinRoomResponse.status = SUCCESS_CODE;
@@ -206,7 +206,7 @@ RequestResult MenuRequestHandler::createRoom(RequestInfo info)
 	roomData.timePerQuestion = createRoom.answerTimeout;
 	roomData.id = randId;
 
-	switch (m_handlerFactory.getRoomManager().createRoom(LoggedUser(m_user), roomData))
+	switch (m_handlerFactory.getRoomManager().createRoom(m_user, roomData))
 	{
 	case Status::OK:
 		createRoomResponse.status = SUCCESS_CODE;
