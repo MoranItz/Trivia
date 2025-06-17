@@ -47,9 +47,8 @@
             </DataGrid.Columns>
         </DataGrid>
 
-        <Grid x:Name="StatsGrid" Visibility="Visible" Margin="10,28,10,28" Grid.Row="1" Grid.Column="1" >
+        <Grid x:Name="StatsGrid" Visibility="Visible" Margin="10,28,10,28" Grid.Row="1" Grid.Column="1">
             <Grid.RowDefinitions>
-                <RowDefinition Height="1*"/>
                 <RowDefinition Height="1*"/>
                 <RowDefinition Height="1*"/>
                 <RowDefinition Height="1*"/>
@@ -66,17 +65,15 @@
             <TextBlock Grid.Row="1" Grid.Column="0" Text="Score:" FontSize="30" TextAlignment="Left" VerticalAlignment="Center" Grid.ColumnSpan="2" Height="60" Margin="0,0,450,0" Background="LightGray"/>
             <TextBlock Grid.Row="1" Grid.Column="1" x:Name="ScoreText" FontSize="30" TextAlignment="Left" VerticalAlignment="Center"/>
 
-            <TextBlock Grid.Row="2" Grid.Column="0" Text="Games:" FontSize="30" TextAlignment="Left" VerticalAlignment="Center" Grid.ColumnSpan="2" Height="59" Margin="0,0,450,0" Background="LightGray"/>
-            <TextBlock Grid.Row="2" Grid.Column="1" x:Name="GamesText" FontSize="30" TextAlignment="Left" VerticalAlignment="Center"/>
 
-            <TextBlock Grid.Row="3" Grid.Column="0" Text="Average Time:" FontSize="30" TextAlignment="Left" VerticalAlignment="Center" Grid.ColumnSpan="2" Height="60" Margin="0,0,450,0" Background="LightGray"/>
-            <TextBlock Grid.Row="3" Grid.Column="1" x:Name="AvgTimeText" FontSize="30" TextAlignment="Left" VerticalAlignment="Center"/>
+            <TextBlock Grid.Row="2" Grid.Column="0" Text="Average Time:" FontSize="30" TextAlignment="Left" VerticalAlignment="Center" Grid.ColumnSpan="2" Height="60" Margin="0,0,450,0" Background="LightGray"/>
+            <TextBlock Grid.Row="2" Grid.Column="1" x:Name="AvgTimeText" FontSize="30" TextAlignment="Left" VerticalAlignment="Center"/>
 
-            <TextBlock Grid.Row="4" Grid.Column="0" Text="Correct Answers:" FontSize="30" TextAlignment="Left" VerticalAlignment="Center" Grid.ColumnSpan="2" Height="60" Margin="0,0,450,0" Background="LightGray"/>
-            <TextBlock Grid.Row="4" Grid.Column="1" x:Name="CorrectText" FontSize="30" TextAlignment="Left" VerticalAlignment="Center"/>
+            <TextBlock Grid.Row="3" Grid.Column="0" Text="Correct Answers:" FontSize="30" TextAlignment="Left" VerticalAlignment="Center" Grid.ColumnSpan="2" Height="60" Margin="0,0,450,0" Background="LightGray"/>
+            <TextBlock Grid.Row="3" Grid.Column="1" x:Name="CorrectText" FontSize="30" TextAlignment="Left" VerticalAlignment="Center"/>
 
-            <TextBlock Grid.Row="5" Grid.Column="0" Text="Total Answers:" FontSize="30" TextAlignment="Left" VerticalAlignment="Center" Grid.ColumnSpan="2" Height="60" Margin="0,0,450,0" Background="LightGray"/>
-            <TextBlock Grid.Row="5" Grid.Column="1" x:Name="TotalText" FontSize="30" TextAlignment="Left" VerticalAlignment="Center"/>
+            <TextBlock Grid.Row="4" Grid.Column="0" Text="Total Answers:" FontSize="30" TextAlignment="Left" VerticalAlignment="Center" Grid.ColumnSpan="2" Height="60" Margin="0,0,450,0" Background="LightGray"/>
+            <TextBlock Grid.Row="4" Grid.Column="1" x:Name="TotalText" FontSize="30" TextAlignment="Left" VerticalAlignment="Center"/>
         </Grid>
 
 

@@ -26,6 +26,28 @@ namespace Client
 
         private TcpClient client;
         private NetworkStream stream;
+        private string CurrentUser;
+        private uint CurrentRoomId;
+
+        public string GetUser()
+        {
+            return CurrentUser;
+        }
+
+        public void SetUser(string user)
+        {
+            CurrentUser = user;
+        }
+
+        public uint GetRoom()
+        {
+            return CurrentRoomId;
+        }
+
+        public void SetRoom(uint id)
+        {
+            CurrentRoomId = id;
+        }
 
         public async Task ConnectAsync(string ip = "127.0.0.1", int port = 8826)
         {

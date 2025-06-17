@@ -146,7 +146,7 @@ RequestResult MenuRequestHandler::getPersonalStats(RequestInfo info)
 
 	getPersonalStatsResponse personalStatsResponse = getPersonalStatsResponse();
 
-	auto stats = m_handlerFactory.getStatisticsManager().getUserStatistics(m_user);
+	auto stats = m_handlerFactory.getStatisticsManager().getUserStatistics(m_user.getUsername());
 	personalStatsResponse.statistics = stats;
 	personalStatsResponse.status = (unsigned int)Status::OK;
 

@@ -91,14 +91,19 @@ std::vector<unsigned char> JsonResponsePacketSerializer::serializeGetRoomsRespon
     std::vector<unsigned char> vector;
     std::string rooms = "";
 
-    for (auto& room : getRoomsResponse.rooms)
+    json messageJson = {
+    {"status", getRoomsResponse.status},
+    {"rooms", json::array()}
+    };
+
+    for (const auto& room : getRoomsResponse.rooms)
     {
-        rooms += room.name + ", ";
+        messageJson["rooms"].push_back({
+            {"name", room.name},
+            {"id", room.id}
+            });
     }
 
-    rooms.erase(rooms.end() - 2); // Removing last ", "
-
-    json messageJson = json{ {"status", rooms} };
     std::string message = messageJson.dump();
     unsigned long messageLen = message.length();
 

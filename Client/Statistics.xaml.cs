@@ -39,6 +39,22 @@ namespace Client.Pages
             public int Score { get; set; }
         }
 
+        public class PersonalStatsResponse
+        {
+            public uint status { get; set; }
+            public List<string> PersonalStats { get; set; }
+        }
+
+        public class PersonalStatsItem
+        {
+            public string User { get; set; }
+            public uint Score {  get; set; }
+            public uint Games {  get; set; }
+            public float AvgTime {  get; set; }
+            public uint Correct {  get; set; }
+            public uint Total {  get; set; }
+        }
+
         public Statistics(Communicator communicator)
         {
             InitializeComponent();
@@ -106,10 +122,54 @@ namespace Client.Pages
         }
 
 
-        private void BtnPersonalStats(object sender, RoutedEventArgs e)
+        private async void BtnPersonalStats(object sender, RoutedEventArgs e)
         {
             HighScoresGrid.Visibility = Visibility.Hidden;
             StatsGrid.Visibility = Visibility.Visible;
+
+            // HighScore doesnt need any info
+            byte[] payload = { };
+
+            // Exchanging info with the server and recieving data
+            byte[] response = await communicator.SendRequestAsync(PERSONALSTATS_CODE, payload);
+
+            if ((int)response[0] == ERROR_CODE)
+            {
+                MessageBox.Show("An error occured!");
+            }
+            else
+            {
+
+                // Getting the JSON part
+                string json = Encoding.UTF8.GetString(response, 1, response.Length - 1);
+
+                // Getting the highscores
+                PersonalStatsResponse stats = JsonSerializer.Deserialize<PersonalStatsResponse>(json);
+
+                List<string> statList = stats.PersonalStats;
+
+                if (statList.Count == 4 &&
+                    float.TryParse(statList[0], out float avgTime) &&
+                    uint.TryParse(statList[1], out uint correct) &&
+                    uint.TryParse(statList[2], out uint total) &&
+                    uint.TryParse(statList[3], out uint score))
+                {
+                    UserText.Text = communicator.GetUser();
+                    ScoreText.Text = score.ToString();
+                    AvgTimeText.Text = score.ToString();
+                    CorrectText.Text = score.ToString();
+                    TotalText.Text = score.ToString();
+                }
+                else
+                {
+                    MessageBox.Show("Invalid data received from server.");
+                }
+
+                if (statList.Count == 0)
+                {
+                    MessageBox.Show("No valid personal stats received.");
+                }
+            }
         }
     }
 }
