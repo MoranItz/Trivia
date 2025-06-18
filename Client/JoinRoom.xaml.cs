@@ -107,7 +107,7 @@ namespace Client.Pages
         private async void DisplayUsers()
         {
             // Creating an object for the json to serialize
-            var payloadObj = new { roomId = communicator.GetRoom()  };
+            var payloadObj = new { roomId = communicator.GetRoom() };
 
             // Creating the json string
             string jsonString = JsonSerializer.Serialize(payloadObj);
