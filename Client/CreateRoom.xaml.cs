@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
+using System.Text.Json;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
@@ -19,6 +20,8 @@ namespace Client
     /// </summary>
     public partial class CreateRoom : Window
     {
+        const int ERROR_CODE = 69;
+        const int CREATE_ROOM = 9;
         private Communicator communicator;
 
         public CreateRoom(Communicator communicator)
@@ -33,6 +36,26 @@ namespace Client
             room.WindowStartupLocation = WindowStartupLocation.CenterScreen;
             this.Close();
             room.Show();
+        }
+
+        private async void BtnClickCreateRoom(object sender, RoutedEventArgs e)
+        {
+            // Creating an object for the json to serialize
+            var payloadObj = new { roomName = roomName.Text, maxUsers = maxUsers.Text, questionCount = questionCount.Text, answerTimeout = answerTimeout.Text };
+
+            // Creating the json string
+            string jsonString = JsonSerializer.Serialize(payloadObj);
+
+            // Encoding the JSON to send
+            byte[] payload = Encoding.UTF8.GetBytes(jsonString);
+
+            // Exchanging info with the server and recieving data
+            byte[] response = await communicator.SendRequestAsync(CREATE_ROOM, payload);
+
+            if ((int)response[0] == ERROR_CODE)
+            {
+                MessageBox.Show("An error occured!");
+            }
         }
     }
 }
