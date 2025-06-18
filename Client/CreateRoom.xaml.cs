@@ -103,7 +103,7 @@ namespace Client
                     joinRoom.WindowStartupLocation = WindowStartupLocation.CenterScreen;
                     this.Close();
                     joinRoom.Show();
-                    joinRoom.DisplayUsers();
+                    //joinRoom.DisplayUsers();
                 }
             }
             catch
