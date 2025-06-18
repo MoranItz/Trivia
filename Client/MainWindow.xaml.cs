@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
+using System.Text.Json;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
@@ -21,6 +22,8 @@ namespace Client
     /// </summary>
     public partial class MainWindow : Window
     {
+        const int ERROR_CODE = 69;
+        const int LOGOUT_CODE = 3;
         private Communicator communicator;
 
         public MainWindow()
@@ -127,6 +130,41 @@ namespace Client
         private void BtnClickExit(object sender, RoutedEventArgs e)
         {
             this.Close();
+        }
+
+        private async void BtnClickLogout(object sender, RoutedEventArgs e)
+        {
+            if (communicator.GetUser() != null)
+            {
+                // Creating an object for the json to serialize
+                var payloadObj = new { username = communicator.GetUser() };
+
+                // Creating the json string
+                string jsonString = JsonSerializer.Serialize(payloadObj);
+
+                // Encoding the JSON to send
+                byte[] payload = Encoding.UTF8.GetBytes(jsonString);
+
+                // Exchanging info with the server and recieving data
+                byte[] response = await communicator.SendRequestAsync(LOGOUT_CODE, payload);
+
+                if ((int)response[0] == ERROR_CODE)
+                {
+                    MessageBox.Show("An error occured!");
+                }
+                else
+                {
+                    // Getting the JSON part
+                    string json = Encoding.UTF8.GetString(response, 1, response.Length - 1);
+
+                    communicator.SetUser(null);
+
+                }
+            }
+            else
+            {
+                MessageBox.Show("User Not Connected");
+            }
         }
     }
 }
