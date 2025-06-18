@@ -29,7 +29,7 @@ namespace Client
 
         private void BtnClickMainWindow(object sender, RoutedEventArgs e)
         {
-            MainWindow room = new MainWindow();
+            MainWindow room = new MainWindow(communicator);
             room.WindowStartupLocation = WindowStartupLocation.CenterScreen;
             this.Close();
             room.Show();
