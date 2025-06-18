@@ -55,6 +55,7 @@ namespace Client
             catch (Exception ex)
             {
                 MessageBox.Show("Connection failed: " + ex.Message);
+                this.Close();
             }
         }
 

@@ -32,8 +32,8 @@ namespace Client.Pages
 
         public class Room
         {
-            public string Name { get; set; }
-            public int ID { get; set; }
+            public string name { get; set; }
+            public int id { get; set; }
         }
 
         public class GetRoomsResponse
@@ -120,7 +120,7 @@ namespace Client.Pages
 
                 if (r.rooms.Count == 0)
                 {
-                    MessageBox.Show("No valid scores received.");
+                    MessageBox.Show("No rooms received.");
                 }
             }
         }

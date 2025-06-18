@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Client.Pages;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -89,6 +90,14 @@ namespace Client
                     {
                         doc?.Dispose();
                     }
+                }
+                else
+                {
+                    MessageBox.Show("Room created successfully!");
+                    JoinRoom joinRoom = new JoinRoom(communicator);
+                    joinRoom.WindowStartupLocation = WindowStartupLocation.CenterScreen;
+                    this.Close();
+                    joinRoom.Show();
                 }
             }
             catch
