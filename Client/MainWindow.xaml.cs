@@ -50,7 +50,6 @@ namespace Client
             try
             {
                 await communicator.ConnectAsync("127.0.0.1", 8826);
-                MessageBox.Show("Connected to server!");
             }
             catch (Exception ex)
             {
