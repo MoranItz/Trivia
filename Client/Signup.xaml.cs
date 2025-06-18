@@ -22,6 +22,7 @@ namespace Client
     public partial class Signup : Window
     {
         private const int ERROR_CODE = 69;
+        private const int FAIL_CODE = 105;
         private const int SIGNUP_CODE = 2;
         private Communicator communicator;
 
@@ -53,9 +54,27 @@ namespace Client
             // Exchanging info with the server and recieving data
             byte[] response = await communicator.SendRequestAsync(SIGNUP_CODE, payload);
 
-            if ((int)response[0] == ERROR_CODE)
+            if ((int)response[0] == ERROR_CODE || (int)response[0] == FAIL_CODE)
             {
-                MessageBox.Show("An error occured!");
+                string json = Encoding.UTF8.GetString(response, 1, response.Length - 1);
+
+                JsonDocument doc = null;
+
+                try
+                {
+                    doc = JsonDocument.Parse(json);
+                    string errorMsg = doc.RootElement.GetProperty("status").GetString();
+
+                    MessageBox.Show("Error: " + errorMsg);
+                }
+                catch
+                {
+                    MessageBox.Show("An unknown error occurred.");
+                }
+                finally
+                {
+                    doc?.Dispose();
+                }
             }
             else
             {

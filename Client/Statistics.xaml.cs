@@ -85,8 +85,27 @@ namespace Client.Pages
 
             if ((int)response[0] == ERROR_CODE)
             {
-                MessageBox.Show("An error occured!");
-            } else {
+                string json = Encoding.UTF8.GetString(response, 1, response.Length - 1);
+
+                JsonDocument doc = null;
+
+                try
+                {
+                    doc = JsonDocument.Parse(json);
+                    string errorMsg = doc.RootElement.GetProperty("status").GetString();
+
+                    MessageBox.Show("Error: " + errorMsg);
+                }
+                catch
+                {
+                    MessageBox.Show("An unknown error occurred.");
+                }
+                finally
+                {
+                    doc?.Dispose();
+                }
+            }
+            else {
 
                 // Getting the JSON part
                 string json = Encoding.UTF8.GetString(response, 1, response.Length - 1);
@@ -135,7 +154,25 @@ namespace Client.Pages
 
             if ((int)response[0] == ERROR_CODE)
             {
-                MessageBox.Show("An error occured!");
+                string json = Encoding.UTF8.GetString(response, 1, response.Length - 1);
+
+                JsonDocument doc = null;
+
+                try
+                {
+                    doc = JsonDocument.Parse(json);
+                    string errorMsg = doc.RootElement.GetProperty("status").GetString();
+
+                    MessageBox.Show("Error: " + errorMsg);
+                }
+                catch
+                {
+                    MessageBox.Show("An unknown error occurred.");
+                }
+                finally
+                {
+                    doc?.Dispose();
+                }
             }
             else
             {
