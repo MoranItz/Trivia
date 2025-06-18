@@ -71,12 +71,17 @@ namespace Client.Pages
 
         private async void DisplayRooms()
         {
-            // GetRooms doesnt need any info
-            byte[] payload = { };
+            // Creating an object for the json to serialize
+            var payloadObj = new { };
+
+            // Creating the json string
+            string jsonString = JsonSerializer.Serialize(payloadObj);
+
+            // Encoding the JSON to send
+            byte[] payload = Encoding.UTF8.GetBytes(jsonString);
 
             // Exchanging info with the server and recieving data
             byte[] response = await communicator.SendRequestAsync(GETROOMS_CODE, payload);
-
 
             // Getting the JSON part
             string json = Encoding.UTF8.GetString(response, 1, response.Length - 1);
@@ -232,6 +237,57 @@ namespace Client.Pages
             {
                 // Not a valid int
                 MessageBox.Show("Not a valid number!");
+            }
+        }
+
+        private async void BtnClickRefreshRooms(object sender, RoutedEventArgs e)
+        {
+            // GetRooms doesnt need any info
+            byte[] payload = { };
+
+            // Exchanging info with the server and recieving data
+            byte[] response = await communicator.SendRequestAsync(GETROOMS_CODE, payload);
+
+
+            // Getting the JSON part
+            string json = Encoding.UTF8.GetString(response, 1, response.Length - 1);
+
+            // Getting the rooms
+            var r = JsonSerializer.Deserialize<GetRoomsResponse>(json);
+
+            uint status = r.status;
+
+            if (status == ERROR_CODE || status == FAIL_CODE)
+            {
+                json = Encoding.UTF8.GetString(response, 1, response.Length - 1);
+
+                JsonDocument doc = null;
+
+                try
+                {
+                    doc = JsonDocument.Parse(json);
+                    string errorMsg = doc.RootElement.GetProperty("status").GetString();
+
+                    MessageBox.Show("Error: " + errorMsg);
+                }
+                catch
+                {
+                    MessageBox.Show("An unknown error occurred.");
+                }
+                finally
+                {
+                    doc?.Dispose();
+                }
+            }
+            else
+            {
+                // Filling the DataGrid
+                RoomsGrid.ItemsSource = r.rooms;
+
+                if (r.rooms.Count == 0)
+                {
+                    MessageBox.Show("No valid scores received.");
+                }
             }
         }
     }
