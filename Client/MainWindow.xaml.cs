@@ -51,47 +51,82 @@ namespace Client
 
         private void BtnClickCreateRoom(object sender, RoutedEventArgs e)
         {
-            CreateRoom room = new CreateRoom(communicator);
-            room.WindowStartupLocation = WindowStartupLocation.CenterScreen;
-            this.Close();
-            room.Show();
+            if (communicator.GetUser() != null)
+            {
+                CreateRoom room = new CreateRoom(communicator);
+                room.WindowStartupLocation = WindowStartupLocation.CenterScreen;
+                this.Close();
+                room.Show();
+            }
+            else
+            {
+                MessageBox.Show("User Not Connected");
+            }
         }
 
         private void BtnClickJoinRoom(object sender, RoutedEventArgs e)
         {
-            JoinRoom room = new JoinRoom(communicator);
-            room.WindowStartupLocation = WindowStartupLocation.CenterScreen;
-            this.Close();
-            room.Show();
+            if (communicator.GetUser() != null)
+            {
+                JoinRoom room = new JoinRoom(communicator);
+                room.WindowStartupLocation = WindowStartupLocation.CenterScreen;
+                this.Close();
+                room.Show();
+            }
+            else
+            {
+                MessageBox.Show("User Not Connected");
+            }
         }
 
         private void BtnClickStatistics(object sender, RoutedEventArgs e)
         {
-            Statistics room = new Statistics(communicator);
-            room.WindowStartupLocation = WindowStartupLocation.CenterScreen;
-            this.Close();
-            room.Show();
+            if (communicator.GetUser() != null)
+            {
+                Statistics room = new Statistics(communicator);
+                room.WindowStartupLocation = WindowStartupLocation.CenterScreen;
+                this.Close();
+                room.Show();
+            }
+            else
+            {
+                MessageBox.Show("User Not Connected");
+            }
+        }
+
+        private void BtnClickLogin(object sender, RoutedEventArgs e)
+        {
+            if (communicator.GetUser() == null)
+            {
+                Login room = new Login(communicator);
+                room.WindowStartupLocation = WindowStartupLocation.CenterScreen;
+                this.Close();
+                room.Show();
+            }
+            else
+            {
+                MessageBox.Show("User Is Already Connected");
+            }
+        }
+
+        private void BtnClickSignup(object sender, RoutedEventArgs e)
+        {
+            if (communicator.GetUser() == null)
+            {
+                Signup room = new Signup(communicator);
+                room.WindowStartupLocation = WindowStartupLocation.CenterScreen;
+                this.Close();
+                room.Show();
+            }
+            else
+            {
+                MessageBox.Show("User Is Already Connected");
+            }
         }
 
         private void BtnClickExit(object sender, RoutedEventArgs e)
         {
             this.Close();
-        }
-
-        private void BtnClickLogin(object sender, RoutedEventArgs e)
-        {
-            Login room = new Login(communicator);
-            room.WindowStartupLocation = WindowStartupLocation.CenterScreen;
-            this.Close();
-            room.Show();
-        }
-
-        private void BtnClickSignup(object sender, RoutedEventArgs e)
-        {
-            Signup room = new Signup(communicator);
-            room.WindowStartupLocation = WindowStartupLocation.CenterScreen;
-            this.Close();
-            room.Show();
         }
     }
 }
