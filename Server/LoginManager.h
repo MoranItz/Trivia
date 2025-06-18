@@ -27,6 +27,8 @@ private:
 	std::vector<LoggedUser> m_loggedUsers;
 
 public:
+	LoginManager(IDataBase* m_db);
+
 	Status signup(const std::string& user, const std::string& pass, const std::string& mail);
 	Status login(const std::string& user, const std::string& pass);
 	Status logout(const std::string& user);

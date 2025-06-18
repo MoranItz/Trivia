@@ -49,6 +49,7 @@ void Communicator::startHandleRequests()
 		}
 		IRequestHandler* requestHandler = new LoginRequestHandler(m_handlerFactory, m_handlerFactory.getLoginManager());
 		m_clients[clientSocket] = requestHandler;
+		std::cout << "--- SERVER LOGS ---" << std::endl;
 		std::thread t_clientHandler(&Communicator::handleNewClient, this, clientSocket);
 		t_clientHandler.detach();
 	}
@@ -78,9 +79,6 @@ void Communicator::bindAndListen()
 void Communicator::handleNewClient(const SOCKET client)
 {
 	int i = 0;
-	string msg = "Hello!";
-	send(client, msg.c_str(), msg.length(), 0);
-	std::cout << "Sent message: " + msg << std::endl;
 	while (i < 10)
 	{
 		char code[1];

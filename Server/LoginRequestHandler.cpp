@@ -53,19 +53,19 @@ RequestResult LoginRequestHandler::login(RequestInfo reqInfo)
 	LoginRequest login;
 	login = JsonRequestPacketDeserializer::deserializeLoginRequest(buffer);
 
-	std::cout << "Username: " << login.username << "\nPassword: " << login.password << std::endl;
-
 	LoginResponse loginResponse = LoginResponse();
 
 	switch (m_handlerFactory.getLoginManager().login(login.username, login.password))
 	{
 	case Status::OK:
 		loginResponse.status = SUCCESS_CODE;
+		std::cout << "User " << login.username << " logged in successfully." << std::endl;
 		result.newHandler = m_handlerFactory.createMenuRequestHandler(LoggedUser(login.username));
 		break;
 
 	case Status::FAIL:
 		loginResponse.status = FAIL_CODE;
+		std::cout << "User " << login.username << " failed to log in." << std::endl;
 		result.newHandler = this;
 		break;
 	}
@@ -83,19 +83,19 @@ RequestResult LoginRequestHandler::signup(RequestInfo reqInfo)
 	SignupRequest signup;
 	signup = JsonRequestPacketDeserializer::deserializeSignupRequest(buffer);
 
-	std::cout << "Username: " << signup.username << "\nPassword: " << signup.password << "\nEmail: " << signup.email << std::endl;
-
 	SignupResponse signupResponse = SignupResponse();
 
 	switch (m_handlerFactory.getLoginManager().signup(signup.username, signup.password, signup.email))
 	{
 	case Status::OK:
 		signupResponse.status = SUCCESS_CODE;
+		std::cout << "User " << signup.username << " signed up successfully." << std::endl;
 		result.newHandler = m_handlerFactory.createMenuRequestHandler(LoggedUser(signup.username));
 		break;
 
 	case Status::FAIL:
 		signupResponse.status = FAIL_CODE;
+		std::cout << "User " << signup.username << " failed to sign up." << std::endl;
 		result.newHandler = this;
 		break;
 	}

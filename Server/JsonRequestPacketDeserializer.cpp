@@ -52,6 +52,7 @@ CreateRoomRequest JsonRequestPacketDeserializer::deserializeCreateRoomRequest(st
 	createRoomRequest.maxUsers = j["maxUsers"];
 	createRoomRequest.questionCount = j["questionCount"];
 	createRoomRequest.answerTimeout = j["answerTimeout"];
+	createRoomRequest.roomId = j["roomId"];
 
 	return createRoomRequest;
 }

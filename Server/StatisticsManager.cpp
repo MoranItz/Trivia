@@ -1,5 +1,7 @@
 #include "StatisticsManager.h"
 
+StatisticsManager::StatisticsManager(IDataBase* m_db) : m_database(m_db) { }
+
 std::vector<std::string> StatisticsManager::getHighScore() const
 {
     return m_database->getHighScores();

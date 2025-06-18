@@ -40,6 +40,7 @@ struct JoinRoomRequest
 struct CreateRoomRequest
 {
 	std::string roomName;
+	unsigned int roomId;
 	unsigned int maxUsers;
 	unsigned int questionCount;
 	unsigned int answerTimeout;

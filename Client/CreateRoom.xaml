@@ -1,0 +1,60 @@
+﻿<Window x:Class="Client.CreateRoom"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Client"
+        mc:Ignorable="d"
+        Title="MainWindow" Height="600" Width="900">
+
+    <Grid Background="White">
+
+        <Grid.ColumnDefinitions >
+            <ColumnDefinition Width="0.7*"/>
+            <ColumnDefinition Width="2*"/>
+            <ColumnDefinition Width="0.7*"/>
+        </Grid.ColumnDefinitions>
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="88*" />
+            <RowDefinition Height="22*" />
+            <RowDefinition Height="55*" />
+            <RowDefinition Height="22*" />
+            <RowDefinition Height="55*" />
+            <RowDefinition Height="22*" />
+            <RowDefinition Height="55*" />
+            <RowDefinition Height="22*" />
+            <RowDefinition Height="55*" />
+            <RowDefinition Height="22*" />
+            <RowDefinition Height="47*" />
+            <RowDefinition Height="64*" />
+            <RowDefinition Height="54*" />
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Column="1" Text="Create Room" FontSize="40" VerticalAlignment="Center" HorizontalAlignment="Center" Height="54" Width="230"/>
+
+        <TextBlock Text="Room Name"  FontSize="20" HorizontalAlignment="Left" VerticalAlignment="Bottom" Grid.ColumnSpan="2" Height="26" Margin="185,0,0,0" Grid.RowSpan="2" Width="111" />
+        <TextBox Name="roomName" Grid.Row="1" Height="40" FontSize="25" VerticalAlignment="Top" Grid.ColumnSpan="3" Margin="185,22,185,0" Grid.RowSpan="2"/>
+
+        <TextBlock Grid.Row="2" Text="Max Users"  FontSize="20" HorizontalAlignment="Left" VerticalAlignment="Bottom" Grid.ColumnSpan="2" Height="26" Margin="185,0,0,0" Grid.RowSpan="2" Width="91" />
+        <TextBox Name="maxUsers" Grid.Row="3" Height="40" FontSize="25" VerticalAlignment="Top" Grid.ColumnSpan="3" Margin="185,22,185,0" Grid.RowSpan="2"/>
+
+        <TextBlock Grid.Row="4" Text="Question Count"  FontSize="20" HorizontalAlignment="Left" VerticalAlignment="Bottom" Grid.ColumnSpan="2" Height="26" Margin="185,0,0,0" Grid.RowSpan="2" Width="139" />
+        <TextBox Name="questionCount" Grid.Row="5" Height="40" FontSize="25" VerticalAlignment="Top" Grid.ColumnSpan="3" Margin="185,22,185,0" Grid.RowSpan="2"/>
+
+        <TextBlock Grid.Row="6" Text="Answer Timeout"  FontSize="20" HorizontalAlignment="Left" VerticalAlignment="Bottom" Grid.ColumnSpan="2" Height="27" Margin="185,0,0,55" Grid.RowSpan="3" Width="143" />
+        <TextBox Name="answerTimeout" Grid.Row="8" Height="40" FontSize="25" VerticalAlignment="Top" Grid.ColumnSpan="3" Margin="185,0,185,0"/>
+
+        <TextBlock Grid.Row="8" Text="Room Id"  FontSize="20" HorizontalAlignment="Left" VerticalAlignment="Bottom" Grid.ColumnSpan="2" Height="27" Margin="185,0,0,3" Grid.RowSpan="2" Width="75" />
+        <TextBox Name="roomId" Grid.Row="10" Height="40" FontSize="25" VerticalAlignment="Top" Grid.ColumnSpan="3" Margin="185,0,185,0"/>
+
+        <Button Grid.Column="1" Grid.Row="11" Click="BtnClickCreateRoom" Margin="153,10,153,11">
+            <TextBlock Text="Create Room" FontSize="25"></TextBlock>
+        </Button>
+
+        <Button Grid.Column="0" Grid.Row="11" Click="BtnClickMainWindow" Margin="30,31,30,0" VerticalAlignment="Top" Height="45" Grid.RowSpan="2">
+            <TextBlock Text="back" FontSize="20"></TextBlock>
+        </Button>
+
+    </Grid>
+</Window>

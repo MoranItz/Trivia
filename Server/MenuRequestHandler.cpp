@@ -1,7 +1,6 @@
 #include "MenuRequestHandler.h"
 #include "LoginRequestHandler.h"
 #include "RequestHandlerFactory.h"
-#include <random>
 
 MenuRequestHandler::MenuRequestHandler(RequestHandlerFactory& factory, LoggedUser user) : m_handlerFactory(factory), m_user(user) {}
 
@@ -70,15 +69,17 @@ RequestResult MenuRequestHandler::logout(RequestInfo info)
 
 	LogoutResponse logoutResponse = LogoutResponse();
 
-	switch (m_handlerFactory.getLoginManager().logout("tempUser"))
+	switch (m_handlerFactory.getLoginManager().logout(m_user.getUsername()))
 	{
 	case Status::OK:
 		logoutResponse.status = SUCCESS_CODE;
+		std::cout << "User " << m_user.getUsername() << " logged out successfully." << std::endl;
 		result.newHandler = m_handlerFactory.createLoginRequestHandler();
 		break;
 
 	case Status::FAIL:
 		logoutResponse.status = FAIL_CODE;
+		std::cout << "User " << m_user.getUsername() << " failed to log out." << std::endl;
 		result.newHandler = this;
 		break;
 	}
@@ -97,6 +98,8 @@ RequestResult MenuRequestHandler::getRooms(RequestInfo info)
 
 	getRoomsResponse.rooms = m_handlerFactory.getRoomManager().getRooms();
 	getRoomsResponse.status = (unsigned int)Status::OK;
+
+	result.newHandler = this;
 
 	result.response = JsonResponsePacketSerializer::serializeGetRoomsResponse(getRoomsResponse);
 
@@ -118,6 +121,8 @@ RequestResult MenuRequestHandler::getPlayersInRoom(RequestInfo info)
 
 	getPlayersResponse.players = users;
 
+	result.newHandler = this;
+
 	result.response = JsonResponsePacketSerializer::serializeGetPlayersInRoomResponse(getPlayersResponse);
 
 	return result;
@@ -134,6 +139,8 @@ RequestResult MenuRequestHandler::getHighScores(RequestInfo info)
 	highScoreResponse.statistics = scores;
 	highScoreResponse.status = (unsigned int)Status::OK;
 
+	result.newHandler = this;
+
 	result.response = JsonResponsePacketSerializer::serializegetHighScoreResponse(highScoreResponse);
 
 	return result;
@@ -146,9 +153,11 @@ RequestResult MenuRequestHandler::getPersonalStats(RequestInfo info)
 
 	getPersonalStatsResponse personalStatsResponse = getPersonalStatsResponse();
 
-	auto stats = m_handlerFactory.getStatisticsManager().getUserStatistics("tempUser");
+	auto stats = m_handlerFactory.getStatisticsManager().getUserStatistics(m_user.getUsername());
 	personalStatsResponse.statistics = stats;
 	personalStatsResponse.status = (unsigned int)Status::OK;
+
+	result.newHandler = this;
 
 	result.response = JsonResponsePacketSerializer::serializegetPersonalStatsResponse(personalStatsResponse);
 
@@ -165,15 +174,17 @@ RequestResult MenuRequestHandler::joinRoom(RequestInfo info)
 
 	JoinRoomResponse joinRoomResponse = JoinRoomResponse();
 
-	switch (m_handlerFactory.getRoomManager().getRoom(joinRoom.roomId).addUser(LoggedUser("tempUser")))
+	switch (m_handlerFactory.getRoomManager().getRoom(joinRoom.roomId).addUser(m_user))
 	{
 	case Status::OK:
 		joinRoomResponse.status = SUCCESS_CODE;
+		std::cout << "User " << m_user.getUsername() << " joined room " << joinRoom.roomId << " successfully." << std::endl;
 		result.newHandler = this;
 		break;
 
 	case Status::FAIL:
 		joinRoomResponse.status = FAIL_CODE;
+		std::cout << "User " << m_user.getUsername() << " failed to join room " << joinRoom.roomId << "." << std::endl;
 		result.newHandler = this;
 		break;
 	}
@@ -185,12 +196,6 @@ RequestResult MenuRequestHandler::joinRoom(RequestInfo info)
 
 RequestResult MenuRequestHandler::createRoom(RequestInfo info)
 {
-	// Generating a random room ID
-	std::random_device rd;
-	std::mt19937 gen(rd());
-	std::uniform_int_distribution<int> distr(10000, 99999);
-	int randId = distr(gen);
-
 	RequestResult result;
 	auto buffer = info.buffer;
 
@@ -204,17 +209,19 @@ RequestResult MenuRequestHandler::createRoom(RequestInfo info)
 	roomData.maxPlayers = createRoom.maxUsers;
 	roomData.numOfQuestionsInGame = createRoom.questionCount;
 	roomData.timePerQuestion = createRoom.answerTimeout;
-	roomData.id = randId;
+	roomData.id = createRoom.roomId;
 
-	switch (m_handlerFactory.getRoomManager().createRoom(LoggedUser("tempUser"), roomData))
+	switch (m_handlerFactory.getRoomManager().createRoom(m_user, roomData))
 	{
 	case Status::OK:
 		createRoomResponse.status = SUCCESS_CODE;
+		std::cout << "User " << m_user.getUsername() << " created room " << roomData.id << " successfully." << std::endl;
 		result.newHandler = this;
 		break;
 
 	case Status::FAIL:
 		createRoomResponse.status = FAIL_CODE;
+		std::cout << "User " << m_user.getUsername() << " failed to create a room." << std::endl;
 		result.newHandler = this;
 		break;
 	}
