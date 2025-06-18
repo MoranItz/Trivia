@@ -5,27 +5,45 @@
 bool SqliteDatabase::open()
 {
 	int file_exist = _access(DB_NAME, 0);
-	std::string createTables =
-		"CREATE TABLE IF NOT EXISTS \"QUESTIONS\" ("
-		"\"QUESTION\" TEXT UNIQUE,"
-		"\"OPT1\" TEXT,"
-		"\"OPT2\" TEXT,"
-		"\"OPT3\" TEXT,"
-		"\"OPT4\" TEXT,"
-		"\"ANS_ID\" INTEGER);"
+	std::string setupDB = R"(
+	CREATE TABLE IF NOT EXISTS "USERS" (
+		"Username"	TEXT PRIMARY KEY,
+		"Password"	TEXT,
+		"Email"	    TEXT
+	);
 
-		"CREATE TABLE IF NOT EXISTS \"STATISTICS\" ("
-		"\"USER\" TEXT,"
-		"\"AVG_ANS_TIME\" NUMERIC(10, 2),"
-		"\"NUM_COR_ANS\" INTEGER,"
-		"\"NUM_ANS\" INTEGER,"
-		"\"GAMES\" INTEGER,"
-		"\"SCORE\" INT AS(NUM_COR_ANS * ((NUM_COR_ANS * 1.0 / NUM_ANS) + (10.0 / AVG_ANS_TIME))));"
+	CREATE TABLE IF NOT EXISTS "QUESTIONS" (
+		"QUESTION"	TEXT UNIQUE,
+		"OPT1"	    TEXT,
+		"OPT2"	    TEXT,
+		"OPT3"	    TEXT,
+		"OPT4"	    TEXT,
+		"ANS_ID"	INTEGER
+	);
 
-		"CREATE TABLE IF NOT EXISTS \"USERS\" ("
-		"\"Username\" TEXT,"
-		"\"Password\" TEXT,"
-		"\"Email\" TEXT);";
+	CREATE TABLE IF NOT EXISTS "STATISTICS" (
+		"USER"	        TEXT,
+		"AVG_ANS_TIME"	NUMERIC(10, 2) DEFAULT 0.0,
+		"NUM_COR_ANS"	INTEGER DEFAULT 0,
+		"NUM_ANS"	    INTEGER DEFAULT 0,
+		"GAMES"	        INTEGER DEFAULT 0,
+		"SCORE"	        INT GENERATED ALWAYS AS (
+			"NUM_COR_ANS" * (
+				("NUM_COR_ANS" * 1.0 / NULLIF("NUM_ANS", 0)) + (10.0 / NULLIF("AVG_ANS_TIME", 0))
+			)
+		) VIRTUAL,
+		FOREIGN KEY("USER") REFERENCES "USERS"("Username") ON UPDATE CASCADE ON DELETE CASCADE
+	);
+
+	CREATE TRIGGER IF NOT EXISTS add_user_stats
+	AFTER INSERT ON USERS
+	FOR EACH ROW
+	BEGIN
+		INSERT INTO STATISTICS ("USER")
+		VALUES (NEW."Username");
+	END;
+	)";
+
 
 	int res = sqlite3_open(DB_NAME, &m_db);
 	if (res != SQLITE_OK) {
@@ -35,7 +53,7 @@ bool SqliteDatabase::open()
 	}
 
 	if (file_exist == -1) {
-		res = sqlite3_exec(m_db, createTables.c_str(), NULL, NULL, NULL);
+		res = sqlite3_exec(m_db, setupDB.c_str(), NULL, NULL, NULL);
 		if (res != SQLITE_OK) {
 			m_db = nullptr;
 			throw std::exception("Failed to create tables");
@@ -177,7 +195,7 @@ int callbackStats(void* data, int argc, char** argv, char** azColName)
 		else if (col == "NUM_COR_ANS") stats->correct = std::stoi(val);
 		else if (col == "NUM_ANS") stats->total = std::stoi(val);
 		else if (col == "GAMES") stats->games = std::stoi(val);
-		else if (col == "SCORE") stats->score = std::stoi(val);
+		else if (col == "SCORE") stats->score = val != "" ? std::stoi(val) : 0;
 	}
 
 	return 0;

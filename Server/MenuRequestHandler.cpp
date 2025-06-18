@@ -1,7 +1,6 @@
 #include "MenuRequestHandler.h"
 #include "LoginRequestHandler.h"
 #include "RequestHandlerFactory.h"
-#include <random>
 
 MenuRequestHandler::MenuRequestHandler(RequestHandlerFactory& factory, LoggedUser user) : m_handlerFactory(factory), m_user(user) {}
 
