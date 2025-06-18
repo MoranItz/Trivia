@@ -41,7 +41,7 @@ namespace Client
         private async void BtnClickCreateRoom(object sender, RoutedEventArgs e)
         {
             // Creating an object for the json to serialize
-            var payloadObj = new { roomName = roomName.Text, maxUsers = maxUsers.Text, questionCount = questionCount.Text, answerTimeout = answerTimeout.Text };
+            var payloadObj = new { roomName = roomName.Text, maxUsers = uint.Parse(maxUsers.Text), questionCount = uint.Parse(questionCount.Text), answerTimeout = uint.Parse(answerTimeout.Text) };
 
             // Creating the json string
             string jsonString = JsonSerializer.Serialize(payloadObj);
