@@ -213,7 +213,7 @@ namespace Client.Pages
             else
             {
                 // Not a valid int
-                MessageBox.Show("Not a valid number, blyat!");
+                MessageBox.Show("Not a valid number!");
             }
         }
     }
