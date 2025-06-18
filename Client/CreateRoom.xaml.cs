@@ -53,7 +53,7 @@ namespace Client
             try
             {
                 // Creating an object for the json to serialize
-                var payloadObj = new { roomName = roomName.Text, maxUsers = uint.Parse(maxUsers.Text), questionCount = uint.Parse(questionCount.Text), answerTimeout = uint.Parse(answerTimeout.Text) };
+                var payloadObj = new { roomName = roomName.Text, maxUsers = uint.Parse(maxUsers.Text), questionCount = uint.Parse(questionCount.Text), answerTimeout = uint.Parse(answerTimeout.Text), roomId = uint.Parse(roomId.Text) };
 
                 // Creating the json string
                 string jsonString = JsonSerializer.Serialize(payloadObj);
@@ -98,7 +98,8 @@ namespace Client
                 }
                 else
                 {
-                    JoinRoom joinRoom = new JoinRoom(communicator);
+                    communicator.SetRoom(uint.Parse(roomId.Text));
+                    JoinRoom joinRoom = new JoinRoom(communicator, 1);
                     joinRoom.WindowStartupLocation = WindowStartupLocation.CenterScreen;
                     this.Close();
                     joinRoom.Show();
@@ -107,7 +108,7 @@ namespace Client
             }
             catch
             {
-                MessageBox.Show("Fill All Boxes!");
+                MessageBox.Show("All Boxes Must Be Filled With Valid Values!");
                 return;
             }
 

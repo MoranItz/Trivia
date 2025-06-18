@@ -8,7 +8,7 @@ std::vector<unsigned char> JsonResponsePacketSerializer::serializeLoginResponse(
 
     json messageJson = json{ {"status", loginResponse.status} };
     std::string message = messageJson.dump();
-    unsigned long messageLen = message.length();
+    unsigned int messageLen = message.length();
 
     vector.push_back(static_cast<unsigned char>(LOGIN_CODE));
 
@@ -29,7 +29,7 @@ std::vector<unsigned char> JsonResponsePacketSerializer::serializeSignUpResponse
 
     json messageJson = json{ {"status", signupResponse.status} };
     std::string message = messageJson.dump();
-    unsigned long messageLen = message.length();
+    unsigned int messageLen = message.length();
 
     vector.push_back(static_cast<unsigned char>(SIGNUP_CODE));
 
@@ -50,7 +50,7 @@ std::vector<unsigned char> JsonResponsePacketSerializer::serializeErrorResponse(
 
     json messageJson = json{ {"status", errorResponse.message} };
     std::string message = messageJson.dump();
-    unsigned long messageLen = message.length();
+    unsigned int messageLen = message.length();
 
     vector.push_back(static_cast<unsigned char>(ERROR_CODE));
 
@@ -71,7 +71,7 @@ std::vector<unsigned char> JsonResponsePacketSerializer::serializeLogoutResponse
 
     json messageJson = json{ {"status", logoutResponse.status} };
     std::string message = messageJson.dump();
-    unsigned long messageLen = message.length();
+    unsigned int messageLen = message.length();
 
     vector.push_back(static_cast<unsigned char>(LOGOUT_CODE));
 
@@ -104,7 +104,7 @@ std::vector<unsigned char> JsonResponsePacketSerializer::serializeGetRoomsRespon
     }
 
     std::string message = messageJson.dump();
-    unsigned long messageLen = message.length();
+    unsigned int messageLen = message.length();
 
     vector.push_back(static_cast<unsigned char>(GETROOMS_CODE));
 
@@ -125,7 +125,7 @@ std::vector<unsigned char> JsonResponsePacketSerializer::serializeGetPlayersInRo
 
     json messageJson = json{ {"players", getPlayersInRoomResponse.players} };
     std::string message = messageJson.dump();
-    unsigned long messageLen = message.length();
+    unsigned int messageLen = message.length();
 
     vector.push_back(static_cast<unsigned char>(PLAYERSINROOM_CODE));
 
@@ -146,7 +146,7 @@ std::vector<unsigned char> JsonResponsePacketSerializer::serializeJoinRoomRespon
 
     json messageJson = json{ {"status", joinRoomResponse.status} };
     std::string message = messageJson.dump();
-    unsigned long messageLen = message.length();
+    unsigned int messageLen = message.length();
 
     vector.push_back(static_cast<unsigned char>(JOIN_ROOM));
 
@@ -167,7 +167,7 @@ std::vector<unsigned char> JsonResponsePacketSerializer::serializeCreateRoomResp
 
     json messageJson = json{ {"status", createRoomResponse.status} };
     std::string message = messageJson.dump();
-    unsigned long messageLen = message.length();
+    unsigned int messageLen = message.length();
 
     vector.push_back(static_cast<unsigned char>(CREATE_ROOM));
 
@@ -188,7 +188,7 @@ std::vector<unsigned char> JsonResponsePacketSerializer::serializegetHighScoreRe
 
     json messageJson = json{ {"status", getHighScoreResponse.status}, {"highScore", getHighScoreResponse.statistics} };
     std::string message = messageJson.dump();
-    unsigned long messageLen = message.length();
+    unsigned int messageLen = message.length();
 
     vector.push_back(static_cast<unsigned char>(HIGHSCORE_CODE));
 
@@ -209,7 +209,7 @@ std::vector<unsigned char> JsonResponsePacketSerializer::serializegetPersonalSta
 
     json messageJson = json{ {"status", getPersonalStatsResponse.status}, {"userStats", getPersonalStatsResponse.statistics} };
     std::string message = messageJson.dump();
-    unsigned long messageLen = message.length();
+    unsigned int messageLen = message.length();
 
     vector.push_back(static_cast<unsigned char>(PERSONALSTATS_CODE));
 

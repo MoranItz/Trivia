@@ -32,7 +32,7 @@ namespace Client.Pages
         public class HighScoreResponse
         {
             public uint status {  get; set; }
-            public List<string> HighScores { get; set; }
+            public List<string> highScore { get; set; }
         }
 
         public class HighScoreItem
@@ -44,7 +44,7 @@ namespace Client.Pages
         public class PersonalStatsResponse
         {
             public uint status { get; set; }
-            public List<string> PersonalStats { get; set; }
+            public List<string> userStats { get; set; }
         }
 
         public Statistics(Communicator communicator)
@@ -107,7 +107,7 @@ namespace Client.Pages
             }
             else {
                 // Using list's select function to transform it's elements into a different type
-                List<HighScoreItem> scoreItems = scores.HighScores
+                List<HighScoreItem> scoreItems = scores.highScore
                 .Select(s =>
                 {
                     var parts = s.Split(':');
@@ -164,7 +164,7 @@ namespace Client.Pages
             }
             else
             {
-                List<string> statList = stats.PersonalStats;
+                List<string> statList = stats.userStats;
 
                 if (statList.Count == 4 &&
                     float.TryParse(statList[0], out float avgTime) &&

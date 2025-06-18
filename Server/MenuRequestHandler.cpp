@@ -197,12 +197,6 @@ RequestResult MenuRequestHandler::joinRoom(RequestInfo info)
 
 RequestResult MenuRequestHandler::createRoom(RequestInfo info)
 {
-	// Generating a random room ID
-	std::random_device rd;
-	std::mt19937 gen(rd());
-	std::uniform_int_distribution<int> distr(10000, 99999);
-	int randId = distr(gen);
-
 	RequestResult result;
 	auto buffer = info.buffer;
 
@@ -216,7 +210,7 @@ RequestResult MenuRequestHandler::createRoom(RequestInfo info)
 	roomData.maxPlayers = createRoom.maxUsers;
 	roomData.numOfQuestionsInGame = createRoom.questionCount;
 	roomData.timePerQuestion = createRoom.answerTimeout;
-	roomData.id = randId;
+	roomData.id = createRoom.roomId;
 
 	switch (m_handlerFactory.getRoomManager().createRoom(m_user, roomData))
 	{

@@ -41,20 +41,35 @@
         </Button>
 
         <DataGrid Name="RoomsGrid" Grid.Row="1" Grid.Column="2" Margin="10,33,19,1" Grid.RowSpan="7" FontSize="25"
-                  IsReadOnly="True"
+                  AutoGenerateColumns="False"
                   CanUserAddRows="False"
                   CanUserDeleteRows="False"
+                  CanUserResizeRows="False"
                   CanUserResizeColumns="False"
-                  AutoGenerateColumns="False">
+                  CanUserReorderColumns="False"
+                  IsReadOnly="True"
+                  HeadersVisibility="Column"
+                  EnableRowVirtualization="False"
+                  EnableColumnVirtualization="False">
             <DataGrid.Columns>
                 <DataGridTextColumn Header="Room Name" Binding="{Binding name}" Width="*"/>
                 <DataGridTextColumn Header="Room ID" Binding="{Binding id}" Width="*"/>
             </DataGrid.Columns>
         </DataGrid>
 
-        <DataGrid Name="UsersGrid" Visibility="Collapsed" Grid.Row="1" Grid.Column="2" Margin="10,33,19,1" Grid.RowSpan="7" FontSize="25">
+        <DataGrid Name="UsersGrid" Visibility="Collapsed" Grid.Row="1" Grid.Column="2" Margin="10,33,19,1" Grid.RowSpan="7" FontSize="25"
+                  AutoGenerateColumns="False"
+                  CanUserAddRows="False"
+                  CanUserDeleteRows="False"
+                  CanUserResizeRows="False"
+                  CanUserResizeColumns="False"
+                  CanUserReorderColumns="False"
+                  IsReadOnly="True"
+                  HeadersVisibility="Column"
+                  EnableRowVirtualization="False"
+                  EnableColumnVirtualization="False">
             <DataGrid.Columns>
-                <DataGridTextColumn Header="Username" Binding="{Binding User}" Width="*"/>
+                <DataGridTextColumn Header="Username" Binding="{Binding user}" Width="*"/>
             </DataGrid.Columns>
         </DataGrid>
 

@@ -52,11 +52,19 @@ namespace Client.Pages
             public uint status { get; set; }
         }
 
-        public JoinRoom(Communicator communicator)
+        public JoinRoom(Communicator communicator, int mode)
         {
             InitializeComponent();
             this.communicator = communicator;
-            DisplayRooms();
+            switch (mode)
+            {
+                case 0:
+                    DisplayRooms();
+                    break;
+                case 1:
+                    DisplayUsers();
+                    break;
+            }
         }
 
         private void BtnClickMainWindow(object sender, RoutedEventArgs e)
@@ -167,6 +175,7 @@ namespace Client.Pages
             }
             else
             {
+
                 // Getting the JSON part
                 string json = Encoding.UTF8.GetString(response, 1, response.Length - 1);
 
@@ -174,7 +183,9 @@ namespace Client.Pages
                 GetPlayersResponse playersResponse = JsonSerializer.Deserialize<GetPlayersResponse>(json);
 
                 // Filling the DataGrid
-                UsersGrid.ItemsSource = playersResponse.players;
+                UsersGrid.ItemsSource = playersResponse.players
+                    .Select(name => new { user = name })
+                    .ToList();
 
                 if (playersResponse.players.Count == 0)
                 {

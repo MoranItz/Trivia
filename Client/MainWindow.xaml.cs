@@ -78,7 +78,7 @@ namespace Client
         {
             if (communicator.GetUser() != null)
             {
-                JoinRoom room = new JoinRoom(communicator);
+                JoinRoom room = new JoinRoom(communicator, 0);
                 room.WindowStartupLocation = WindowStartupLocation.CenterScreen;
                 this.Close();
                 room.Show();
