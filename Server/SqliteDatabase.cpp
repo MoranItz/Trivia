@@ -213,7 +213,7 @@ int callbackHighScores(void* data, int argc, char** argv, char** azColName)
 		std::string val = argv[i] ? argv[i] : "";
 
 		if (col == "USER") user = val;
-		else if (col == "SCORE") score = std::stoi(val);
+		else if (col == "SCORE") score = val != "" ? std::stoi(val) : 0;
 	}
 
 	if (score != -1 && user != "")

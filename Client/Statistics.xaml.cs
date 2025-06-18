@@ -51,7 +51,7 @@ namespace Client.Pages
         {
             InitializeComponent();
 
-            StatsGrid.Visibility = Visibility.Visible;
+            StatsGrid.Visibility = Visibility.Hidden;
             HighScoresGrid.Visibility = Visibility.Hidden;
             this.communicator = communicator;
         }
@@ -69,14 +69,18 @@ namespace Client.Pages
             StatsGrid.Visibility = Visibility.Hidden;
             HighScoresGrid.Visibility = Visibility.Visible;
 
-            // HighScore doesnt need any info
-            byte[] payload = { };
+            var payloadObj = new { };
+
+            string jsonString = JsonSerializer.Serialize(payloadObj);
+
+            byte[] payload = Encoding.UTF8.GetBytes(jsonString);
 
             // Exchanging info with the server and recieving data
             byte[] response = await communicator.SendRequestAsync(HIGHSCORE_CODE, payload);
 
             // Getting the JSON part
             string json = Encoding.UTF8.GetString(response, 1, response.Length - 1);
+
 
             // Getting the highscores
             HighScoreResponse scores = JsonSerializer.Deserialize<HighScoreResponse>(json);
@@ -139,7 +143,12 @@ namespace Client.Pages
             HighScoresGrid.Visibility = Visibility.Hidden;
             StatsGrid.Visibility = Visibility.Visible;
 
-            byte[] payload = { };
+            var payloadObj = new { };
+
+            string jsonString = JsonSerializer.Serialize(payloadObj);
+
+            byte[] payload = Encoding.UTF8.GetBytes(jsonString);
+
             byte[] response = await communicator.SendRequestAsync(PERSONALSTATS_CODE, payload);
 
             string json = Encoding.UTF8.GetString(response, 1, response.Length - 1);
