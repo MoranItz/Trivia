@@ -36,7 +36,7 @@
         <TextBlock Grid.Column="1" Grid.Row="3" Text="Password"  FontSize="20" HorizontalAlignment="Left" VerticalAlignment="Center" />
         <TextBox Grid.Column="1" Grid.Row="4" Height="40" FontSize="25" HorizontalAlignment="Stretch" VerticalAlignment="Top"/>
 
-        <Button Grid.Column="1" Grid.Row="6" Width="225" Height="50">
+        <Button Grid.Column="1" Grid.Row="6" Width="225" Height="50" Click="BtnSubmitLogin">
             <TextBlock Text="Submit" FontSize="25"></TextBlock>
         </Button>
 

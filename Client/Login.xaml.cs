@@ -34,5 +34,10 @@ namespace Client
             this.Close();
             room.Show();
         }
+
+        private void BtnSubmitLogin(object sender, RoutedEventArgs e)
+        {
+
+        }
     }
 }

@@ -34,5 +34,7 @@ namespace Client
             this.Close();
             room.Show();
         }
+
+
     }
 }
