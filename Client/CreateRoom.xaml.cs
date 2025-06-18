@@ -41,20 +41,28 @@ namespace Client
         private async void BtnClickCreateRoom(object sender, RoutedEventArgs e)
         {
             // Creating an object for the json to serialize
-            var payloadObj = new { roomName = roomName.Text, maxUsers = uint.Parse(maxUsers.Text), questionCount = uint.Parse(questionCount.Text), answerTimeout = uint.Parse(answerTimeout.Text) };
-
-            // Creating the json string
-            string jsonString = JsonSerializer.Serialize(payloadObj);
-
-            // Encoding the JSON to send
-            byte[] payload = Encoding.UTF8.GetBytes(jsonString);
-
-            // Exchanging info with the server and recieving data
-            byte[] response = await communicator.SendRequestAsync(CREATE_ROOM, payload);
-
-            if ((int)response[0] == ERROR_CODE)
+            try
             {
-                MessageBox.Show("An error occured!");
+                var payloadObj = new { roomName = roomName.Text, maxUsers = uint.Parse(maxUsers.Text), questionCount = uint.Parse(questionCount.Text), answerTimeout = uint.Parse(answerTimeout.Text) };
+
+                // Creating the json string
+                string jsonString = JsonSerializer.Serialize(payloadObj);
+
+                // Encoding the JSON to send
+                byte[] payload = Encoding.UTF8.GetBytes(jsonString);
+
+                // Exchanging info with the server and recieving data
+                byte[] response = await communicator.SendRequestAsync(CREATE_ROOM, payload);
+
+                if ((int)response[0] == ERROR_CODE)
+                {
+                    MessageBox.Show("An error occured!");
+                }
+            }
+            catch
+            {
+                MessageBox.Show("Fill Up All Boxes");
+                return;
             }
         }
     }
