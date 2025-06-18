@@ -126,7 +126,7 @@ namespace Client.Pages
             }
         }
 
-        private async void DisplayUsers()
+        public async void DisplayUsers()
         {
             RoomsGrid.Visibility = Visibility.Collapsed;
             UsersGrid.Visibility = Visibility.Visible;
