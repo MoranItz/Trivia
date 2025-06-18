@@ -22,9 +22,15 @@ namespace Client
     /// </summary>
     public partial class MainWindow : Window
     {
-        const int ERROR_CODE = 69;
-        const int LOGOUT_CODE = 3;
+        public const int ERROR_CODE = 69;
+        public const int FAIL_CODE = 105;
+        public const int LOGOUT_CODE = 3;
         private Communicator communicator;
+
+        public class Status
+        {
+            public uint status { get; set; }
+        }
 
         public MainWindow()
         {
@@ -148,9 +154,16 @@ namespace Client
                 // Exchanging info with the server and recieving data
                 byte[] response = await communicator.SendRequestAsync(LOGOUT_CODE, payload);
 
-                if ((int)response[0] == ERROR_CODE)
+                // Getting the JSON part
+                string json = Encoding.UTF8.GetString(response, 1, response.Length - 1);
+
+                var s = JsonSerializer.Deserialize<Status>(json);
+
+                uint status = s.status;
+
+                if (status == ERROR_CODE || status == FAIL_CODE)
                 {
-                    string json = Encoding.UTF8.GetString(response, 1, response.Length - 1);
+                    json = Encoding.UTF8.GetString(response, 1, response.Length - 1);
 
                     JsonDocument doc = null;
 
@@ -172,9 +185,6 @@ namespace Client
                 }
                 else
                 {
-                    // Getting the JSON part
-                    string json = Encoding.UTF8.GetString(response, 1, response.Length - 1);
-
                     communicator.SetUser(null);
                     MessageBox.Show("Logged Out");
                 }

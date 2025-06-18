@@ -20,9 +20,17 @@ namespace Client
     /// </summary>
     public partial class CreateRoom : Window
     {
-        const int ERROR_CODE = 69;
-        const int CREATE_ROOM = 9;
+        private const uint ERROR_CODE = 69;
+        private const uint FAIL_CODE = 105;
+
+        private const int CREATE_ROOM = 9;
+
         private Communicator communicator;
+
+        public class Status
+        {
+            public uint status {  get; set; }
+        }
 
         public CreateRoom(Communicator communicator)
         {
@@ -54,9 +62,15 @@ namespace Client
                 // Exchanging info with the server and recieving data
                 byte[] response = await communicator.SendRequestAsync(CREATE_ROOM, payload);
 
-                if ((int)response[0] == ERROR_CODE)
+                string json = Encoding.UTF8.GetString(response, 1, response.Length - 1);
+
+                var s = JsonSerializer.Deserialize<Status>(json);
+
+                uint status = s.status;
+
+                if (status == ERROR_CODE || status == FAIL_CODE)
                 {
-                    string json = Encoding.UTF8.GetString(response, 1, response.Length - 1);
+                    json = Encoding.UTF8.GetString(response, 1, response.Length - 1);
 
                     JsonDocument doc = null;
 

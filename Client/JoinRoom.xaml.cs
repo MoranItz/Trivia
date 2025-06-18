@@ -25,6 +25,9 @@ namespace Client.Pages
         private const int PLAYERSINROOM_CODE = 5;
         private const int JOINROOM_CODE = 8;
 
+        private const uint ERROR_CODE = 69;
+        private const uint FAIL_CODE = 105;
+
         private Communicator communicator;
 
         public class Room
@@ -35,10 +38,19 @@ namespace Client.Pages
 
         public class GetRoomsResponse
         {
-            public int status { get; set; }
+            public uint status { get; set; }
             public List<Room> rooms { get; set; }
         }
 
+        public class GetPlayersResponse
+        {
+            public List<string> players { get; set; }
+        }
+
+        public class Status
+        {
+            public uint status { get; set; }
+        }
 
         public JoinRoom(Communicator communicator)
         {
@@ -65,9 +77,18 @@ namespace Client.Pages
             // Exchanging info with the server and recieving data
             byte[] response = await communicator.SendRequestAsync(GETROOMS_CODE, payload);
 
-            if ((int)response[0] == ERROR_CODE)
+
+            // Getting the JSON part
+            string json = Encoding.UTF8.GetString(response, 1, response.Length - 1);
+
+            // Getting the rooms
+            var r = JsonSerializer.Deserialize<GetRoomsResponse>(json);
+
+            uint status = r.status;
+
+            if (status == ERROR_CODE || status == FAIL_CODE)
             {
-                string json = Encoding.UTF8.GetString(response, 1, response.Length - 1);
+                json = Encoding.UTF8.GetString(response, 1, response.Length - 1);
 
                 JsonDocument doc = null;
 
@@ -89,16 +110,10 @@ namespace Client.Pages
             }
             else
             {
-                // Getting the JSON part
-                string json = Encoding.UTF8.GetString(response, 1, response.Length - 1);
-
-                // Getting the rooms
-                GetRoomsResponse roomsResponse = JsonSerializer.Deserialize<GetRoomsResponse>(json);
-
                 // Filling the DataGrid
-                RoomsGrid.ItemsSource = roomsResponse.rooms;
+                RoomsGrid.ItemsSource = r.rooms;
 
-                if (roomsResponse.rooms.Count == 0)
+                if (r.rooms.Count == 0)
                 {
                     MessageBox.Show("No valid scores received.");
                 }
@@ -147,14 +162,14 @@ namespace Client.Pages
                 string json = Encoding.UTF8.GetString(response, 1, response.Length - 1);
 
                 // Getting the highscores
-                GetRoomsResponse roomsResponse = JsonSerializer.Deserialize<GetRoomsResponse>(json);
+                GetPlayersResponse playersResponse = JsonSerializer.Deserialize<GetPlayersResponse>(json);
 
                 // Filling the DataGrid
-                RoomsGrid.ItemsSource = roomsResponse.rooms;
+                UsersGrid.ItemsSource = playersResponse.players;
 
-                if (roomsResponse.rooms.Count == 0)
+                if (playersResponse.players.Count == 0)
                 {
-                    MessageBox.Show("No valid scores received.");
+                    MessageBox.Show("No players in room.");
                 }
             }
         }
@@ -177,9 +192,16 @@ namespace Client.Pages
                 // Exchanging info with the server and recieving data
                 byte[] response = await communicator.SendRequestAsync(JOINROOM_CODE, payload);
 
-                if ((int)response[0] == ERROR_CODE)
+                // Getting the JSON part
+                string json = Encoding.UTF8.GetString(response, 1, response.Length - 1);
+
+                var s = JsonSerializer.Deserialize<Status>(json);
+
+                uint status = s.status;
+
+                if (status == ERROR_CODE || status == FAIL_CODE)
                 {
-                    string json = Encoding.UTF8.GetString(response, 1, response.Length - 1);
+                    json = Encoding.UTF8.GetString(response, 1, response.Length - 1);
 
                     JsonDocument doc = null;
 
@@ -201,14 +223,10 @@ namespace Client.Pages
                 }
                 else
                 {
-                    // Getting the JSON part
-                    string json = Encoding.UTF8.GetString(response, 1, response.Length - 1);
-
+                    RoomsGrid.Visibility = Visibility.Collapsed;
+                    UsersGrid.Visibility = Visibility.Visible;
+                    DisplayUsers();
                 }
-
-                RoomsGrid.Visibility = Visibility.Collapsed;
-                UsersGrid.Visibility = Visibility.Visible;
-                DisplayUsers();
             }
             else
             {

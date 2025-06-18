@@ -25,6 +25,11 @@ namespace Client
         private const int LOGIN_CODE = 1;
         private Communicator communicator;
 
+        public class Status
+        {
+            public uint status { get; set; }
+        }
+
         public Login(Communicator communicator)
         {
             InitializeComponent();
@@ -53,9 +58,16 @@ namespace Client
             // Exchanging info with the server and recieving data
             byte[] response = await communicator.SendRequestAsync(LOGIN_CODE, payload);
 
-            if ((int)response[0] == ERROR_CODE || (int)response[0] == FAIL_CODE)
+            // Getting the JSON part
+            string json = Encoding.UTF8.GetString(response, 1, response.Length - 1);
+
+            var s = JsonSerializer.Deserialize<Status>(json);
+
+            uint status = s.status;
+
+            if (status == ERROR_CODE || status == FAIL_CODE)
             {
-                string json = Encoding.UTF8.GetString(response, 1, response.Length - 1);
+                json = Encoding.UTF8.GetString(response, 1, response.Length - 1);
 
                 JsonDocument doc = null;
 
@@ -77,8 +89,6 @@ namespace Client
             }
             else
             {
-                // Getting the JSON part
-                string json = Encoding.UTF8.GetString(response, 1, response.Length - 1);
 
                 communicator.SetUser(username.Text);
 

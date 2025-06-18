@@ -74,11 +74,13 @@ RequestResult MenuRequestHandler::logout(RequestInfo info)
 	{
 	case Status::OK:
 		logoutResponse.status = SUCCESS_CODE;
+		std::cout << "LOGOUT SUCCESSFUL!" << std::endl;
 		result.newHandler = m_handlerFactory.createLoginRequestHandler();
 		break;
 
 	case Status::FAIL:
 		logoutResponse.status = FAIL_CODE;
+		std::cout << "LOGOUT FAILED!" << std::endl;
 		result.newHandler = this;
 		break;
 	}

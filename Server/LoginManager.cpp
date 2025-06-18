@@ -9,6 +9,7 @@ Status LoginManager::signup(const std::string& user, const std::string& pass, co
 	if (!m_database->doesUserExist(user))
 	{
 		m_database->addNewUser(user, pass, mail);
+		m_loggedUsers.push_back(LoggedUser(user));
 		return Status::OK;
 	}
 

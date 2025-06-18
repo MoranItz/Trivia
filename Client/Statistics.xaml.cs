@@ -21,9 +21,11 @@ namespace Client.Pages
     /// </summary>
     public partial class Statistics : Window
     {
-        public const int HIGHSCORE_CODE = 6;
-        public const int PERSONALSTATS_CODE = 7;
-        public const int ERROR_CODE = 69;
+        private const int HIGHSCORE_CODE = 6;
+        private const int PERSONALSTATS_CODE = 7;
+
+        private const uint ERROR_CODE = 69;
+        private const uint FAIL_CODE = 105;
 
         private Communicator communicator;
 
@@ -43,16 +45,6 @@ namespace Client.Pages
         {
             public uint status { get; set; }
             public List<string> PersonalStats { get; set; }
-        }
-
-        public class PersonalStatsItem
-        {
-            public string User { get; set; }
-            public uint Score {  get; set; }
-            public uint Games {  get; set; }
-            public float AvgTime {  get; set; }
-            public uint Correct {  get; set; }
-            public uint Total {  get; set; }
         }
 
         public Statistics(Communicator communicator)
@@ -83,9 +75,17 @@ namespace Client.Pages
             // Exchanging info with the server and recieving data
             byte[] response = await communicator.SendRequestAsync(HIGHSCORE_CODE, payload);
 
-            if ((int)response[0] == ERROR_CODE)
+            // Getting the JSON part
+            string json = Encoding.UTF8.GetString(response, 1, response.Length - 1);
+
+            // Getting the highscores
+            HighScoreResponse scores = JsonSerializer.Deserialize<HighScoreResponse>(json);
+
+            uint status = scores.status;
+
+            if (status == ERROR_CODE || status == FAIL_CODE)
             {
-                string json = Encoding.UTF8.GetString(response, 1, response.Length - 1);
+                json = Encoding.UTF8.GetString(response, 1, response.Length - 1);
 
                 JsonDocument doc = null;
 
@@ -106,14 +106,7 @@ namespace Client.Pages
                 }
             }
             else {
-
-                // Getting the JSON part
-                string json = Encoding.UTF8.GetString(response, 1, response.Length - 1);
-
-                // Getting the highscores
-                HighScoreResponse scores = JsonSerializer.Deserialize<HighScoreResponse>(json);
-
-                // Using list's select function to transform it's elements into a different one
+                // Using list's select function to transform it's elements into a different type
                 List<HighScoreItem> scoreItems = scores.HighScores
                 .Select(s =>
                 {
@@ -152,9 +145,17 @@ namespace Client.Pages
             // Exchanging info with the server and recieving data
             byte[] response = await communicator.SendRequestAsync(PERSONALSTATS_CODE, payload);
 
-            if ((int)response[0] == ERROR_CODE)
+            // Getting the JSON part
+            string json = Encoding.UTF8.GetString(response, 1, response.Length - 1);
+
+            // Getting the highscores
+            PersonalStatsResponse stats = JsonSerializer.Deserialize<PersonalStatsResponse>(json);
+
+            uint status = stats.status;
+
+            if (status == ERROR_CODE || status == FAIL_CODE)
             {
-                string json = Encoding.UTF8.GetString(response, 1, response.Length - 1);
+                json = Encoding.UTF8.GetString(response, 1, response.Length - 1);
 
                 JsonDocument doc = null;
 
@@ -176,13 +177,6 @@ namespace Client.Pages
             }
             else
             {
-
-                // Getting the JSON part
-                string json = Encoding.UTF8.GetString(response, 1, response.Length - 1);
-
-                // Getting the highscores
-                PersonalStatsResponse stats = JsonSerializer.Deserialize<PersonalStatsResponse>(json);
-
                 List<string> statList = stats.PersonalStats;
 
                 if (statList.Count == 4 &&

@@ -61,11 +61,13 @@ RequestResult LoginRequestHandler::login(RequestInfo reqInfo)
 	{
 	case Status::OK:
 		loginResponse.status = SUCCESS_CODE;
+		std::cout << "LOGIN SUCCESSFUL!" << std::endl;
 		result.newHandler = m_handlerFactory.createMenuRequestHandler(LoggedUser(login.username));
 		break;
 
 	case Status::FAIL:
 		loginResponse.status = FAIL_CODE;
+		std::cout << "LOGIN FAILED!" << std::endl;
 		result.newHandler = this;
 		break;
 	}
@@ -91,11 +93,13 @@ RequestResult LoginRequestHandler::signup(RequestInfo reqInfo)
 	{
 	case Status::OK:
 		signupResponse.status = SUCCESS_CODE;
+		std::cout << "SIGNUP SUCCESSFUL!" << std::endl;
 		result.newHandler = m_handlerFactory.createMenuRequestHandler(LoggedUser(signup.username));
 		break;
 
 	case Status::FAIL:
 		signupResponse.status = FAIL_CODE;
+		std::cout << "SIGNUP FAILED!" << std::endl;
 		result.newHandler = this;
 		break;
 	}

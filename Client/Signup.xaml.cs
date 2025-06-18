@@ -21,10 +21,15 @@ namespace Client
     /// </summary>
     public partial class Signup : Window
     {
-        private const int ERROR_CODE = 69;
-        private const int FAIL_CODE = 105;
-        private const int SIGNUP_CODE = 2;
+        private const uint ERROR_CODE = 69;
+        private const uint FAIL_CODE = 105;
+        private const uint SIGNUP_CODE = 2;
         private Communicator communicator;
+
+        public class Status
+        {
+            public uint status {  get; set; }
+        }
 
         public Signup(Communicator communicator)
         {
@@ -52,11 +57,18 @@ namespace Client
             byte[] payload = Encoding.UTF8.GetBytes(jsonString);
 
             // Exchanging info with the server and recieving data
-            byte[] response = await communicator.SendRequestAsync(SIGNUP_CODE, payload);
+            byte[] response = await communicator.SendRequestAsync((int)SIGNUP_CODE, payload);
 
-            if ((int)response[0] == ERROR_CODE || (int)response[0] == FAIL_CODE)
+            // Getting the JSON part
+            string json = Encoding.UTF8.GetString(response, 1, response.Length - 1);
+
+            var s = JsonSerializer.Deserialize<Status>(json);
+
+            uint status = s.status;
+
+            if (status == ERROR_CODE || status == FAIL_CODE)
             {
-                string json = Encoding.UTF8.GetString(response, 1, response.Length - 1);
+                json = Encoding.UTF8.GetString(response, 1, response.Length - 1);
 
                 JsonDocument doc = null;
 
@@ -78,9 +90,6 @@ namespace Client
             }
             else
             {
-                // Getting the JSON part
-                string json = Encoding.UTF8.GetString(response, 1, response.Length - 1);
-
                 communicator.SetUser(username.Text);
                 BtnClickMainWindow(sender, e);
 
