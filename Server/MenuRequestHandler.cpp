@@ -74,13 +74,11 @@ RequestResult MenuRequestHandler::logout(RequestInfo info)
 	{
 	case Status::OK:
 		logoutResponse.status = SUCCESS_CODE;
-		std::cout << "LOGOUT SUCCESSFUL!" << std::endl;
 		result.newHandler = m_handlerFactory.createLoginRequestHandler();
 		break;
 
 	case Status::FAIL:
 		logoutResponse.status = FAIL_CODE;
-		std::cout << "LOGOUT FAILED!" << std::endl;
 		result.newHandler = this;
 		break;
 	}
@@ -99,6 +97,8 @@ RequestResult MenuRequestHandler::getRooms(RequestInfo info)
 
 	getRoomsResponse.rooms = m_handlerFactory.getRoomManager().getRooms();
 	getRoomsResponse.status = (unsigned int)Status::OK;
+
+	result.newHandler = this;
 
 	result.response = JsonResponsePacketSerializer::serializeGetRoomsResponse(getRoomsResponse);
 
@@ -120,6 +120,8 @@ RequestResult MenuRequestHandler::getPlayersInRoom(RequestInfo info)
 
 	getPlayersResponse.players = users;
 
+	result.newHandler = this;
+
 	result.response = JsonResponsePacketSerializer::serializeGetPlayersInRoomResponse(getPlayersResponse);
 
 	return result;
@@ -136,6 +138,8 @@ RequestResult MenuRequestHandler::getHighScores(RequestInfo info)
 	highScoreResponse.statistics = scores;
 	highScoreResponse.status = (unsigned int)Status::OK;
 
+	result.newHandler = this;
+
 	result.response = JsonResponsePacketSerializer::serializegetHighScoreResponse(highScoreResponse);
 
 	return result;
@@ -151,6 +155,8 @@ RequestResult MenuRequestHandler::getPersonalStats(RequestInfo info)
 	auto stats = m_handlerFactory.getStatisticsManager().getUserStatistics(m_user.getUsername());
 	personalStatsResponse.statistics = stats;
 	personalStatsResponse.status = (unsigned int)Status::OK;
+
+	result.newHandler = this;
 
 	result.response = JsonResponsePacketSerializer::serializegetPersonalStatsResponse(personalStatsResponse);
 
