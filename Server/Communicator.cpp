@@ -49,6 +49,7 @@ void Communicator::startHandleRequests()
 		}
 		IRequestHandler* requestHandler = new LoginRequestHandler(m_handlerFactory, m_handlerFactory.getLoginManager());
 		m_clients[clientSocket] = requestHandler;
+		std::cout << "--- SERVER LOGS ---" << std::endl;
 		std::thread t_clientHandler(&Communicator::handleNewClient, this, clientSocket);
 		t_clientHandler.detach();
 	}

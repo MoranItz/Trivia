@@ -74,11 +74,13 @@ RequestResult MenuRequestHandler::logout(RequestInfo info)
 	{
 	case Status::OK:
 		logoutResponse.status = SUCCESS_CODE;
+		std::cout << "User " << m_user.getUsername() << " logged out successfully." << std::endl;
 		result.newHandler = m_handlerFactory.createLoginRequestHandler();
 		break;
 
 	case Status::FAIL:
 		logoutResponse.status = FAIL_CODE;
+		std::cout << "User " << m_user.getUsername() << " failed to log out." << std::endl;
 		result.newHandler = this;
 		break;
 	}
@@ -177,11 +179,13 @@ RequestResult MenuRequestHandler::joinRoom(RequestInfo info)
 	{
 	case Status::OK:
 		joinRoomResponse.status = SUCCESS_CODE;
+		std::cout << "User " << m_user.getUsername() << " joined room " << joinRoom.roomId << " successfully." << std::endl;
 		result.newHandler = this;
 		break;
 
 	case Status::FAIL:
 		joinRoomResponse.status = FAIL_CODE;
+		std::cout << "User " << m_user.getUsername() << " failed to join room " << joinRoom.roomId << "." << std::endl;
 		result.newHandler = this;
 		break;
 	}
@@ -218,11 +222,13 @@ RequestResult MenuRequestHandler::createRoom(RequestInfo info)
 	{
 	case Status::OK:
 		createRoomResponse.status = SUCCESS_CODE;
+		std::cout << "User " << m_user.getUsername() << " created room " << roomData.id << " successfully." << std::endl;
 		result.newHandler = this;
 		break;
 
 	case Status::FAIL:
 		createRoomResponse.status = FAIL_CODE;
+		std::cout << "User " << m_user.getUsername() << " failed to create a room." << std::endl;
 		result.newHandler = this;
 		break;
 	}
