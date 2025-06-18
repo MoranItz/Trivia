@@ -49,9 +49,10 @@ namespace Client
 
         private async void BtnClickCreateRoom(object sender, RoutedEventArgs e)
         {
-            // Creating an object for the json to serialize
+            // Validating input fields
             try
             {
+                // Creating an object for the json to serialize
                 var payloadObj = new { roomName = roomName.Text, maxUsers = uint.Parse(maxUsers.Text), questionCount = uint.Parse(questionCount.Text), answerTimeout = uint.Parse(answerTimeout.Text) };
 
                 // Creating the json string
@@ -69,7 +70,7 @@ namespace Client
 
                 uint status = s.status;
 
-                if (status == ERROR_CODE || status == FAIL_CODE)
+                if (status == ERROR_CODE)
                 {
                     json = Encoding.UTF8.GetString(response, 1, response.Length - 1);
 
@@ -91,9 +92,12 @@ namespace Client
                         doc?.Dispose();
                     }
                 }
+                else if (status == FAIL_CODE)
+                {
+                    MessageBox.Show("A Room With The Same ID Already Exists! Please Try Again.");
+                }
                 else
                 {
-                    MessageBox.Show("Room created successfully!");
                     JoinRoom joinRoom = new JoinRoom(communicator);
                     joinRoom.WindowStartupLocation = WindowStartupLocation.CenterScreen;
                     this.Close();

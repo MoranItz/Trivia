@@ -100,7 +100,7 @@ namespace Client
             }
             else
             {
-                MessageBox.Show("User Not Connected");
+                MessageBox.Show("User Is Not Connected!");
             }
         }
 
@@ -115,7 +115,7 @@ namespace Client
             }
             else
             {
-                MessageBox.Show("User Is Already Connected");
+                MessageBox.Show("User Is Already Connected!");
             }
         }
 
@@ -130,7 +130,7 @@ namespace Client
             }
             else
             {
-                MessageBox.Show("User Is Already Connected");
+                MessageBox.Show("User Is Already Connected!");
             }
         }
 
@@ -141,58 +141,54 @@ namespace Client
 
         private async void BtnClickLogout(object sender, RoutedEventArgs e)
         {
-            if (communicator.GetUser() != null)
+            // Creating an object for the json to serialize
+            var payloadObj = new { username = communicator.GetUser() };
+
+            // Creating the json string
+            string jsonString = JsonSerializer.Serialize(payloadObj);
+
+            // Encoding the JSON to send
+            byte[] payload = Encoding.UTF8.GetBytes(jsonString);
+
+            // Exchanging info with the server and recieving data
+            byte[] response = await communicator.SendRequestAsync(LOGOUT_CODE, payload);
+
+            // Getting the JSON part
+            string json = Encoding.UTF8.GetString(response, 1, response.Length - 1);
+
+            var s = JsonSerializer.Deserialize<Status>(json);
+
+            uint status = s.status;
+
+            if (status == ERROR_CODE)
             {
-                // Creating an object for the json to serialize
-                var payloadObj = new { username = communicator.GetUser() };
+                json = Encoding.UTF8.GetString(response, 1, response.Length - 1);
 
-                // Creating the json string
-                string jsonString = JsonSerializer.Serialize(payloadObj);
+                JsonDocument doc = null;
 
-                // Encoding the JSON to send
-                byte[] payload = Encoding.UTF8.GetBytes(jsonString);
-
-                // Exchanging info with the server and recieving data
-                byte[] response = await communicator.SendRequestAsync(LOGOUT_CODE, payload);
-
-                // Getting the JSON part
-                string json = Encoding.UTF8.GetString(response, 1, response.Length - 1);
-
-                var s = JsonSerializer.Deserialize<Status>(json);
-
-                uint status = s.status;
-
-                if (status == ERROR_CODE || status == FAIL_CODE)
+                try
                 {
-                    json = Encoding.UTF8.GetString(response, 1, response.Length - 1);
+                    doc = JsonDocument.Parse(json);
+                    string errorMsg = doc.RootElement.GetProperty("status").GetString();
 
-                    JsonDocument doc = null;
-
-                    try
-                    {
-                        doc = JsonDocument.Parse(json);
-                        string errorMsg = doc.RootElement.GetProperty("status").GetString();
-
-                        MessageBox.Show("Error: " + errorMsg);
-                    }
-                    catch
-                    {
-                        MessageBox.Show("An unknown error occurred.");
-                    }
-                    finally
-                    {
-                        doc?.Dispose();
-                    }
+                    MessageBox.Show("Error: " + errorMsg);
                 }
-                else
+                catch
                 {
-                    communicator.SetUser(null);
-                    MessageBox.Show("Logged Out");
+                    MessageBox.Show("An unknown error occurred.");
                 }
+                finally
+                {
+                    doc?.Dispose();
+                }
+            }
+            else if (status == FAIL_CODE)
+            {
+                MessageBox.Show("User Is Not Connected!");
             }
             else
             {
-                MessageBox.Show("User Not Connected");
+                communicator.SetUser(null);
             }
         }
     }

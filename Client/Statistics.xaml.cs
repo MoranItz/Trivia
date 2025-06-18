@@ -83,7 +83,7 @@ namespace Client.Pages
 
             uint status = scores.status;
 
-            if (status == ERROR_CODE || status == FAIL_CODE)
+            if (status == ERROR_CODE)
             {
                 json = Encoding.UTF8.GetString(response, 1, response.Length - 1);
 
@@ -153,7 +153,7 @@ namespace Client.Pages
 
             uint status = stats.status;
 
-            if (status == ERROR_CODE || status == FAIL_CODE)
+            if (status == ERROR_CODE)
             {
                 json = Encoding.UTF8.GetString(response, 1, response.Length - 1);
 

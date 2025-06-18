@@ -66,7 +66,7 @@ namespace Client
 
             uint status = s.status;
 
-            if (status == ERROR_CODE || status == FAIL_CODE)
+            if (status == ERROR_CODE)
             {
                 json = Encoding.UTF8.GetString(response, 1, response.Length - 1);
 
@@ -87,6 +87,10 @@ namespace Client
                 {
                     doc?.Dispose();
                 }
+            }
+            else if(status == FAIL_CODE)
+            {
+                MessageBox.Show("User Is Already Connected!");
             }
             else
             {
