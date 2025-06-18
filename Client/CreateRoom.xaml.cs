@@ -94,7 +94,7 @@ namespace Client
                 }
                 else if (status == FAIL_CODE)
                 {
-                    MessageBox.Show("A Room With The Same ID Already Exists! Please Try Again.");
+                    MessageBox.Show("You Are Already In A Room Or A Room With The Same ID Exists!");
                 }
                 else
                 {

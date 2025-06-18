@@ -31,5 +31,9 @@ public:
 	Status removeUser(LoggedUser user);
 	std::vector<std::string> getAllUsers() const;
 
+	// Helper Method
+	bool isUserInRoom(const std::string& username) const;
+
+
 };
 

@@ -139,40 +139,27 @@ namespace Client.Pages
             HighScoresGrid.Visibility = Visibility.Hidden;
             StatsGrid.Visibility = Visibility.Visible;
 
-            // HighScore doesnt need any info
             byte[] payload = { };
-
-            // Exchanging info with the server and recieving data
             byte[] response = await communicator.SendRequestAsync(PERSONALSTATS_CODE, payload);
 
-            // Getting the JSON part
             string json = Encoding.UTF8.GetString(response, 1, response.Length - 1);
 
-            // Getting the highscores
             PersonalStatsResponse stats = JsonSerializer.Deserialize<PersonalStatsResponse>(json);
-
             uint status = stats.status;
 
             if (status == ERROR_CODE)
             {
-                json = Encoding.UTF8.GetString(response, 1, response.Length - 1);
-
-                JsonDocument doc = null;
-
                 try
                 {
-                    doc = JsonDocument.Parse(json);
-                    string errorMsg = doc.RootElement.GetProperty("status").GetString();
-
-                    MessageBox.Show("Error: " + errorMsg);
+                    using (JsonDocument doc = JsonDocument.Parse(json))
+                    {
+                        string errorMsg = doc.RootElement.GetProperty("status").GetString();
+                        MessageBox.Show("Error: " + errorMsg);
+                    }
                 }
                 catch
                 {
                     MessageBox.Show("An unknown error occurred.");
-                }
-                finally
-                {
-                    doc?.Dispose();
                 }
             }
             else
@@ -186,21 +173,17 @@ namespace Client.Pages
                     uint.TryParse(statList[3], out uint score))
                 {
                     UserText.Text = communicator.GetUser();
+                    AvgTimeText.Text = avgTime.ToString("0.00");
+                    CorrectText.Text = correct.ToString();
+                    TotalText.Text = total.ToString();
                     ScoreText.Text = score.ToString();
-                    AvgTimeText.Text = score.ToString();
-                    CorrectText.Text = score.ToString();
-                    TotalText.Text = score.ToString();
                 }
                 else
                 {
                     MessageBox.Show("Invalid data received from server.");
                 }
-
-                if (statList.Count == 0)
-                {
-                    MessageBox.Show("No valid personal stats received.");
-                }
             }
         }
+
     }
 }

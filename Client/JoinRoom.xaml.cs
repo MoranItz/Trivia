@@ -56,8 +56,6 @@ namespace Client.Pages
         {
             InitializeComponent();
             this.communicator = communicator;
-            UsersGrid.Visibility = Visibility.Collapsed;
-            RoomsGrid.Visibility = Visibility.Visible;
             DisplayRooms();
         }
 
@@ -71,6 +69,9 @@ namespace Client.Pages
 
         private async void DisplayRooms()
         {
+            UsersGrid.Visibility = Visibility.Collapsed;
+            RoomsGrid.Visibility = Visibility.Visible;
+
             // Creating an object for the json to serialize
             var payloadObj = new { };
 
@@ -127,6 +128,9 @@ namespace Client.Pages
 
         private async void DisplayUsers()
         {
+            RoomsGrid.Visibility = Visibility.Collapsed;
+            UsersGrid.Visibility = Visibility.Visible;
+
             // Creating an object for the json to serialize
             var payloadObj = new { roomId = communicator.GetRoom() };
 
@@ -232,8 +236,6 @@ namespace Client.Pages
                 }
                 else
                 {
-                    RoomsGrid.Visibility = Visibility.Collapsed;
-                    UsersGrid.Visibility = Visibility.Visible;
                     DisplayUsers();
                 }
             }

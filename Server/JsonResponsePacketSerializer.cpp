@@ -89,7 +89,6 @@ std::vector<unsigned char> JsonResponsePacketSerializer::serializeLogoutResponse
 std::vector<unsigned char> JsonResponsePacketSerializer::serializeGetRoomsResponse(GetRoomsResponse getRoomsResponse)
 {
     std::vector<unsigned char> vector;
-    std::string rooms = "";
 
     json messageJson = {
     {"status", getRoomsResponse.status},
@@ -123,16 +122,8 @@ std::vector<unsigned char> JsonResponsePacketSerializer::serializeGetRoomsRespon
 std::vector<unsigned char> JsonResponsePacketSerializer::serializeGetPlayersInRoomResponse(GetPlayersInRoomResponse getPlayersInRoomResponse)
 {
     std::vector<unsigned char> vector;
-    std::string players = "";
 
-    for (auto& player : getPlayersInRoomResponse.players)
-    {
-        players += player + ", ";
-    }
-
-    players.erase(players.end() - 2); // Removing last ", "
-
-    json messageJson = json{ {"status", players} };
+    json messageJson = json{ {"players", getPlayersInRoomResponse.players} };
     std::string message = messageJson.dump();
     unsigned long messageLen = message.length();
 
@@ -194,16 +185,8 @@ std::vector<unsigned char> JsonResponsePacketSerializer::serializeCreateRoomResp
 std::vector<unsigned char> JsonResponsePacketSerializer::serializegetHighScoreResponse(getHighScoreResponse getHighScoreResponse)
 {
     std::vector<unsigned char> vector;
-    std::string statistics = "";
 
-    for (auto& stat : getHighScoreResponse.statistics)
-    {
-        statistics += stat + ", ";
-    }
-
-    statistics.erase(statistics.end() - 2); // Removing last ", "
-
-    json messageJson = json{ {"status", getHighScoreResponse.status}, {"highScore", statistics} };
+    json messageJson = json{ {"status", getHighScoreResponse.status}, {"highScore", getHighScoreResponse.statistics} };
     std::string message = messageJson.dump();
     unsigned long messageLen = message.length();
 

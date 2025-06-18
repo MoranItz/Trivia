@@ -47,3 +47,15 @@ std::vector<std::string> Room::getAllUsers() const
 
 	return users;
 }
+
+bool Room::isUserInRoom(const std::string& username) const
+{
+	for (const auto& user : m_users)
+	{
+		if (user.getUsername() == username)
+		{
+			return true;
+		}
+	}
+	return false;
+}

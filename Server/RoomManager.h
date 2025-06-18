@@ -17,5 +17,9 @@ public:
 	unsigned int getRoomState(unsigned int ID) const;
 	std::vector<RoomData> getRooms() const;
 	Room& getRoom(unsigned int ID);
+
+	// Helper Method
+	bool isUserInAnyRoom(const LoggedUser& user) const;
+
 };
 

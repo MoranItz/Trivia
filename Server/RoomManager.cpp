@@ -4,7 +4,7 @@ Status RoomManager::createRoom(LoggedUser user, RoomData room)
 {
 	auto it = m_rooms.find(room.id);
 
-	if (it == m_rooms.end())
+	if (it == m_rooms.end() && !isUserInAnyRoom(user))
 	{
 		Room newRoom = Room(room);
 		newRoom.addUser(user);
@@ -64,4 +64,16 @@ Room& RoomManager::getRoom(unsigned int ID)
 	{
 		throw std::exception("Room not found!");
 	}
+}
+
+bool RoomManager::isUserInAnyRoom(const LoggedUser& user) const
+{
+	for (const auto& roomPair : m_rooms)
+	{
+		if (roomPair.second.isUserInRoom(user.getUsername()))
+		{
+			return true;
+		}
+	}
+	return false;
 }

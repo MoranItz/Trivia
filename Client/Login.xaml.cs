@@ -90,6 +90,10 @@ namespace Client
                         doc?.Dispose();
                     }
                 }
+                else if (status == FAIL_CODE)
+                {
+                    MessageBox.Show("User Doesn't Exist!");
+                }
                 else
                 {
 
