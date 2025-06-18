@@ -41,38 +41,46 @@ namespace Client
         private async void BtnClickCreateRoom(object sender, RoutedEventArgs e)
         {
             // Creating an object for the json to serialize
-            var payloadObj = new { roomName = roomName.Text, maxUsers = uint.Parse(maxUsers.Text), questionCount = uint.Parse(questionCount.Text), answerTimeout = uint.Parse(answerTimeout.Text) };
-
-            // Creating the json string
-            string jsonString = JsonSerializer.Serialize(payloadObj);
-
-            // Encoding the JSON to send
-            byte[] payload = Encoding.UTF8.GetBytes(jsonString);
-
-            // Exchanging info with the server and recieving data
-            byte[] response = await communicator.SendRequestAsync(CREATE_ROOM, payload);
-
-            if ((int)response[0] == ERROR_CODE)
+            try
             {
-                string json = Encoding.UTF8.GetString(response, 1, response.Length - 1);
+                var payloadObj = new { roomName = roomName.Text, maxUsers = uint.Parse(maxUsers.Text), questionCount = uint.Parse(questionCount.Text), answerTimeout = uint.Parse(answerTimeout.Text) };
 
-                JsonDocument doc = null;
+                // Creating the json string
+                string jsonString = JsonSerializer.Serialize(payloadObj);
 
-                try
-                {
-                    doc = JsonDocument.Parse(json);
-                    string errorMsg = doc.RootElement.GetProperty("status").GetString();
+                // Encoding the JSON to send
+                byte[] payload = Encoding.UTF8.GetBytes(jsonString);
 
-                    MessageBox.Show("Error: " + errorMsg);
-                }
-                catch
+                // Exchanging info with the server and recieving data
+                byte[] response = await communicator.SendRequestAsync(CREATE_ROOM, payload);
+
+                if ((int)response[0] == ERROR_CODE)
                 {
-                    MessageBox.Show("An unknown error occurred.");
+                    string json = Encoding.UTF8.GetString(response, 1, response.Length - 1);
+
+                    JsonDocument doc = null;
+
+                    try
+                    {
+                        doc = JsonDocument.Parse(json);
+                        string errorMsg = doc.RootElement.GetProperty("status").GetString();
+
+                        MessageBox.Show("Error: " + errorMsg);
+                    }
+                    catch
+                    {
+                        MessageBox.Show("An unknown error occurred.");
+                    }
+                    finally
+                    {
+                        doc?.Dispose();
+                    }
                 }
-                finally
-                {
-                    doc?.Dispose();
-                }
+            }
+            catch
+            {
+                MessageBox.Show("Fill All Boxes!");
+                return;
             }
 
         }

@@ -82,6 +82,7 @@ namespace Client
                 string json = Encoding.UTF8.GetString(response, 1, response.Length - 1);
 
                 communicator.SetUser(username.Text);
+                BtnClickMainWindow(sender, e);
 
             }
         }
