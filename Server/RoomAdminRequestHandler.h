@@ -9,7 +9,7 @@ class RequestHandlerFactory;
 
 class RoomAdminRequestHandler : public IRequestHandler {
 private:
-	
+
 	Room m_room;
 	LoggedUser m_user;
 	RoomManager& m_roomManager;
@@ -20,6 +20,7 @@ private:
 	RequestResult getRoomState(RequestInfo info);
 
 public:
+	RoomAdminRequestHandler(Room room, LoggedUser user, RequestHandlerFactory& factory);
 
 	bool isRequestRelevant(RequestInfo info);
 	RequestResult handleRequest(RequestInfo info);

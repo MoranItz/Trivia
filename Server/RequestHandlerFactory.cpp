@@ -1,6 +1,8 @@
 #include "RequestHandlerFactory.h"
 #include "LoginRequestHandler.h"
 #include "MenuRequestHandler.h"
+#include "RoomMemberRequestHandler.h"
+#include "RoomAdminRequestHandler.h"
 
 RequestHandlerFactory::RequestHandlerFactory(IDataBase* m_db) : m_loginManager(m_db), m_database(m_db), m_statisticsManager(m_db) { }
 
@@ -29,4 +31,16 @@ StatisticsManager& RequestHandlerFactory::getStatisticsManager()
 RoomManager& RequestHandlerFactory::getRoomManager()
 {
 	return m_roomManager;
+}
+
+RoomMemberRequestHandler* RequestHandlerFactory::createRoomMemberRequestHandler(Room room, LoggedUser user)
+{
+	RoomMemberRequestHandler* RoomMemberReqHandler = new RoomMemberRequestHandler(room, user, *this);
+	return RoomMemberReqHandler;
+}
+
+RoomAdminRequestHandler* RequestHandlerFactory::createRoomAdminRequestHandler(Room room, LoggedUser user)
+{
+	RoomAdminRequestHandler* RoomAdminReqHandler = new RoomAdminRequestHandler(room, user, *this);
+	return RoomAdminReqHandler;
 }

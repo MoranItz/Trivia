@@ -3,6 +3,9 @@
 #include "MenuRequestHandler.h"
 
 
+RoomMemberRequestHandler::RoomMemberRequestHandler(Room room, LoggedUser user, RequestHandlerFactory& factory)
+	: m_room(room), m_user(user), m_roomManager(factory.getRoomManager()), m_handlerFactory(factory) { }
+
 bool RoomMemberRequestHandler::isRequestRelevant(RequestInfo info)
 {
 	if (info.id == LEAVE_ROOM || info.id == GET_ROOMSTATE)
@@ -12,7 +15,7 @@ bool RoomMemberRequestHandler::isRequestRelevant(RequestInfo info)
 	return false;
 }
 
-RequestResult RoomMemberRequestHandler::handleRequest(RequestInfo info) 
+RequestResult RoomMemberRequestHandler::handleRequest(RequestInfo info)
 {
 	RequestResult result;
 
@@ -55,13 +58,13 @@ RequestResult RoomMemberRequestHandler::leaveRoom(RequestInfo info)
 	{
 		case Status::OK:
 			leaveRoomResponse.status = SUCCESS_CODE;
-			std::cout << "User " << m_user.getUsername() << " Closed room successfully." << std::endl;
+			std::cout << "User " << m_user.getUsername() << " left room successfully." << std::endl;
 			result.newHandler = m_handlerFactory.createMenuRequestHandler(m_user);
 			break;
 
 			case Status::FAIL:
 				leaveRoomResponse.status = FAIL_CODE;
-				std::cout << "User " << m_user.getUsername() << " failed to close the room." << std::endl;
+				std::cout << "User " << m_user.getUsername() << " failed to leave the room." << std::endl;
 				result.newHandler = this;
 				break;
 	}
@@ -78,20 +81,22 @@ RequestResult RoomMemberRequestHandler::getRoomState(RequestInfo info)
 
 	GetRoomStateResponse getRoomStateResponse = GetRoomStateResponse();
 
-	switch (m_roomManager.getRoomState(m_room.getData().RoomStatus))
+	switch (m_roomManager.getRoomState(m_room.getData().id))
 	{
-		case unsigned int(Status::OK) :
-			getRoomStateResponse.status = SUCCESS_CODE;
-			std::cout << "User " << m_user.getUsername() << " Closed room successfully." << std::endl;
-			result.newHandler = m_handlerFactory.createMenuRequestHandler(m_user);
+		case RoomStatus::OPEN:
+			getRoomStateResponse.status = (unsigned int)m_roomManager.getRoomState(m_room.getData().id);
+			getRoomStateResponse.hasGameBegan = m_room.getData().RoomStatus == RoomStatus::IN_PROGRESS;
+			getRoomStateResponse.players = m_room.getAllUsers();
+			getRoomStateResponse.questionCount = m_room.getData().numOfQuestionsInGame;
+			getRoomStateResponse.answerTimeout = m_room.getData().timePerQuestion;
 			break;
 
-			case unsigned int(Status::FAIL) :
-				getRoomStateResponse.status = FAIL_CODE;
-				std::cout << "User " << m_user.getUsername() << " failed to close the room." << std::endl;
-				result.newHandler = this;
-				break;
+		case (RoomStatus)Status::FAIL:
+			getRoomStateResponse.status = FAIL_CODE;
+			break;
 	}
+
+	result.newHandler = this;
 
 	result.response = JsonResponsePacketSerializer::serializeGetRoomStateResponse(getRoomStateResponse);
 

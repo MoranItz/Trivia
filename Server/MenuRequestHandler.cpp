@@ -1,7 +1,8 @@
 #include "MenuRequestHandler.h"
 #include "LoginRequestHandler.h"
 #include "RequestHandlerFactory.h"
-#include <random>
+#include "RoomAdminRequestHandler.h"
+#include "RoomMemberRequestHandler.h"
 
 MenuRequestHandler::MenuRequestHandler(RequestHandlerFactory& factory, LoggedUser user) : m_handlerFactory(factory), m_user(user) {}
 
@@ -175,17 +176,25 @@ RequestResult MenuRequestHandler::joinRoom(RequestInfo info)
 
 	JoinRoomResponse joinRoomResponse = JoinRoomResponse();
 
-	switch (m_handlerFactory.getRoomManager().getRoom(joinRoom.roomId).addUser(m_user))
+	switch (m_handlerFactory.getRoomManager().getRoom(joinRoom.roomId).getData().RoomStatus)
 	{
-	case Status::OK:
+	case RoomStatus::OPEN:
+
 		joinRoomResponse.status = SUCCESS_CODE;
-		std::cout << "User " << m_user.getUsername() << " joined room " << joinRoom.roomId << " successfully." << std::endl;
+		m_handlerFactory.getRoomManager().getRoom(joinRoom.roomId).addUser(m_user);
+		std::cout << "User " << m_user.getUsername() << " joined room " << joinRoom.roomId << std::endl;
+		result.newHandler = m_handlerFactory.createRoomMemberRequestHandler(m_handlerFactory.getRoomManager().getRoom(joinRoom.roomId), m_user);
+		break;
+
+	case RoomStatus::CLOSED:
+		joinRoomResponse.status = (unsigned int)RoomStatus::CLOSED;
+		std::cout << "User " << m_user.getUsername() << " failed to join room " << joinRoom.roomId << std::endl;
 		result.newHandler = this;
 		break;
 
-	case Status::FAIL:
-		joinRoomResponse.status = FAIL_CODE;
-		std::cout << "User " << m_user.getUsername() << " failed to join room " << joinRoom.roomId << "." << std::endl;
+	case RoomStatus::IN_PROGRESS:
+		joinRoomResponse.status = (unsigned int)RoomStatus::IN_PROGRESS;
+		std::cout << "User " << m_user.getUsername() << " failed to join room " << joinRoom.roomId << std::endl;
 		result.newHandler = this;
 		break;
 	}
@@ -210,6 +219,7 @@ RequestResult MenuRequestHandler::createRoom(RequestInfo info)
 	roomData.maxPlayers = createRoom.maxUsers;
 	roomData.numOfQuestionsInGame = createRoom.questionCount;
 	roomData.timePerQuestion = createRoom.answerTimeout;
+	roomData.RoomStatus = RoomStatus::OPEN;
 	roomData.id = createRoom.roomId;
 
 	switch (m_handlerFactory.getRoomManager().createRoom(m_user, roomData))
@@ -217,7 +227,7 @@ RequestResult MenuRequestHandler::createRoom(RequestInfo info)
 	case Status::OK:
 		createRoomResponse.status = SUCCESS_CODE;
 		std::cout << "User " << m_user.getUsername() << " created room " << roomData.id << " successfully." << std::endl;
-		result.newHandler = this;
+		result.newHandler = m_handlerFactory.createRoomAdminRequestHandler(Room(m_handlerFactory.getRoomManager().getRoom(roomData.id)), m_user);
 		break;
 
 	case Status::FAIL:

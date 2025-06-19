@@ -5,6 +5,13 @@
 #include "LoggedUser.h"
 #include "JsonResponsePacketSerializer.h"
 
+enum class RoomStatus
+{
+	OPEN = 5,
+	CLOSED = 6,
+	IN_PROGRESS = 7
+};
+
 struct RoomData
 {
 	unsigned int id;
@@ -12,7 +19,7 @@ struct RoomData
 	unsigned int maxPlayers;
 	unsigned int numOfQuestionsInGame;
 	unsigned int timePerQuestion;
-	unsigned int RoomStatus;
+	RoomStatus RoomStatus;
 };
 
 class Room
@@ -26,6 +33,8 @@ public:
 	Room(RoomData data);
 
 	RoomData getData() const;
+
+	RoomData& getDataRef();
 
 	Status addUser(LoggedUser user);
 	Status removeUser(LoggedUser user);

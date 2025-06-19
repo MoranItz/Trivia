@@ -10,6 +10,11 @@ RoomData Room::getData() const
 	return m_metaData;
 }
 
+RoomData& Room::getDataRef()
+{
+	return m_metaData;
+}
+
 Status Room::addUser(LoggedUser user)
 {
 	auto it = std::find(m_users.begin(), m_users.end(), user);
