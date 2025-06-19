@@ -1,13 +1,25 @@
 #pragma once
 
 #include "IRequestHandler.h"
+#include "RequestHandlerFactory.h"
 #include "JsonResponsePacketSerializer.h"
 #include "JsonRequestPacketDeserializer.h"
+#include "RoomManager.h"
 
 class RoomMemberRequestHandler : public IRequestHandler {
 private:
 
+	Room m_room;
+	LoggedUser m_user;
+	RoomManager& m_roomManager;
+	RequestHandlerFactory m_handlerFactory;
+
+	RequestResult leaveRoom(RequestInfo info);
+	RequestResult getRoomState(RequestInfo info);
+
 public:
+
 	bool isRequestRelevant(RequestInfo info);
-	RequestResult handleRequest(RequestInfo info) = 0;
+	RequestResult handleRequest(RequestInfo info);
+
 };
