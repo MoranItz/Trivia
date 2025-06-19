@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Text.Json;
+using System.Threading;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
@@ -21,6 +22,9 @@ namespace Client.Pages
     /// </summary>
     public partial class JoinRoom : Window
     {
+
+        Thread refresh;
+
         private const int GETROOMS_CODE = 4;
         private const int PLAYERSINROOM_CODE = 5;
         private const int JOINROOM_CODE = 8;
@@ -52,23 +56,29 @@ namespace Client.Pages
             public uint status { get; set; }
         }
 
-        public JoinRoom(Communicator communicator, int mode)
+        public JoinRoom(Communicator communicator)
         {
             InitializeComponent();
             this.communicator = communicator;
-            switch (mode)
+            DisplayRooms();
+            refresh = new Thread(new ThreadStart(update));
+            refresh.Start();
+        }
+
+        public void update()
+        {
+            while (true)
             {
-                case 0:
+                Application.Current.Dispatcher.Invoke(() => {
                     DisplayRooms();
-                    break;
-                case 1:
-                    DisplayUsers();
-                    break;
+                });
+                Thread.Sleep(10000);
             }
         }
 
         private void BtnClickMainWindow(object sender, RoutedEventArgs e)
         {
+            refresh.Abort();
             MainWindow room = new MainWindow(communicator);
             room.WindowStartupLocation = WindowStartupLocation.CenterScreen;
             this.Close();
@@ -77,7 +87,6 @@ namespace Client.Pages
 
         private async void DisplayRooms()
         {
-            UsersGrid.Visibility = Visibility.Collapsed;
             RoomsGrid.Visibility = Visibility.Visible;
 
             // Creating an object for the json to serialize
@@ -134,69 +143,9 @@ namespace Client.Pages
             }
         }
 
-        public async void DisplayUsers()
-        {
-            RoomsGrid.Visibility = Visibility.Collapsed;
-            UsersGrid.Visibility = Visibility.Visible;
-
-            // Creating an object for the json to serialize
-            var payloadObj = new { roomId = communicator.GetRoom() };
-
-            // Creating the json string
-            string jsonString = JsonSerializer.Serialize(payloadObj);
-
-            // Encoding the JSON to send
-            byte[] payload = Encoding.UTF8.GetBytes(jsonString);
-
-            // Exchanging info with the server and recieving data
-            byte[] response = await communicator.SendRequestAsync(PLAYERSINROOM_CODE, payload);
-
-            if ((int)response[0] == ERROR_CODE)
-            {
-                string json = Encoding.UTF8.GetString(response, 1, response.Length - 1);
-
-                JsonDocument doc = null;
-
-                try
-                {
-                    doc = JsonDocument.Parse(json);
-                    string errorMsg = doc.RootElement.GetProperty("status").GetString();
-
-                    MessageBox.Show("Error: " + errorMsg);
-                }
-                catch
-                {
-                    MessageBox.Show("An unknown error occurred.");
-                }
-                finally
-                {
-                    doc?.Dispose();
-                }
-            }
-            else
-            {
-
-                // Getting the JSON part
-                string json = Encoding.UTF8.GetString(response, 1, response.Length - 1);
-
-                // Getting the highscores
-                GetPlayersResponse playersResponse = JsonSerializer.Deserialize<GetPlayersResponse>(json);
-
-                // Filling the DataGrid
-                UsersGrid.ItemsSource = playersResponse.players
-                    .Select(name => new { user = name })
-                    .ToList();
-
-                if (playersResponse.players.Count == 0)
-                {
-                    MessageBox.Show("No players in room.");
-                }
-            }
-        }
-
         private async void BtnJoinRoom(object sender, RoutedEventArgs e)
         {
-            if (uint.TryParse(RoomId.Text, out uint result))
+            if (int.TryParse(RoomId.Text, out int result))
             {
                 communicator.SetRoom(result);
 
@@ -247,7 +196,10 @@ namespace Client.Pages
                 }
                 else
                 {
-                    DisplayUsers();
+                    WaitingRoom room = new WaitingRoom(communicator);
+                    room.WindowStartupLocation = WindowStartupLocation.CenterScreen;
+                    this.Close();
+                    room.Show();
                 }
             }
             else

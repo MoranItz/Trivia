@@ -1,0 +1,60 @@
+﻿<Window x:Class="Client.WaitingRoom"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Client"
+        mc:Ignorable="d"
+        WindowStartupLocation="CenterScreen"
+        Title="WaitingRoom" Height="600" Width="900">
+
+
+    <Grid Background="Transparent">
+        <Grid.ColumnDefinitions >
+            <ColumnDefinition Width="170*"/>
+            <ColumnDefinition Width="349*"/>
+            <ColumnDefinition Width="381*"/>
+        </Grid.ColumnDefinitions>
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="90*" />
+            <RowDefinition Height="33*" />
+            <RowDefinition Height="61*" />
+            <RowDefinition Height="65*" />
+            <RowDefinition Height="54*" />
+            <RowDefinition Height="67*" />
+            <RowDefinition Height="33*" />
+            <RowDefinition Height="67*" />
+            <RowDefinition Height="67*" />
+            <RowDefinition Height="45*" />
+        </Grid.RowDefinitions>
+
+        <TextBlock Text="Waiting Room" Grid.Column="1" Grid.Row="0" FontSize="40" VerticalAlignment="Top" HorizontalAlignment="Left" Grid.ColumnSpan="2" Margin="155,0,0,0" ></TextBlock>
+
+        <DataGrid Name="UsersGrid" Grid.Row="1" Grid.Column="2" Margin="10,33,19,1" Grid.RowSpan="7" FontSize="25"
+                  AutoGenerateColumns="False"
+                  CanUserAddRows="False"
+                  CanUserDeleteRows="False"
+                  CanUserResizeRows="False"
+                  CanUserResizeColumns="False"
+                  CanUserReorderColumns="False"
+                  IsReadOnly="True"
+                  HeadersVisibility="Column"
+                  EnableRowVirtualization="False"
+                  EnableColumnVirtualization="False">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Username" Binding="{Binding user}" Width="*"/>
+            </DataGrid.Columns>
+        </DataGrid>
+
+
+        <Button Grid.Column="1" Grid.Row="4" Width="200" Height="50" VerticalAlignment="Center" HorizontalAlignment="Center" Click="BtnClickStartGame">
+            <TextBlock Text="Start Game" FontSize="25"></TextBlock>
+        </Button>
+        
+        <Button Grid.Column="0" Grid.Row="8" Margin="24,7,24,8" Click="BtnClickMainWindow" >
+            <TextBlock Text="back" FontSize="20"></TextBlock>
+        </Button>
+
+    </Grid>
+</Window>

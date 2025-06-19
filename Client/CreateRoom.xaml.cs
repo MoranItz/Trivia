@@ -98,8 +98,8 @@ namespace Client
                 }
                 else
                 {
-                    communicator.SetRoom(uint.Parse(roomId.Text));
-                    JoinRoom joinRoom = new JoinRoom(communicator, 1);
+                    communicator.SetRoom(int.Parse(roomId.Text));
+                    WaitingRoom joinRoom = new WaitingRoom(communicator);
                     joinRoom.WindowStartupLocation = WindowStartupLocation.CenterScreen;
                     this.Close();
                     joinRoom.Show();

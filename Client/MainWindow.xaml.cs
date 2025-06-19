@@ -76,9 +76,16 @@ namespace Client
 
         private void BtnClickJoinRoom(object sender, RoutedEventArgs e)
         {
-            if (communicator.GetUser() != null)
+            if (communicator.GetUser() != null && communicator.GetRoom() == -1)
             {
-                JoinRoom room = new JoinRoom(communicator, 0);
+                JoinRoom room = new JoinRoom(communicator);
+                room.WindowStartupLocation = WindowStartupLocation.CenterScreen;
+                this.Close();
+                room.Show();
+            }
+            else if (communicator.GetRoom() != -1)
+            {
+                WaitingRoom room = new WaitingRoom(communicator);
                 room.WindowStartupLocation = WindowStartupLocation.CenterScreen;
                 this.Close();
                 room.Show();
