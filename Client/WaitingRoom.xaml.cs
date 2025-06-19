@@ -117,10 +117,14 @@ namespace Client
             }
         }
 
+        private void BtnClickDeleteRoom(object sender, RoutedEventArgs e)
+        {
+
+        }
+
         private void BtnClickStartGame(object sender, RoutedEventArgs e)
         {
             MessageBox.Show("Work in progress");
         }
-
     }
 }

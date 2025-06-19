@@ -42,7 +42,7 @@ std::vector<std::string> Room::getAllUsers() const
 
 	for (auto user : m_users)
 	{
-		users.push_back(user.getUsername());
+		users.push_back(user == m_users.front() ? (user.getUsername() + " (A)") : (user.getUsername()));
 	}
 
 	return users;
