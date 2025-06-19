@@ -12,6 +12,12 @@
 
 #define JOIN_ROOM 8
 #define CREATE_ROOM 9
+#define CLOSE_ROOM 10
+#define GET_ROOMSTATE 11
+#define LEAVE_ROOM 12
+
+#define START_GAME 13
+
 
 #define ERROR_CODE 69
 
@@ -71,6 +77,26 @@ struct CreateRoomResponse {
 	unsigned int status;
 };
 
+struct CloseRoomResponse {
+	unsigned int status;
+};
+
+struct StartGameResponse {
+	unsigned int status;
+};
+
+struct GetRoomStateResponse {
+	unsigned int status;
+	bool hasGameBegan;
+	std::vector<std::string> players;
+	unsigned int questionCount;
+	unsigned int answerTimeout;
+};
+
+struct LeaveRoomResponse {
+	unsigned int status;
+};
+
 enum class Status {
 	OK,
 	FAIL
@@ -92,8 +118,14 @@ public:
 	static std::vector<unsigned char> serializeGetPlayersInRoomResponse(GetPlayersInRoomResponse getPlayersInRoomResponse);
 	static std::vector<unsigned char> serializeJoinRoomResponse(JoinRoomResponse joinRoomResponse);
 	static std::vector<unsigned char> serializeCreateRoomResponse(CreateRoomResponse createRoomResponse);
+	static std::vector<unsigned char> serializeCloseRoomResponse(CloseRoomResponse closeRoomResponse);
+	static std::vector<unsigned char> serializeGetRoomStateResponse(GetRoomStateResponse getRoomStateResponse);
+	static std::vector<unsigned char> serializeLeaveRoomResponse(LeaveRoomResponse leaveRoomResponse);
 
 	// Statistics
 	static std::vector<unsigned char> serializegetHighScoreResponse(getHighScoreResponse getHighScoreResponse);
 	static std::vector<unsigned char> serializegetPersonalStatsResponse(getPersonalStatsResponse getPersonalStatsResponse);
+
+	// Game
+	static std::vector<unsigned char> serializeStartGameResponse(StartGameResponse startGameResponse);
 };
