@@ -85,7 +85,7 @@ RequestResult RoomAdminRequestHandler::startGame(RequestInfo info) // WORK IN PR
 {
 	RequestResult result;
 
-	StartGameResponse response = StartGameResponse();
+	/*StartGameResponse response = StartGameResponse();
 
 	switch (m_roomManager.getRoom(m_room.getData().id).getData().RoomStatus)
 	{
@@ -104,8 +104,13 @@ RequestResult RoomAdminRequestHandler::startGame(RequestInfo info) // WORK IN PR
 		break;
 	}
 
-	result.response = JsonResponsePacketSerializer::serializeStartGameResponse(response);
+	result.response = JsonResponsePacketSerializer::serializeStartGameResponse(response);*/
 
+
+	ErrorResponse errorResponse = ErrorResponse();
+	errorResponse.message = "This feature is not implemented yet!";
+
+	result.response = JsonResponsePacketSerializer::serializeErrorResponse(errorResponse);
 	result.newHandler = this;
 
 	return result;
@@ -124,7 +129,7 @@ RequestResult RoomAdminRequestHandler::getRoomState(RequestInfo info)
 		case RoomStatus::OPEN:
 			getRoomStateResponse.status = (unsigned int)m_roomManager.getRoomState(m_room.getData().id);
 			getRoomStateResponse.hasGameBegan = m_room.getData().RoomStatus == RoomStatus::IN_PROGRESS;
-			getRoomStateResponse.players = m_room.getAllUsers();
+			getRoomStateResponse.players = m_roomManager.getRoom(m_room.getData().id).getAllUsers();
 			getRoomStateResponse.questionCount = m_room.getData().numOfQuestionsInGame;
 			getRoomStateResponse.answerTimeout = m_room.getData().timePerQuestion;
 			break;

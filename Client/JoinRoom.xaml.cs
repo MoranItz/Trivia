@@ -29,6 +29,10 @@ namespace Client.Pages
         private const int PLAYERSINROOM_CODE = 5;
         private const int JOINROOM_CODE = 8;
 
+        private const int ROOM_OPEN = 5;
+        private const int ROOM_CLOSED = 5;
+        private const int ROOM_STARTED = 5;
+
         private const uint ERROR_CODE = 69;
         private const uint FAIL_CODE = 105;
 
@@ -60,6 +64,7 @@ namespace Client.Pages
         {
             InitializeComponent();
             this.communicator = communicator;
+
             refresh = new Thread(new ThreadStart(update));
             refresh.Start();
         }
@@ -113,7 +118,7 @@ namespace Client.Pages
                     doc = JsonDocument.Parse(json);
                     string errorMsg = doc.RootElement.GetProperty("status").GetString();
 
-                    MessageBox.Show("Error: " + errorMsg);
+                    MessageBox.Show(errorMsg, "Error");
                 }
                 catch
                 {
@@ -133,6 +138,7 @@ namespace Client.Pages
                 var r = JsonSerializer.Deserialize<GetRoomsResponse>(json);
 
                 uint status = r.status;
+
                 if(status == FAIL_CODE)
                 {
                     MessageBox.Show("No rooms available at the moment.");
@@ -141,11 +147,6 @@ namespace Client.Pages
                 {
                     // Filling the DataGrid
                     RoomsGrid.ItemsSource = r.rooms;
-
-                    if (r.rooms.Count == 0)
-                    {
-                        MessageBox.Show("No rooms received.");
-                    }
                 }
             }
         }
@@ -168,16 +169,9 @@ namespace Client.Pages
                 // Exchanging info with the server and recieving data
                 byte[] response = await communicator.SendRequestAsync(JOINROOM_CODE, payload);
 
-                // Getting the JSON part
-                string json = Encoding.UTF8.GetString(response, 1, response.Length - 1);
-
-                var s = JsonSerializer.Deserialize<Status>(json);
-
-                uint status = s.status;
-
-                if (status == ERROR_CODE)
+                if (response[0] == ERROR_CODE)
                 {
-                    json = Encoding.UTF8.GetString(response, 1, response.Length - 1);
+                    string json = Encoding.UTF8.GetString(response, 1, response.Length - 1);
 
                     JsonDocument doc = null;
 
@@ -186,7 +180,7 @@ namespace Client.Pages
                         doc = JsonDocument.Parse(json);
                         string errorMsg = doc.RootElement.GetProperty("status").GetString();
 
-                        MessageBox.Show("Error: " + errorMsg);
+                        MessageBox.Show(errorMsg, "Error");
                     }
                     catch
                     {
@@ -197,18 +191,41 @@ namespace Client.Pages
                         doc?.Dispose();
                     }
                 }
-                else if(status == FAIL_CODE)
-                {
-                    MessageBox.Show("You Are Already In This Room!");
-                }
                 else
                 {
-                    WaitingRoom room = new WaitingRoom(communicator);
-                    room.WindowStartupLocation = WindowStartupLocation.Manual;
-                    room.Left = this.Left;
-                    room.Top = this.Top;
-                    this.Close();
-                    room.Show();
+                    // Getting the JSON part
+                    string json = Encoding.UTF8.GetString(response, 1, response.Length - 1);
+
+                    var s = JsonSerializer.Deserialize<Status>(json);
+
+                    uint status = s.status;
+
+                    if(status == ROOM_OPEN)
+                    {
+                        refresh.Abort();
+                        WaitingRoom room = new WaitingRoom(communicator);
+                        room.WindowStartupLocation = WindowStartupLocation.Manual;
+                        room.Left = this.Left;
+                        room.Top = this.Top;
+                        this.Close();
+                        room.Show();
+                    }
+                    else if(status == ROOM_CLOSED)
+                    {
+                        MessageBox.Show("This room was closed!", "Error");
+                    }
+                    else if(status == ROOM_STARTED)
+                    {
+                        MessageBox.Show("This room has already started!", "Error");
+                    }
+                    else if (status == FAIL_CODE)
+                    {
+                        MessageBox.Show("Room doesn't exist!", "Error");
+                    }
+                    else
+                    {
+                        MessageBox.Show("An unknown error occurred.", "Error");
+                    }
                 }
             }
             else

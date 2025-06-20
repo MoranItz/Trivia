@@ -171,35 +171,57 @@ RequestResult MenuRequestHandler::joinRoom(RequestInfo info)
 	RequestResult result;
 	auto buffer = info.buffer;
 
-	JoinRoomRequest joinRoom;
-	joinRoom = JsonRequestPacketDeserializer::deserializeJoinRoomRequest(buffer);
 
-	JoinRoomResponse joinRoomResponse = JoinRoomResponse();
-
-	switch (m_handlerFactory.getRoomManager().getRoom(joinRoom.roomId).getData().RoomStatus)
+	try
 	{
-	case RoomStatus::OPEN:
+		JoinRoomRequest joinRoom;
+		joinRoom = JsonRequestPacketDeserializer::deserializeJoinRoomRequest(buffer);
 
-		joinRoomResponse.status = SUCCESS_CODE;
-		m_handlerFactory.getRoomManager().getRoom(joinRoom.roomId).addUser(m_user);
-		std::cout << "User " << m_user.getUsername() << " joined room " << joinRoom.roomId << std::endl;
-		result.newHandler = m_handlerFactory.createRoomMemberRequestHandler(m_handlerFactory.getRoomManager().getRoom(joinRoom.roomId), m_user);
-		break;
+		JoinRoomResponse joinRoomResponse = JoinRoomResponse();
 
-	case RoomStatus::CLOSED:
-		joinRoomResponse.status = (unsigned int)RoomStatus::CLOSED;
-		std::cout << "User " << m_user.getUsername() << " failed to join room " << joinRoom.roomId << std::endl;
+		switch (m_handlerFactory.getRoomManager().getRoom(joinRoom.roomId).getData().RoomStatus)
+		{
+		case RoomStatus::OPEN:
+
+			if (m_handlerFactory.getRoomManager().getRoom(joinRoom.roomId).getAllUsers().size() ==
+				m_handlerFactory.getRoomManager().getRoom(joinRoom.roomId).getData().maxPlayers)
+			{
+				joinRoomResponse.status = FAIL_CODE;
+				std::cout << "User " << m_user.getUsername() << " failed to join room " << joinRoom.roomId << std::endl;
+				result.newHandler = this;
+				break;
+			}
+			joinRoomResponse.status = SUCCESS_CODE;
+			m_handlerFactory.getRoomManager().getRoom(joinRoom.roomId).addUser(m_user);
+			std::cout << "User " << m_user.getUsername() << " joined room " << joinRoom.roomId << std::endl;
+			result.newHandler = m_handlerFactory.createRoomMemberRequestHandler(m_handlerFactory.getRoomManager().getRoom(joinRoom.roomId), m_user);
+			break;
+
+		case RoomStatus::CLOSED:
+			joinRoomResponse.status = (unsigned int)RoomStatus::CLOSED;
+			std::cout << "User " << m_user.getUsername() << " failed to join room " << joinRoom.roomId << std::endl;
+			result.newHandler = this;
+			break;
+
+		case RoomStatus::IN_PROGRESS:
+			joinRoomResponse.status = (unsigned int)RoomStatus::IN_PROGRESS;
+			std::cout << "User " << m_user.getUsername() << " failed to join room " << joinRoom.roomId << std::endl;
+			result.newHandler = this;
+			break;
+		}
+
+		result.response = JsonResponsePacketSerializer::serializeJoinRoomResponse(joinRoomResponse);
+	}
+	catch (std::exception& e)
+	{
+		ErrorResponse errorResponse = ErrorResponse();
+		errorResponse.message = "Room doesn't exist!";
+
 		result.newHandler = this;
-		break;
 
-	case RoomStatus::IN_PROGRESS:
-		joinRoomResponse.status = (unsigned int)RoomStatus::IN_PROGRESS;
-		std::cout << "User " << m_user.getUsername() << " failed to join room " << joinRoom.roomId << std::endl;
-		result.newHandler = this;
-		break;
+		result.response = JsonResponsePacketSerializer::serializeErrorResponse(errorResponse);
 	}
 
-	result.response = JsonResponsePacketSerializer::serializeJoinRoomResponse(joinRoomResponse);
 
 	return result;
 }

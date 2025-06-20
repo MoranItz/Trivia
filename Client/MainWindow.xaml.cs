@@ -43,6 +43,7 @@ namespace Client
         {
             InitializeComponent();
             this.communicator = communicator;
+            LoggedUser.Text = communicator.GetUser() == null ? "User: Not Connected!" : "User: " + communicator.GetUser();
         }
 
         private async void Connect()
@@ -53,7 +54,7 @@ namespace Client
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Connection failed: " + ex.Message);
+                MessageBox.Show("Connection failed: " + ex.Message, "Connection Error");
                 this.Close();
             }
         }
@@ -71,7 +72,7 @@ namespace Client
             }
             else
             {
-                MessageBox.Show("User Not Connected");
+                MessageBox.Show("User Not Connected", "Error");
             }
         }
 
@@ -97,7 +98,7 @@ namespace Client
             }
             else
             {
-                MessageBox.Show("User Not Connected");
+                MessageBox.Show("User Not Connected", "Error");
             }
         }
 
@@ -114,7 +115,7 @@ namespace Client
             }
             else
             {
-                MessageBox.Show("User Is Not Connected!");
+                MessageBox.Show("User Is Not Connected!", "Error");
             }
         }
 
@@ -131,7 +132,7 @@ namespace Client
             }
             else
             {
-                MessageBox.Show("User Is Already Connected!");
+                MessageBox.Show("User Is Already Connected!", "Error");
             }
         }
 
@@ -148,7 +149,7 @@ namespace Client
             }
             else
             {
-                MessageBox.Show("User Is Already Connected!");
+                MessageBox.Show("User Is Already Connected!", "Error");
             }
         }
 
@@ -161,7 +162,7 @@ namespace Client
         {
             if(communicator.GetUser() == null)
             {
-                MessageBox.Show("User Is Not Connected!");
+                MessageBox.Show("User Is Not Connected!", "Error");
             }
             else
             {
@@ -195,7 +196,7 @@ namespace Client
                         doc = JsonDocument.Parse(json);
                         string errorMsg = doc.RootElement.GetProperty("status").GetString();
 
-                        MessageBox.Show("Error: " + errorMsg);
+                        MessageBox.Show(errorMsg, "Error");
                     }
                     catch
                     {
@@ -206,13 +207,15 @@ namespace Client
                         doc?.Dispose();
                     }
                 }
-                else if (status == FAIL_CODE)
-                {
-                    MessageBox.Show("User Is Not Connected!");
-                }
                 else
                 {
                     communicator.SetUser(null);
+                    MainWindow room = new MainWindow(communicator);
+                    room.WindowStartupLocation = WindowStartupLocation.Manual;
+                    room.Left = this.Left;
+                    room.Top = this.Top;
+                    this.Close();
+                    room.Show();
                 }
             }
         }

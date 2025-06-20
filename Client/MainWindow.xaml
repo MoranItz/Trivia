@@ -10,7 +10,7 @@
         WindowStartupLocation="CenterScreen"
         Title="MainWindow" Height="600" Width="900">
 
-    
+
     <Grid Background="Transparent">
         <Grid.ColumnDefinitions >
             <ColumnDefinition Width="0.7*"/>
@@ -28,6 +28,8 @@
         </Grid.RowDefinitions>
 
         <TextBlock Grid.Column="1" Grid.Row="0" Text="THE TRIVIA GAME!!!" FontSize="40" Margin="50" VerticalAlignment="Top" HorizontalAlignment="Center" />
+
+        <TextBlock Name="LoggedUser" Grid.Column="0" Grid.Row="0" Text="User: Not Logged In!" FontSize="17" TextAlignment="Justify" VerticalAlignment="Top" HorizontalAlignment="Left" Margin="10,10,0,0" />
 
         <Button Grid.Column="1" Grid.Row="1" Width="225" Height="55" VerticalAlignment="Top" HorizontalAlignment="Center" Click="BtnClickCreateRoom" >
             <TextBlock Text="Create Room" FontSize="25" />

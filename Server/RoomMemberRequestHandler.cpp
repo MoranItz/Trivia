@@ -86,7 +86,7 @@ RequestResult RoomMemberRequestHandler::getRoomState(RequestInfo info)
 		case RoomStatus::OPEN:
 			getRoomStateResponse.status = (unsigned int)m_roomManager.getRoomState(m_room.getData().id);
 			getRoomStateResponse.hasGameBegan = m_room.getData().RoomStatus == RoomStatus::IN_PROGRESS;
-			getRoomStateResponse.players = m_room.getAllUsers();
+			getRoomStateResponse.players = m_roomManager.getRoom(m_room.getData().id).getAllUsers();
 			getRoomStateResponse.questionCount = m_room.getData().numOfQuestionsInGame;
 			getRoomStateResponse.answerTimeout = m_room.getData().timePerQuestion;
 			break;

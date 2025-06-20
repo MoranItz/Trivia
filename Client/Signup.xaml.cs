@@ -82,7 +82,7 @@ namespace Client
                         doc = JsonDocument.Parse(json);
                         string errorMsg = doc.RootElement.GetProperty("status").GetString();
 
-                        MessageBox.Show("Error: " + errorMsg);
+                        MessageBox.Show(errorMsg, "Error");
                     }
                     catch
                     {
@@ -95,7 +95,7 @@ namespace Client
                 }
                 else if (status == FAIL_CODE)
                 {
-                    MessageBox.Show("User Already Exists!");
+                    MessageBox.Show("User Already Exists!", "Error");
                 }
                 else
                 {
@@ -103,7 +103,7 @@ namespace Client
                     BtnClickMainWindow(sender, e);
 
                 }
-            } else { MessageBox.Show("Please Fill In All Fields!"); }
+            } else { MessageBox.Show("Please Fill In All Fields!", "Error"); }
         }
     }
 }

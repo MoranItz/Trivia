@@ -83,7 +83,7 @@ namespace Client
                         doc = JsonDocument.Parse(json);
                         string errorMsg = doc.RootElement.GetProperty("status").GetString();
 
-                        MessageBox.Show("Error: " + errorMsg);
+                        MessageBox.Show(errorMsg, "Error");
                     }
                     catch
                     {
@@ -96,7 +96,7 @@ namespace Client
                 }
                 else if (status == FAIL_CODE)
                 {
-                    MessageBox.Show("You Are Already In A Room Or A Room With The Same ID Exists!");
+                    MessageBox.Show("A Room With The Same ID Exists!", "Error");
                 }
                 else
                 {
@@ -105,12 +105,11 @@ namespace Client
                     joinRoom.WindowStartupLocation = WindowStartupLocation.CenterScreen;
                     this.Close();
                     joinRoom.Show();
-                    //joinRoom.DisplayUsers();
                 }
             }
             catch
             {
-                MessageBox.Show("All Boxes Must Be Filled With Valid Values!");
+                MessageBox.Show("All Boxes Must Be Filled With Valid Values!", "Error");
                 return;
             }
 

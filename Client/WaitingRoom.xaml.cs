@@ -32,6 +32,8 @@ namespace Client
         private const int STARTGAME_CODE = 13;
 
         private const int ROOM_OPEN = 5;
+        private const int ROOM_CLOSED = 5;
+        private const int ROOM_STARTED = 5;
 
         private const uint ERROR_CODE = 69;
         private const uint FAIL_CODE = 105;
@@ -101,15 +103,9 @@ namespace Client
             // Exchanging info with the server and recieving data
             byte[] response = await communicator.SendRequestAsync(ROOMSTATE_CODE, payload);
 
-            // Getting the JSON part
-            string json = Encoding.UTF8.GetString(response, 1, response.Length - 1);
-
-            // Getting the highscores
-            State playersResponse = JsonSerializer.Deserialize<State>(json);
-
             if (response[0] == ERROR_CODE)
             {
-                json = Encoding.UTF8.GetString(response, 1, response.Length - 1);
+                string json = Encoding.UTF8.GetString(response, 1, response.Length - 1);
 
                 JsonDocument doc = null;
 
@@ -118,11 +114,11 @@ namespace Client
                     doc = JsonDocument.Parse(json);
                     string errorMsg = doc.RootElement.GetProperty("status").GetString();
 
-                    MessageBox.Show("Error: " + errorMsg);
+                    MessageBox.Show(errorMsg, "Error");
                 }
                 catch
                 {
-                    MessageBox.Show("An unknown error occurred.");
+                    MessageBox.Show("An unknown error occurred.", "Error");
                 }
                 finally
                 {
@@ -131,7 +127,13 @@ namespace Client
             }
             else
             {
-                if(playersResponse.status == ROOM_OPEN)
+                // Getting the JSON part
+                string json = Encoding.UTF8.GetString(response, 1, response.Length - 1);
+
+                // Getting the highscores
+                State playersResponse = JsonSerializer.Deserialize<State>(json);
+
+                if (playersResponse.status == ROOM_OPEN)
                 {
                     // Filling the DataGrid
                     UsersGrid.ItemsSource = playersResponse.players.Select(name => new { user = name }).ToList();
@@ -182,11 +184,11 @@ namespace Client
                     doc = JsonDocument.Parse(json);
                     string errorMsg = doc.RootElement.GetProperty("status").GetString();
 
-                    MessageBox.Show("Error: " + errorMsg);
+                    MessageBox.Show(errorMsg, "Error");
                 }
                 catch
                 {
-                    MessageBox.Show("An unknown error occurred.");
+                    MessageBox.Show("An unknown error occurred.", "Error");
                 }
                 finally
                 {
@@ -195,7 +197,7 @@ namespace Client
             }
             else if (status == FAIL_CODE)
             {
-                MessageBox.Show("You are not the room admin!");
+                MessageBox.Show("You are not the room admin!", "Error");
             }
             else
             {
@@ -216,7 +218,7 @@ namespace Client
             byte[] payload = Encoding.UTF8.GetBytes(jsonString);
 
             // Exchanging info with the server and recieving data
-            byte[] response = await communicator.SendRequestAsync(LEAVEROOM_CODE, payload);
+            byte[] response = await communicator.SendRequestAsync(STARTGAME_CODE, payload);
 
             // Getting the JSON part
             string json = Encoding.UTF8.GetString(response, 1, response.Length - 1);
@@ -232,7 +234,7 @@ namespace Client
                     doc = JsonDocument.Parse(json);
                     string errorMsg = doc.RootElement.GetProperty("status").GetString();
 
-                    MessageBox.Show("Error: " + errorMsg);
+                    MessageBox.Show(errorMsg, "Error");
                 }
                 catch
                 {
@@ -246,17 +248,25 @@ namespace Client
             else
             {
                 // Getting the highscores
-                var leaveResponse = JsonSerializer.Deserialize<Status>(json);
+                var startResponse = JsonSerializer.Deserialize<Status>(json);
 
-                uint status = leaveResponse.status;
+                uint status = startResponse.status;
 
-                if (status == FAIL_CODE)
+                if (status == ROOM_OPEN)
                 {
-                    MessageBox.Show("You are not the room admin!");
+                    MessageBox.Show("Game has been started!");
+                }
+                else if(status == ROOM_CLOSED)
+                {
+                    MessageBox.Show("The room is closed!", "Error");
+                }
+                else if (status == ROOM_STARTED)
+                {
+                    MessageBox.Show("The game has already started!");
                 }
                 else
                 {
-                    MessageBox.Show("Game has been started!");
+                    MessageBox.Show("An unknown error occurred.", "Error");
                 }
             }
         }
@@ -294,7 +304,7 @@ namespace Client
                     doc = JsonDocument.Parse(json);
                     string errorMsg = doc.RootElement.GetProperty("status").GetString();
 
-                    MessageBox.Show("You are room admin! Please close the room to leave.");
+                    MessageBox.Show("You are room admin! Please close the room to leave.", "Error");
                 }
                 catch
                 {
@@ -314,7 +324,7 @@ namespace Client
 
                 if (status == FAIL_CODE)
                 {
-                    MessageBox.Show("You are not in the room!");
+                    MessageBox.Show("You are not in the room!", "Error");
                 }
                 else
                 {
