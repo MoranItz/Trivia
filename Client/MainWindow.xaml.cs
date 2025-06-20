@@ -63,7 +63,9 @@ namespace Client
             if (communicator.GetUser() != null)
             {
                 CreateRoom room = new CreateRoom(communicator);
-                room.WindowStartupLocation = WindowStartupLocation.CenterScreen;
+                room.WindowStartupLocation = WindowStartupLocation.Manual;
+                room.Left = this.Left;
+                room.Top = this.Top;
                 this.Close();
                 room.Show();
             }
@@ -78,14 +80,18 @@ namespace Client
             if (communicator.GetUser() != null && communicator.GetRoom() == -1)
             {
                 JoinRoom room = new JoinRoom(communicator);
-                room.WindowStartupLocation = WindowStartupLocation.CenterScreen;
+                room.WindowStartupLocation = WindowStartupLocation.Manual;
+                room.Left = this.Left;
+                room.Top = this.Top;
                 this.Close();
                 room.Show();
             }
             else if (communicator.GetRoom() != -1)
             {
                 WaitingRoom room = new WaitingRoom(communicator);
-                room.WindowStartupLocation = WindowStartupLocation.CenterScreen;
+                room.WindowStartupLocation = WindowStartupLocation.Manual;
+                room.Left = this.Left;
+                room.Top = this.Top;
                 this.Close();
                 room.Show();
             }
@@ -100,7 +106,9 @@ namespace Client
             if (communicator.GetUser() != null)
             {
                 Statistics room = new Statistics(communicator);
-                room.WindowStartupLocation = WindowStartupLocation.CenterScreen;
+                room.WindowStartupLocation = WindowStartupLocation.Manual;
+                room.Left = this.Left;
+                room.Top = this.Top;
                 this.Close();
                 room.Show();
             }
@@ -115,7 +123,9 @@ namespace Client
             if (communicator.GetUser() == null)
             {
                 Login room = new Login(communicator);
-                room.WindowStartupLocation = WindowStartupLocation.CenterScreen;
+                room.WindowStartupLocation = WindowStartupLocation.Manual;
+                room.Left = this.Left;
+                room.Top = this.Top;
                 this.Close();
                 room.Show();
             }
@@ -130,7 +140,9 @@ namespace Client
             if (communicator.GetUser() == null)
             {
                 Signup room = new Signup(communicator);
-                room.WindowStartupLocation = WindowStartupLocation.CenterScreen;
+                room.WindowStartupLocation = WindowStartupLocation.Manual;
+                room.Left = this.Left;
+                room.Top = this.Top;
                 this.Close();
                 room.Show();
             }

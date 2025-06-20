@@ -59,7 +59,9 @@ namespace Client.Pages
         private void BtnClickMainWindow(object sender, RoutedEventArgs e)
         {
             MainWindow room = new MainWindow(communicator);
-            room.WindowStartupLocation = WindowStartupLocation.CenterScreen;
+            room.WindowStartupLocation = WindowStartupLocation.Manual;
+            room.Left = this.Left;
+            room.Top = this.Top;
             this.Close();
             room.Show();
         }

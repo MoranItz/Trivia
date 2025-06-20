@@ -23,9 +23,7 @@ namespace Client
     /// </summary>
     public partial class WaitingRoom : Window
     {
-
         Thread refresh;
-        Thread listener;
 
         private const int PLAYERSINROOM_CODE = 5;
         private const int CLOSEROOM_CODE = 10;
@@ -33,7 +31,7 @@ namespace Client
         private const int LEAVEROOM_CODE = 12;
         private const int STARTGAME_CODE = 13;
 
-        private const int ROOM_CLOSED = 6;
+        private const int ROOM_OPEN = 5;
 
         private const uint ERROR_CODE = 69;
         private const uint FAIL_CODE = 105;
@@ -58,23 +56,11 @@ namespace Client
             while(true)
             {
                 Application.Current.Dispatcher.Invoke(() => {
-                    DisplayUsers();
+                    RefreshData();
                 });
                 Thread.Sleep(3000);
             }
         }
-
-        //public void listen()
-        //{
-        //    while (true)
-        //    {
-        //        Application.Current.Dispatcher.Invoke(() =>
-        //        {
-        //            CheckStatus();
-        //        });
-        //        Thread.Sleep(10000);
-        //    }
-        //}
 
         public WaitingRoom(Communicator communicator)
         {
@@ -82,22 +68,25 @@ namespace Client
             this.communicator = communicator;
             refresh = new Thread(new ThreadStart(update));
             refresh.Start();
-
-            //listener = new Thread(new ThreadStart(listen));
-            //listener.Start();
-
         }
 
         private void BtnClickMainWindow(object sender, RoutedEventArgs e)
         {
+            ReturnToMain();
+        }
+
+        private void ReturnToMain()
+        {
             refresh.Abort();
             MainWindow room = new MainWindow(communicator);
-            room.WindowStartupLocation = WindowStartupLocation.CenterScreen;
+            room.WindowStartupLocation = WindowStartupLocation.Manual;
+            room.Left = this.Left;
+            room.Top = this.Top;
             this.Close();
             room.Show();
         }
 
-        public async void DisplayUsers()
+        public async void RefreshData()
         {
 
             // Creating an object for the json to serialize
@@ -112,9 +101,15 @@ namespace Client
             // Exchanging info with the server and recieving data
             byte[] response = await communicator.SendRequestAsync(ROOMSTATE_CODE, payload);
 
-            if ((int)response[0] == ERROR_CODE)
+            // Getting the JSON part
+            string json = Encoding.UTF8.GetString(response, 1, response.Length - 1);
+
+            // Getting the highscores
+            State playersResponse = JsonSerializer.Deserialize<State>(json);
+
+            if (response[0] == ERROR_CODE)
             {
-                string json = Encoding.UTF8.GetString(response, 1, response.Length - 1);
+                json = Encoding.UTF8.GetString(response, 1, response.Length - 1);
 
                 JsonDocument doc = null;
 
@@ -136,18 +131,20 @@ namespace Client
             }
             else
             {
-                // Getting the JSON part
-                string json = Encoding.UTF8.GetString(response, 1, response.Length - 1);
-
-                // Getting the highscores
-                State playersResponse = JsonSerializer.Deserialize<State>(json);
-
-                // Filling the DataGrid
-                UsersGrid.ItemsSource = playersResponse.players.Select(name => new { user = name }).ToList();
-
-                if (playersResponse.players.Count == 0)
+                if(playersResponse.status == ROOM_OPEN)
                 {
-                    MessageBox.Show("No players in room.");
+                    // Filling the DataGrid
+                    UsersGrid.ItemsSource = playersResponse.players.Select(name => new { user = name }).ToList();
+
+                    if (playersResponse.players.Count == 0)
+                    {
+                        MessageBox.Show("No players in room.");
+                    }
+                }
+                else
+                {
+                    MessageBox.Show("This room was closed. Sending to main menu.");
+                    MemberLeaveRoom();
                 }
             }
         }
@@ -203,9 +200,7 @@ namespace Client
             else
             {
                 communicator.SetRoom(-1);
-                refresh.Abort();
-                //listener.Abort();
-                BtnClickMainWindow(sender, e);
+                ReturnToMain();
             }
         }
 
@@ -266,7 +261,12 @@ namespace Client
             }
         }
 
-        private async void BtnLeaveRoom(object sender, RoutedEventArgs e)
+        private void BtnLeaveRoom(object sender, RoutedEventArgs e)
+        {
+            MemberLeaveRoom();
+        }
+
+        private async void MemberLeaveRoom()
         {
             // Creating an object for the json to serialize
             var payloadObj = new { };
@@ -319,74 +319,9 @@ namespace Client
                 else
                 {
                     communicator.SetRoom(-1);
-                    refresh.Abort();
-                    //listener.Abort();
-                    BtnClickMainWindow(sender, e);
+                    ReturnToMain();
                 }
             }
         }
-
-        //public async void CheckStatus()
-        //{
-        //    // Creating an object for the json to serialize
-        //    var payloadObj = new { };
-
-        //    // Creating the json string
-        //    string jsonString = JsonSerializer.Serialize(payloadObj);
-
-        //    // Encoding the JSON to send
-        //    byte[] payload = Encoding.UTF8.GetBytes(jsonString);
-
-        //    // Exchanging info with the server and recieving data
-        //    byte[] response = await communicator.SendRequestAsync(ROOMSTATE_CODE, payload);
-
-        //    // Getting the JSON part
-        //    string json = Encoding.UTF8.GetString(response, 1, response.Length - 1);
-
-        //    if (response[0] == ERROR_CODE)
-        //    {
-        //        json = Encoding.UTF8.GetString(response, 1, response.Length - 1);
-
-        //        JsonDocument doc = null;
-
-        //        try
-        //        {
-        //            doc = JsonDocument.Parse(json);
-        //            string errorMsg = doc.RootElement.GetProperty("status").GetString();
-
-        //            MessageBox.Show("Error: " + errorMsg);
-        //        }
-        //        catch
-        //        {
-        //            MessageBox.Show("An unknown error occurred.");
-        //        }
-        //        finally
-        //        {
-        //            doc?.Dispose();
-        //        }
-        //    }
-        //    else
-        //    {
-        //        // Getting the highscores
-        //        var closeResponse = JsonSerializer.Deserialize<State>(json);
-
-        //        uint status = closeResponse.status;
-
-        //        if (status == FAIL_CODE)
-        //        {
-        //            MessageBox.Show("You are not in the room!");
-        //        }
-        //        else if (status == ROOM_CLOSED)
-        //        {
-        //            MessageBox.Show("The room has been closed by the admin!");
-        //            payloadObj = new { };
-        //            jsonString = JsonSerializer.Serialize(payloadObj);
-        //            payload = Encoding.UTF8.GetBytes(jsonString);
-        //            response = await communicator.SendRequestAsync(LEAVEROOM_CODE, payload);
-        //            json = Encoding.UTF8.GetString(response, 1, response.Length - 1);
-        //        }
-        //    }
-
-        //}
     }
 }

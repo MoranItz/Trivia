@@ -78,8 +78,7 @@ void Communicator::bindAndListen()
 
 void Communicator::handleNewClient(const SOCKET client)
 {
-	int i = 0;
-	while (i < 10)
+	while (true)
 	{
 		char code[1];
 		char len[4];
@@ -136,8 +135,6 @@ void Communicator::handleNewClient(const SOCKET client)
 			string msg(errMsg.begin(), errMsg.end());
 			send(client, msg.c_str(), msg.length(), 0);
 		}
-
-		i++;
 	}
 	closesocket(client);
 	delete m_clients[client];

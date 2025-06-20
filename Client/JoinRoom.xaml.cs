@@ -60,7 +60,6 @@ namespace Client.Pages
         {
             InitializeComponent();
             this.communicator = communicator;
-            DisplayRooms();
             refresh = new Thread(new ThreadStart(update));
             refresh.Start();
         }
@@ -80,7 +79,9 @@ namespace Client.Pages
         {
             refresh.Abort();
             MainWindow room = new MainWindow(communicator);
-            room.WindowStartupLocation = WindowStartupLocation.CenterScreen;
+            room.WindowStartupLocation = WindowStartupLocation.Manual;
+            room.Left = this.Left;
+            room.Top = this.Top;
             this.Close();
             room.Show();
         }
@@ -101,17 +102,9 @@ namespace Client.Pages
             // Exchanging info with the server and recieving data
             byte[] response = await communicator.SendRequestAsync(GETROOMS_CODE, payload);
 
-            // Getting the JSON part
-            string json = Encoding.UTF8.GetString(response, 1, response.Length - 1);
-
-            // Getting the rooms
-            var r = JsonSerializer.Deserialize<GetRoomsResponse>(json);
-
-            uint status = r.status;
-
-            if (status == ERROR_CODE || status == FAIL_CODE)
+            if (response[0] == ERROR_CODE)
             {
-                json = Encoding.UTF8.GetString(response, 1, response.Length - 1);
+                string json = Encoding.UTF8.GetString(response, 1, response.Length - 1);
 
                 JsonDocument doc = null;
 
@@ -133,12 +126,26 @@ namespace Client.Pages
             }
             else
             {
-                // Filling the DataGrid
-                RoomsGrid.ItemsSource = r.rooms;
+                // Getting the JSON part
+                string json = Encoding.UTF8.GetString(response, 1, response.Length - 1);
 
-                if (r.rooms.Count == 0)
+                // Getting the rooms
+                var r = JsonSerializer.Deserialize<GetRoomsResponse>(json);
+
+                uint status = r.status;
+                if(status == FAIL_CODE)
                 {
-                    MessageBox.Show("No rooms received.");
+                    MessageBox.Show("No rooms available at the moment.");
+                }
+                else
+                {
+                    // Filling the DataGrid
+                    RoomsGrid.ItemsSource = r.rooms;
+
+                    if (r.rooms.Count == 0)
+                    {
+                        MessageBox.Show("No rooms received.");
+                    }
                 }
             }
         }
@@ -197,7 +204,9 @@ namespace Client.Pages
                 else
                 {
                     WaitingRoom room = new WaitingRoom(communicator);
-                    room.WindowStartupLocation = WindowStartupLocation.CenterScreen;
+                    room.WindowStartupLocation = WindowStartupLocation.Manual;
+                    room.Left = this.Left;
+                    room.Top = this.Top;
                     this.Close();
                     room.Show();
                 }
