@@ -224,7 +224,7 @@ namespace Client.Pages
                     }
                     else
                     {
-                        MessageBox.Show("An unknown error occurred.", "Error");
+                        MessageBox.Show("Code " + status.ToString() + " doesn't exist!", "Error");
                     }
                 }
             }

@@ -191,7 +191,7 @@ RequestResult MenuRequestHandler::joinRoom(RequestInfo info)
 				result.newHandler = this;
 				break;
 			}
-			joinRoomResponse.status = SUCCESS_CODE;
+			joinRoomResponse.status = (unsigned int)RoomStatus::OPEN;
 			m_handlerFactory.getRoomManager().getRoom(joinRoom.roomId).addUser(m_user);
 			std::cout << "User " << m_user.getUsername() << " joined room " << joinRoom.roomId << std::endl;
 			result.newHandler = m_handlerFactory.createRoomMemberRequestHandler(m_handlerFactory.getRoomManager().getRoom(joinRoom.roomId), m_user);
