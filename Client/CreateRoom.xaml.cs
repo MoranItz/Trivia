@@ -102,7 +102,9 @@ namespace Client
                 {
                     communicator.SetRoom(int.Parse(roomId.Text));
                     WaitingRoom joinRoom = new WaitingRoom(communicator);
-                    joinRoom.WindowStartupLocation = WindowStartupLocation.CenterScreen;
+                    joinRoom.WindowStartupLocation = WindowStartupLocation.Manual;
+                    joinRoom.Top = this.Top;
+                    joinRoom.Left = this.Left;
                     this.Close();
                     joinRoom.Show();
                 }

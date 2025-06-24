@@ -54,19 +54,20 @@ RequestResult RoomMemberRequestHandler::leaveRoom(RequestInfo info)
 
 	LeaveRoomResponse leaveRoomResponse = LeaveRoomResponse();
 
-	switch (m_room.removeUser(m_user))
+	switch (m_roomManager.getRoomState(m_room.getData().id))
 	{
-		case Status::OK:
+		case RoomStatus::OPEN:
+			m_roomManager.getRoom(m_room.getData().id).removeUser(m_user);
 			leaveRoomResponse.status = SUCCESS_CODE;
 			std::cout << "User " << m_user.getUsername() << " left room successfully." << std::endl;
 			result.newHandler = m_handlerFactory.createMenuRequestHandler(m_user);
 			break;
 
-			case Status::FAIL:
-				leaveRoomResponse.status = FAIL_CODE;
-				std::cout << "User " << m_user.getUsername() << " failed to leave the room." << std::endl;
-				result.newHandler = this;
-				break;
+		case (RoomStatus)Status::FAIL:
+			leaveRoomResponse.status = FAIL_CODE;
+			std::cout << "User " << m_user.getUsername() << " failed to leave the room." << std::endl;
+			result.newHandler = this;
+			break;
 	}
 
 	result.response = JsonResponsePacketSerializer::serializeLeaveRoomResponse(leaveRoomResponse);

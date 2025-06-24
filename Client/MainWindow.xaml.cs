@@ -155,6 +155,7 @@ namespace Client
 
         private void BtnClickExit(object sender, RoutedEventArgs e)
         {
+            BtnClickLogout(sender, e);
             this.Close();
         }
 

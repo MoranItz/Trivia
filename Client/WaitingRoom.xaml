@@ -47,11 +47,11 @@
             </DataGrid.Columns>
         </DataGrid>
 
-        <Button Grid.Column="0" Grid.Row="2" Width="150" Height="50" VerticalAlignment="Center" HorizontalAlignment="Center" Click="BtnClickDeleteRoom">
+        <Button Name="BtnDelete" Grid.Column="0" Grid.Row="2" Width="150" Height="50" VerticalAlignment="Center" HorizontalAlignment="Center" Click="BtnClickDeleteRoom">
             <TextBlock Text="Delete Room" FontSize="23"></TextBlock>
         </Button>
 
-        <Button Grid.Column="1" Grid.Row="4" Width="200" Height="50" VerticalAlignment="Center" HorizontalAlignment="Center" Click="BtnClickStartGame">
+        <Button Name="BtnStart" Grid.Column="1" Grid.Row="4" Width="200" Height="50" VerticalAlignment="Center" HorizontalAlignment="Center" Click="BtnClickStartGame">
             <TextBlock Text="Start Game" FontSize="25"></TextBlock>
         </Button>
 

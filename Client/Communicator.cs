@@ -33,6 +33,7 @@ namespace Client
         private NetworkStream stream;
         private string CurrentUser;
         private int CurrentRoomId = -1;
+        private bool IsAdmin = false;
 
         public string GetUser()
         {

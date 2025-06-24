@@ -138,15 +138,22 @@ namespace Client
                     // Filling the DataGrid
                     UsersGrid.ItemsSource = playersResponse.players.Select(name => new { user = name }).ToList();
 
+                    if(playersResponse.players.Contains(communicator.GetUser()) && BtnDelete.Visibility == Visibility.Visible && BtnStart.Visibility == Visibility.Visible)
+                    {
+                        BtnDelete.Visibility = Visibility.Hidden;
+                        BtnStart.Visibility = Visibility.Hidden;
+                    }
+
                     if (playersResponse.players.Count == 0)
                     {
                         MessageBox.Show("No players in room.");
                     }
                 }
-                else
+                else if (playersResponse.status == FAIL_CODE)
                 {
                     MessageBox.Show("This room was closed. Sending to main menu.");
-                    MemberLeaveRoom();
+                    communicator.SetRoom(-1);
+                    ReturnToMain();
                 }
             }
         }
@@ -168,12 +175,8 @@ namespace Client
             // Getting the JSON part
             string json = Encoding.UTF8.GetString(response, 1, response.Length - 1);
 
-            // Getting the highscores
-            var closeResponse = JsonSerializer.Deserialize<Status>(json);
 
-            uint status = closeResponse.status;
-
-            if (status == ERROR_CODE)
+            if (response[0] == ERROR_CODE)
             {
                 json = Encoding.UTF8.GetString(response, 1, response.Length - 1);
 
@@ -195,14 +198,22 @@ namespace Client
                     doc?.Dispose();
                 }
             }
-            else if (status == FAIL_CODE)
-            {
-                MessageBox.Show("You are not the room admin!", "Error");
-            }
             else
             {
-                communicator.SetRoom(-1);
-                ReturnToMain();
+                // Getting the highscores
+                var closeResponse = JsonSerializer.Deserialize<Status>(json);
+
+                uint status = closeResponse.status;
+
+                if (status == FAIL_CODE)
+                {
+                    MessageBox.Show("You are not the room admin!", "Error");
+                }
+                else
+                {
+                    communicator.SetRoom(-1);
+                    ReturnToMain();
+                }
             }
         }
 
@@ -326,11 +337,8 @@ namespace Client
                 {
                     MessageBox.Show("You are not in the room!", "Error");
                 }
-                else
-                {
-                    communicator.SetRoom(-1);
-                    ReturnToMain();
-                }
+                communicator.SetRoom(-1);
+                ReturnToMain();
             }
         }
     }
