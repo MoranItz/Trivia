@@ -59,7 +59,9 @@ namespace Client.Pages
         private void BtnClickMainWindow(object sender, RoutedEventArgs e)
         {
             MainWindow room = new MainWindow(communicator);
-            room.WindowStartupLocation = WindowStartupLocation.CenterScreen;
+            room.WindowStartupLocation = WindowStartupLocation.Manual;
+            room.Left = this.Left;
+            room.Top = this.Top;
             this.Close();
             room.Show();
         }
@@ -98,7 +100,7 @@ namespace Client.Pages
                     doc = JsonDocument.Parse(json);
                     string errorMsg = doc.RootElement.GetProperty("status").GetString();
 
-                    MessageBox.Show("Error: " + errorMsg);
+                    MessageBox.Show(errorMsg, "Error");
                 }
                 catch
                 {
@@ -163,7 +165,7 @@ namespace Client.Pages
                     using (JsonDocument doc = JsonDocument.Parse(json))
                     {
                         string errorMsg = doc.RootElement.GetProperty("status").GetString();
-                        MessageBox.Show("Error: " + errorMsg);
+                        MessageBox.Show(errorMsg, "Error");
                     }
                 }
                 catch
@@ -182,7 +184,7 @@ namespace Client.Pages
                     uint.TryParse(statList[3], out uint score))
                 {
                     UserText.Text = communicator.GetUser();
-                    AvgTimeText.Text = avgTime.ToString("0.00");
+                    AvgTimeText.Text = avgTime.ToString("0.0");
                     CorrectText.Text = correct.ToString();
                     TotalText.Text = total.ToString();
                     ScoreText.Text = score.ToString();

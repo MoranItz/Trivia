@@ -28,7 +28,7 @@ Status RoomManager::deleteRoom(unsigned int ID)
 	return Status::FAIL;
 }
 
-unsigned int RoomManager::getRoomState(unsigned int ID) const
+RoomStatus RoomManager::getRoomState(unsigned int ID) const
 {
 	auto it = m_rooms.find(ID);
 
@@ -37,7 +37,7 @@ unsigned int RoomManager::getRoomState(unsigned int ID) const
 		return (*it).second.getData().RoomStatus;
 	}
 
-	return (unsigned int)Status::FAIL;
+	return (RoomStatus)Status::FAIL;
 }
 
 std::vector<RoomData> RoomManager::getRooms() const

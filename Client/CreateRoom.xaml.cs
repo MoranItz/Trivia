@@ -42,7 +42,9 @@ namespace Client
         private void BtnClickMainWindow(object sender, RoutedEventArgs e)
         {
             MainWindow room = new MainWindow(communicator);
-            room.WindowStartupLocation = WindowStartupLocation.CenterScreen;
+            room.WindowStartupLocation = WindowStartupLocation.Manual;
+            room.Left = this.Left;
+            room.Top = this.Top;
             this.Close();
             room.Show();
         }
@@ -81,7 +83,7 @@ namespace Client
                         doc = JsonDocument.Parse(json);
                         string errorMsg = doc.RootElement.GetProperty("status").GetString();
 
-                        MessageBox.Show("Error: " + errorMsg);
+                        MessageBox.Show(errorMsg, "Error");
                     }
                     catch
                     {
@@ -94,21 +96,22 @@ namespace Client
                 }
                 else if (status == FAIL_CODE)
                 {
-                    MessageBox.Show("You Are Already In A Room Or A Room With The Same ID Exists!");
+                    MessageBox.Show("A Room With The Same ID Exists!", "Error");
                 }
                 else
                 {
-                    communicator.SetRoom(uint.Parse(roomId.Text));
-                    JoinRoom joinRoom = new JoinRoom(communicator, 1);
-                    joinRoom.WindowStartupLocation = WindowStartupLocation.CenterScreen;
+                    communicator.SetRoom(int.Parse(roomId.Text));
+                    WaitingRoom joinRoom = new WaitingRoom(communicator);
+                    joinRoom.WindowStartupLocation = WindowStartupLocation.Manual;
+                    joinRoom.Top = this.Top;
+                    joinRoom.Left = this.Left;
                     this.Close();
                     joinRoom.Show();
-                    //joinRoom.DisplayUsers();
                 }
             }
             catch
             {
-                MessageBox.Show("All Boxes Must Be Filled With Valid Values!");
+                MessageBox.Show("All Boxes Must Be Filled With Valid Values!", "Error");
                 return;
             }
 

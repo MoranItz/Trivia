@@ -40,7 +40,9 @@ namespace Client
         private void BtnClickMainWindow(object sender, RoutedEventArgs e)
         {
             MainWindow room = new MainWindow(communicator);
-            room.WindowStartupLocation = WindowStartupLocation.CenterScreen;
+            room.WindowStartupLocation = WindowStartupLocation.Manual;
+            room.Left = this.Left;
+            room.Top = this.Top;
             this.Close();
             room.Show();
         }
@@ -80,7 +82,7 @@ namespace Client
                         doc = JsonDocument.Parse(json);
                         string errorMsg = doc.RootElement.GetProperty("status").GetString();
 
-                        MessageBox.Show("Error: " + errorMsg);
+                        MessageBox.Show(errorMsg, "Error");
                     }
                     catch
                     {
@@ -93,7 +95,7 @@ namespace Client
                 }
                 else if (status == FAIL_CODE)
                 {
-                    MessageBox.Show("User Already Exists!");
+                    MessageBox.Show("User Already Exists!", "Error");
                 }
                 else
                 {
@@ -101,7 +103,7 @@ namespace Client
                     BtnClickMainWindow(sender, e);
 
                 }
-            } else { MessageBox.Show("Please Fill In All Fields!"); }
+            } else { MessageBox.Show("Please Fill In All Fields!", "Error"); }
         }
     }
 }

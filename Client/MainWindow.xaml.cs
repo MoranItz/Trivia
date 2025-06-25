@@ -43,6 +43,7 @@ namespace Client
         {
             InitializeComponent();
             this.communicator = communicator;
+            LoggedUser.Text = communicator.GetUser() == null ? "User: Not Connected!" : "User: " + communicator.GetUser();
         }
 
         private async void Connect()
@@ -53,7 +54,7 @@ namespace Client
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Connection failed: " + ex.Message);
+                MessageBox.Show("Connection failed: " + ex.Message, "Connection Error");
                 this.Close();
             }
         }
@@ -63,28 +64,41 @@ namespace Client
             if (communicator.GetUser() != null)
             {
                 CreateRoom room = new CreateRoom(communicator);
-                room.WindowStartupLocation = WindowStartupLocation.CenterScreen;
+                room.WindowStartupLocation = WindowStartupLocation.Manual;
+                room.Left = this.Left;
+                room.Top = this.Top;
                 this.Close();
                 room.Show();
             }
             else
             {
-                MessageBox.Show("User Not Connected");
+                MessageBox.Show("User Not Connected", "Error");
             }
         }
 
         private void BtnClickJoinRoom(object sender, RoutedEventArgs e)
         {
-            if (communicator.GetUser() != null)
+            if (communicator.GetUser() != null && communicator.GetRoom() == -1)
             {
-                JoinRoom room = new JoinRoom(communicator, 0);
-                room.WindowStartupLocation = WindowStartupLocation.CenterScreen;
+                JoinRoom room = new JoinRoom(communicator);
+                room.WindowStartupLocation = WindowStartupLocation.Manual;
+                room.Left = this.Left;
+                room.Top = this.Top;
+                this.Close();
+                room.Show();
+            }
+            else if (communicator.GetRoom() != -1)
+            {
+                WaitingRoom room = new WaitingRoom(communicator);
+                room.WindowStartupLocation = WindowStartupLocation.Manual;
+                room.Left = this.Left;
+                room.Top = this.Top;
                 this.Close();
                 room.Show();
             }
             else
             {
-                MessageBox.Show("User Not Connected");
+                MessageBox.Show("User Not Connected", "Error");
             }
         }
 
@@ -93,13 +107,15 @@ namespace Client
             if (communicator.GetUser() != null)
             {
                 Statistics room = new Statistics(communicator);
-                room.WindowStartupLocation = WindowStartupLocation.CenterScreen;
+                room.WindowStartupLocation = WindowStartupLocation.Manual;
+                room.Left = this.Left;
+                room.Top = this.Top;
                 this.Close();
                 room.Show();
             }
             else
             {
-                MessageBox.Show("User Is Not Connected!");
+                MessageBox.Show("User Is Not Connected!", "Error");
             }
         }
 
@@ -108,13 +124,15 @@ namespace Client
             if (communicator.GetUser() == null)
             {
                 Login room = new Login(communicator);
-                room.WindowStartupLocation = WindowStartupLocation.CenterScreen;
+                room.WindowStartupLocation = WindowStartupLocation.Manual;
+                room.Left = this.Left;
+                room.Top = this.Top;
                 this.Close();
                 room.Show();
             }
             else
             {
-                MessageBox.Show("User Is Already Connected!");
+                MessageBox.Show("User Is Already Connected!", "Error");
             }
         }
 
@@ -123,18 +141,21 @@ namespace Client
             if (communicator.GetUser() == null)
             {
                 Signup room = new Signup(communicator);
-                room.WindowStartupLocation = WindowStartupLocation.CenterScreen;
+                room.WindowStartupLocation = WindowStartupLocation.Manual;
+                room.Left = this.Left;
+                room.Top = this.Top;
                 this.Close();
                 room.Show();
             }
             else
             {
-                MessageBox.Show("User Is Already Connected!");
+                MessageBox.Show("User Is Already Connected!", "Error");
             }
         }
 
         private void BtnClickExit(object sender, RoutedEventArgs e)
         {
+            BtnClickLogout(sender, e);
             this.Close();
         }
 
@@ -142,7 +163,7 @@ namespace Client
         {
             if(communicator.GetUser() == null)
             {
-                MessageBox.Show("User Is Not Connected!");
+                MessageBox.Show("User Is Not Connected!", "Error");
             }
             else
             {
@@ -176,7 +197,7 @@ namespace Client
                         doc = JsonDocument.Parse(json);
                         string errorMsg = doc.RootElement.GetProperty("status").GetString();
 
-                        MessageBox.Show("Error: " + errorMsg);
+                        MessageBox.Show(errorMsg, "Error");
                     }
                     catch
                     {
@@ -187,13 +208,15 @@ namespace Client
                         doc?.Dispose();
                     }
                 }
-                else if (status == FAIL_CODE)
-                {
-                    MessageBox.Show("User Is Not Connected!");
-                }
                 else
                 {
                     communicator.SetUser(null);
+                    MainWindow room = new MainWindow(communicator);
+                    room.WindowStartupLocation = WindowStartupLocation.Manual;
+                    room.Left = this.Left;
+                    room.Top = this.Top;
+                    this.Close();
+                    room.Show();
                 }
             }
         }

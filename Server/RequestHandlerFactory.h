@@ -9,6 +9,8 @@
 
 class LoginRequestHandler;
 class MenuRequestHandler;
+class RoomMemberRequestHandler;
+class RoomAdminRequestHandler;
 
 class RequestHandlerFactory {
 
@@ -28,4 +30,7 @@ public:
 
 	StatisticsManager& getStatisticsManager();
 	RoomManager& getRoomManager();
+
+	RoomMemberRequestHandler* createRoomMemberRequestHandler(Room room, LoggedUser user);
+	RoomAdminRequestHandler* createRoomAdminRequestHandler(Room room, LoggedUser user);
 };

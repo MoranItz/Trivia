@@ -182,6 +182,76 @@ std::vector<unsigned char> JsonResponsePacketSerializer::serializeCreateRoomResp
     return vector;
 }
 
+std::vector<unsigned char> JsonResponsePacketSerializer::serializeCloseRoomResponse(CloseRoomResponse closeRoomResponse)
+{
+    std::vector<unsigned char> vector;
+
+    json messageJson = json{ {"status", closeRoomResponse.status} };
+    std::string message = messageJson.dump();
+    unsigned int messageLen = message.length();
+
+    vector.push_back(static_cast<unsigned char>(CLOSE_ROOM));
+
+    unsigned char* lenBytes = reinterpret_cast<unsigned char*>(&messageLen);
+    for (int i = 0; i < 4; ++i)
+    {
+        vector.push_back(lenBytes[i]);
+    }
+
+    vector.insert(vector.end(), message.begin(), message.end());
+
+    return vector;
+}
+
+std::vector<unsigned char> JsonResponsePacketSerializer::serializeGetRoomStateResponse(GetRoomStateResponse getRoomStateResponse)
+{
+    std::vector<unsigned char> vector;
+
+    json messageJson = json{ 
+        {"status", getRoomStateResponse.status}, 
+        { "hasGameBegan", getRoomStateResponse.hasGameBegan}, 
+        { "players", getRoomStateResponse.players},
+        { "questionCount", getRoomStateResponse.questionCount},
+        { "answerTimeout", getRoomStateResponse.answerTimeout}
+    };
+
+    std::string message = messageJson.dump();
+    unsigned int messageLen = message.length();
+
+    vector.push_back(static_cast<unsigned char>(GET_ROOMSTATE));
+
+    unsigned char* lenBytes = reinterpret_cast<unsigned char*>(&messageLen);
+    for (int i = 0; i < 4; ++i)
+    {
+        vector.push_back(lenBytes[i]);
+    }
+
+    vector.insert(vector.end(), message.begin(), message.end());
+
+    return vector;
+}
+
+std::vector<unsigned char> JsonResponsePacketSerializer::serializeLeaveRoomResponse(LeaveRoomResponse leaveRoomResponse)
+{
+    std::vector<unsigned char> vector;
+
+    json messageJson = json{ {"status", leaveRoomResponse.status} };
+    std::string message = messageJson.dump();
+    unsigned int messageLen = message.length();
+
+    vector.push_back(static_cast<unsigned char>(LEAVE_ROOM));
+
+    unsigned char* lenBytes = reinterpret_cast<unsigned char*>(&messageLen);
+    for (int i = 0; i < 4; ++i)
+    {
+        vector.push_back(lenBytes[i]);
+    }
+
+    vector.insert(vector.end(), message.begin(), message.end());
+
+    return vector;
+}
+
 std::vector<unsigned char> JsonResponsePacketSerializer::serializegetHighScoreResponse(getHighScoreResponse getHighScoreResponse)
 {
     std::vector<unsigned char> vector;
@@ -212,6 +282,27 @@ std::vector<unsigned char> JsonResponsePacketSerializer::serializegetPersonalSta
     unsigned int messageLen = message.length();
 
     vector.push_back(static_cast<unsigned char>(PERSONALSTATS_CODE));
+
+    unsigned char* lenBytes = reinterpret_cast<unsigned char*>(&messageLen);
+    for (int i = 0; i < 4; ++i)
+    {
+        vector.push_back(lenBytes[i]);
+    }
+
+    vector.insert(vector.end(), message.begin(), message.end());
+
+    return vector;
+}
+
+std::vector<unsigned char> JsonResponsePacketSerializer::serializeStartGameResponse(StartGameResponse startGameResponse)
+{
+    std::vector<unsigned char> vector;
+
+    json messageJson = json{ {"status", startGameResponse.status} };
+    std::string message = messageJson.dump();
+    unsigned int messageLen = message.length();
+
+    vector.push_back(static_cast<unsigned char>(START_GAME));
 
     unsigned char* lenBytes = reinterpret_cast<unsigned char*>(&messageLen);
     for (int i = 0; i < 4; ++i)

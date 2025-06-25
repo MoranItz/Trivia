@@ -32,7 +32,8 @@ namespace Client
         private TcpClient client;
         private NetworkStream stream;
         private string CurrentUser;
-        private uint CurrentRoomId;
+        private int CurrentRoomId = -1;
+        private bool IsAdmin = false;
 
         public string GetUser()
         {
@@ -44,12 +45,12 @@ namespace Client
             CurrentUser = user;
         }
 
-        public uint GetRoom()
+        public int GetRoom()
         {
             return CurrentRoomId;
         }
 
-        public void SetRoom(uint id)
+        public void SetRoom(int id)
         {
             CurrentRoomId = id;
         }
@@ -85,7 +86,7 @@ namespace Client
                 // Asynchronously send the request to the socket, so it wont freeze the ui
                 await stream.WriteAsync(request, 0, request.Length);
 
-                // Reading the response
+                // Reading the first 5 bytes
                 byte[] header = new byte[5];
                 int read = await stream.ReadAsync(header, 0, 5);
                 if (read < 5)

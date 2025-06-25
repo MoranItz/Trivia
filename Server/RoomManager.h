@@ -14,7 +14,7 @@ public:
 
 	Status createRoom(LoggedUser user, RoomData room);
 	Status deleteRoom(unsigned int ID);
-	unsigned int getRoomState(unsigned int ID) const;
+	RoomStatus getRoomState(unsigned int ID) const;
 	std::vector<RoomData> getRooms() const;
 	Room& getRoom(unsigned int ID);
 
@@ -22,4 +22,3 @@ public:
 	bool isUserInAnyRoom(const LoggedUser& user) const;
 
 };
-

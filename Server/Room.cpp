@@ -10,6 +10,11 @@ RoomData Room::getData() const
 	return m_metaData;
 }
 
+RoomData& Room::getDataRef()
+{
+	return m_metaData;
+}
+
 Status Room::addUser(LoggedUser user)
 {
 	auto it = std::find(m_users.begin(), m_users.end(), user);
@@ -42,7 +47,7 @@ std::vector<std::string> Room::getAllUsers() const
 
 	for (auto user : m_users)
 	{
-		users.push_back(user.getUsername());
+		users.push_back(user == m_users.front() ? (user.getUsername() + " (A)") : (user.getUsername()));
 	}
 
 	return users;

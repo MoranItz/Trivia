@@ -14,7 +14,6 @@
       <Extensions>config</Extensions>
     </Filter>
   </ItemGroup>
-
   <ItemGroup>
     <!-- Source Files -->
     <ClCompile Include="Communicator.cpp">
@@ -71,8 +70,13 @@
     <ClCompile Include="sqlite3.c">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="RoomMemberRequestHandler.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="RoomAdminRequestHandler.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
-
   <ItemGroup>
     <!-- Header Files -->
     <ClInclude Include="Communicator.h">
@@ -129,8 +133,13 @@
     <ClInclude Include="TriviaServer.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="RoomAdminRequestHandler.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="RoomMemberRequestHandler.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
   </ItemGroup>
-
   <ItemGroup>
     <!-- Resources -->
     <None Include="packages.config">
