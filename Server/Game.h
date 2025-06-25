@@ -1,9 +1,12 @@
 #pragma once
 #include <iostream>
 #include <vector>
+#include <map>
 
 #include "LoggedUser.h"
 #include "Question.h"
+#include "SqliteDatabase.h"
+#include "Room.h"
 
 struct GameData
 {
@@ -18,16 +21,19 @@ class Game
 private:
 
 	std::vector<Question> m_questions;
-	std::vector<std::string> m_players;
+	std::map<LoggedUser, GameData> m_players;
 	unsigned int m_gameId;
 
-	void submitGameStatsToDB(GameData data);
+	void submitGameStatsToDB(GameData data, IDataBase* db);
 
 public:
+	Game(Room room);
 
-	Question getQuestionForUser(LoggedUser user) const;
-	void submitAnswer();
-	void removePlayer();
+	Question getQuestionForUser(LoggedUser user);
+	void submitAnswer(LoggedUser user, int answerId);
+	void removePlayer(LoggedUser user);
+
+	unsigned int getGameId() const;
 
 };
 

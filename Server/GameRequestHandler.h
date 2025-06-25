@@ -11,7 +11,7 @@ class GameRequestHandler :
 {
 public:
 
-	GameRequestHandler(Game& game, LoggedUser user,RequestHandlerFactory& factory);
+	GameRequestHandler(LoggedUser user, RequestHandlerFactory& factory);
 
 	bool isRequestRelevant(RequestInfo info);
 	RequestResult handleRequest(RequestInfo info);

@@ -1,6 +1,5 @@
 #pragma once
 #include "IDataBase.h"
-#include <string>
 
 #define DB_NAME "triviaDB.db"
 
@@ -41,7 +40,7 @@ public:
 
 	virtual std::vector<std::string> getHighScores() const override;
 
-	virtual int submitGameStatistics(GameData data) override;
+	virtual int submitGameStatistics(GameData data, LoggedUser user) const override;
 
 private:
 	sqlite3* m_db;

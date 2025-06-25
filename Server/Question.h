@@ -12,6 +12,7 @@ private:
 public:
 	Question(const std::string& question, const std::string& ans1, const std::string& ans2, const std::string& ans3
 		, const std::string& ans4, unsigned int ansId);
+	Question() = default;
 
 	std::string getQuestion() const;
 	std::vector<std::string> getPossibleAnswers() const;

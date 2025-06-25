@@ -301,3 +301,20 @@ std::vector<std::string> SqliteDatabase::getHighScores() const
 	sqlite3_exec(m_db, sql.c_str(), callbackHighScores, &highScores, &errMsg);
 	return highScores;
 }
+
+int SqliteDatabase::submitGameStatistics(GameData data, LoggedUser user)
+{
+	std::string statSql = "UPDATE STATISTICS SET AVG_ANS_TIME = " + std::to_string(data.averageAnswerTime)
+		+ ", NUM_COR_ANS = " + std::to_string(data.correctAnswerCount) + ", NUM_ANS = " + std::to_string(data.correctAnswerCount + data.wrongAnswerCount)
+		+ ", GAMES = GAMES + 1 WHERE USER = '" + user.getUsername() + "';";
+	char* errMsg = nullptr;
+
+	int res = sqlite3_exec(m_db, statSql.c_str(), nullptr, nullptr, &errMsg);
+	if (res != SQLITE_OK)
+	{
+		std::string error = errMsg;
+		sqlite3_free(errMsg);
+		throw std::exception(error.c_str());
+	}
+	return res;
+}

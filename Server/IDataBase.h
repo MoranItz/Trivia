@@ -1,8 +1,10 @@
 #pragma once
 #include <iostream>
 #include <vector>
+#include <string>
 
 #include "Question.h"
+#include "Game.h"
 #include "sqlite3.h"
 
 class IDataBase
@@ -29,7 +31,7 @@ public:
 
 	virtual std::vector<std::string> getHighScores() const = 0;
 
-	virtual int submitGameStatistics(GameData data) = 0;
+	virtual int submitGameStatistics(GameData data, LoggedUser user) const = 0;
 
 };
 
