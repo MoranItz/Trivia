@@ -41,6 +41,8 @@ public:
 
 	virtual std::vector<std::string> getHighScores() const override;
 
+	virtual int submitGameStatistics(GameData data) override;
+
 private:
 	sqlite3* m_db;
 };

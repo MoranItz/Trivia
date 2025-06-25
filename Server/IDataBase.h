@@ -1,6 +1,7 @@
 #pragma once
 #include <iostream>
 #include <vector>
+
 #include "Question.h"
 #include "sqlite3.h"
 
@@ -27,6 +28,8 @@ public:
 	virtual unsigned int getPlayerScore(const std::string& username) const = 0;
 
 	virtual std::vector<std::string> getHighScores() const = 0;
+
+	virtual int submitGameStatistics(GameData data) = 0;
 
 };
 
