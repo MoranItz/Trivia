@@ -16,8 +16,11 @@
 #define GET_ROOMSTATE 11
 #define LEAVE_ROOM 12
 
-#define START_GAME 13
-
+#define START_GAME 13	
+#define GET_GAMERESULTS 14
+#define SUBMIT_ANSWER 15
+#define GET_QUESTINO 16
+#define LEAVE_GAME 17
 
 #define ERROR_CODE 69
 
@@ -97,6 +100,33 @@ struct LeaveRoomResponse {
 	unsigned int status;
 };
 
+struct PlayerResults {
+	std::string username;
+	unsigned int correctAnswerCount;
+	unsigned int wrongAnswerCount;
+	unsigned int averageAnswerTime;
+};
+
+struct GetGameResultsResponse {
+	unsigned int status;
+	std::vector<PlayerResults> results;
+};
+
+struct SubmitAnswerResponse {
+	unsigned int status;
+	unsigned int correctAnswerId;
+};
+
+struct GetQuestionResponse {
+	unsigned int status;
+	std::string question;
+	std::map<unsigned int, std::string> answers;
+};
+
+struct LeaveGameResponse {
+	unsigned int status;
+};
+
 enum class Status {
 	OK,
 	FAIL
@@ -128,4 +158,8 @@ public:
 
 	// Game
 	static std::vector<unsigned char> serializeStartGameResponse(StartGameResponse startGameResponse);
+	static std::vector<unsigned char> serializeGetGameResultsResponse(GetGameResultsResponse getGameResultsResponse);
+	static std::vector<unsigned char> serializeSubmitAnswerResponse(SubmitAnswerResponse submitAnswerResponse);
+	static std::vector<unsigned char> serializeGetQuestionResponse(GetQuestionResponse getQuestionResponse);
+	static std::vector<unsigned char> serializeGetLeaveGameResponse(LeaveGameResponse leaveGameResponse);
 };
